@@ -1,0 +1,42 @@
+# Solución de problemas
+
+## «No hay credenciales de GitHub configuradas»
+
+No hay token. Inicia sesión con `gh auth login` o escribe un Personal Access Token en **Preferencias**.
+
+## Errores de autenticación (HTTP 401 o 403) al sincronizar
+
+El token existe pero le faltan permisos. Para sincronizar tareas, comentarios, etiquetas y columnas necesita
+leer y escribir issues y proyectos (con un token clásico, `repo` y `project`; con uno de grano fino, «Issues» y
+«Projects» con lectura y escritura). El cuerpo del error de GitHub dice qué recurso falló.
+
+## «se editó en local después del último sync: no se han traído los cambios de GitHub»
+
+Es un aviso de conflicto, no un error: la tarea (o un comentario) tiene cambios locales sin enviar y el pull no
+los pisa. Se envía la versión local en el siguiente guardado o sincronización.
+
+## Eliminé una tarea y el issue sigue abierto en GitHub
+
+Borrar un issue exige ser administrador del repositorio. Sin ese permiso, GnoMilestone lo cierra como «no
+planificado». La tarea no vuelve a traerse al sincronizar.
+
+## Al cambiar columnas, algunas tareas pierden su columna en GitHub
+
+GitHub regenera las opciones del campo «Status» y deja los items sin valor; GnoMilestone los restituye al
+terminar el envío, y puede tardar unos segundos. Los renombrados hechos directamente en GitHub no se traen a
+local.
+
+## Una etiqueta no existe en GitHub
+
+Renombrarla o borrarla no da error (no hay nada que cambiar allí) y cambiarle el color la crea en el
+repositorio.
+
+## La aplicación se queda colgada
+
+Desde otra terminal, `kill -USR1 $(pgrep -f gnomilestone.app)` vuelca en la terminal de arranque la pila de
+Python de todos los hilos sin cerrarla. Adjunta esa salida al abrir una issue.
+
+## Quiero volver a una versión anterior
+
+Las migraciones de la base de datos no se deshacen: restaura la copia de
+`~/.local/share/gnomilestone/gnomilestone.db` que hiciste antes de actualizar.

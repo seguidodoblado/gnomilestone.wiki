@@ -1,0 +1,17 @@
+# Historial de versiones
+
+Este es un resumen. El detalle completo está en
+[`CHANGELOG.md`](https://github.com/seguidodoblado/gnomilestone/blob/main/CHANGELOG.md) del repositorio.
+
+## Sin versión publicada todavía
+
+GnoMilestone aún no tiene etiquetas ni releases: la versión del paquete es 0.1.0-1 y todos los cambios
+figuran en la sección `[Unreleased]` del CHANGELOG. El desarrollo, por fechas:
+
+- **2026-11-06**: primera versión funcional con proyectos, Gantt, Tablero, Recursos e internacionalización.
+- **2026-11-07**: fechas límite y vencimientos, filtro de completadas, sincronización con GitHub, vista de
+  Informes y documentación bilingüe.
+- **2026-11-08**: rediseño del diálogo de tarea (pestañas, descripción en Markdown, selectores con búsqueda),
+  prioridad, etiquetas, comentarios, columna de completadas, archivo de tareas, bandera de fecha límite en Uso,
+  regla de fechas común y sincronización con GitHub de etiquetas, comentarios, prioridad, columnas y borrado
+  de issues (issue #11).

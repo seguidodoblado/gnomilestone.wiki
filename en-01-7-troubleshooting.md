@@ -1,0 +1,42 @@
+# Troubleshooting
+
+## “No GitHub credentials configured”
+
+There is no token. Sign in with `gh auth login` or type a Personal Access Token in **Preferences**.
+
+## Authentication errors (HTTP 401 or 403) when syncing
+
+The token exists but lacks permissions. To sync tasks, comments, labels and columns it needs to read and write
+issues and projects (with a classic token, `repo` and `project`; with a fine-grained one, “Issues” and
+“Projects” with read and write). The body of GitHub's error says which resource failed.
+
+## “was edited locally after the last sync: GitHub changes were not pulled”
+
+It is a conflict warning, not an error: the task (or a comment) has local changes not yet sent and the pull
+does not overwrite them. The local version is sent on the next save or sync.
+
+## I deleted a task and the issue is still open on GitHub
+
+Deleting an issue requires being a repository administrator. Without that permission, GnoMilestone closes it
+as “not planned”. The task is not brought back when syncing.
+
+## After changing columns, some tasks lose their column on GitHub
+
+GitHub regenerates the “Status” field options and leaves the items without a value; GnoMilestone restores
+them when the push ends, which may take a few seconds. Renames made directly on GitHub are not pulled to
+local.
+
+## A label does not exist on GitHub
+
+Renaming or deleting it is not an error (there is nothing to change there) and changing its color creates it
+in the repository.
+
+## The application hangs
+
+From another terminal, `kill -USR1 $(pgrep -f gnomilestone.app)` dumps the Python stack of all threads in the
+terminal it was started from, without closing it. Attach that output when opening an issue.
+
+## I want to go back to an earlier version
+
+Database migrations cannot be undone: restore the copy of `~/.local/share/gnomilestone/gnomilestone.db` you
+made before upgrading.

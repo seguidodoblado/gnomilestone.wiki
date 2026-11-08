@@ -1,0 +1,50 @@
+# Descripción del producto
+
+## ¿Qué es?
+
+GnoMilestone es una aplicación de escritorio para GNOME (GTK 4 + PyGObject, interfaz en español e inglés),
+heredera espiritual de GNOME Planner, para gestionar proyectos: tareas y subtareas con diagrama de Gantt,
+lista, tablero Kanban, recursos y su ocupación, informes de avance y sincronización bidireccional opcional
+con GitHub Issues y GitHub Projects. Es de uso personal: sin servidor ni cuenta, con todos los datos en una
+base de datos SQLite local.
+
+## Público objetivo
+
+Personas que planifican proyectos propios (por ejemplo, los de sus repositorios de GitHub) y quieren verlos
+a la vez como diagrama de Gantt, lista y tablero, con asignación de personas y fechas, sin depender de un
+servicio web.
+
+## Problema que resuelve
+
+Planificar un proyecto suele obligar a saltar entre una lista de tareas, un diagrama de fechas y un tablero.
+GnoMilestone recoge la idea de GNOME Planner (Gantt, recursos y su ocupación) en una aplicación GTK 4 actual y
+la combina con las vistas de lista y de tablero sobre los mismos datos. Si se vincula un proyecto con un
+repositorio de GitHub, mantiene sincronizados issues, etiquetas, comentarios, prioridad y columnas del
+tablero.
+
+## Características principales
+
+Alta y baja de proyectos. Dentro de cada uno, alta/edición/borrado de tareas y
+subtareas con:
+
+- Jerarquía (padre/hija, a cualquier profundidad).
+- Columna del tablero (`estado_tablero`), configurable por proyecto.
+- Fechas de inicio y fin, duración y fecha límite (`fecha_limite`).
+- Porcentaje completado e hitos (una tarea marcada como hito exige fecha).
+- Dependencias entre tareas, con detección de ciclos.
+- Asignación de personas (recursos), con sugerencias bajo el campo (un clic asigna) y
+  alta al vuelo si el nombre no existía, y un porcentaje de dedicación por persona.
+- Prioridad (sin prioridad, baja, media o alta) y etiquetas de colores (ver [Interfaz de usuario](es-01-2-interfaz-usuario)).
+- Comentarios por tarea  y archivo de las tareas que
+  ya no interesan .
+
+- **Vistas de un proyecto**: Lista, Tablero Kanban, Gantt, Recursos, Uso de recursos e Informes, más un
+  Gantt global que superpone varios proyectos.
+- **Vencimientos**: nombres en naranja o rojo según el final planificado y la fecha límite, con bandera de
+  holgura en el Gantt y en Uso.
+- **Columna de completadas y archivo**: opcional, entrar en esa columna completa la tarea; las tareas que
+  ya no interesan se archivan y se recuperan después.
+- **Integración con GitHub** opcional y bidireccional.
+- **Idioma y tema** configurables (Sistema/Español/English y Sistema/Claro/Oscuro).
+
+Ver [Interfaz de usuario](es-01-2-interfaz-usuario) para el detalle de cada vista.

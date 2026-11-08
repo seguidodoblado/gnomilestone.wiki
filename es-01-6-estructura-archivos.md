@@ -1,4 +1,4 @@
-# Arquitectura
+# Estructura de archivos
 
 Paquete `gnomilestone` en `src/gnomilestone/`, con la interfaz en `ui/`.
 
@@ -67,5 +67,5 @@ abrir la base de datos según `PRAGMA user_version` (versión actual: 17).
 - `i18n-extract.sh` / `i18n-compile.sh`: extracción y compilación de catálogos `gettext` (`po/`).
 - `tests/`: un módulo de pytest por área (`test_models.py`, `test_store.py`, `test_ganttcalc.py`, `test_filtros.py`, `test_github.py`, `test_sync.py`, `test_resource_usage.py`, `test_settings.py`, `test_theme.py`, `test_i18n.py`, `test_table_view.py`, `test_task_tree_view.py`, `test_completado.py`, `test_etiquetas.py`, `test_markdown_edicion.py`, `test_markdown_pango.py`, `test_prioridad.py`).
 
-Ver también: [[Desarrollo]] para cómo ejecutar pruebas y empaquetar, y [[Funcionalidades]]
-para el detalle de comportamiento de cada vista.
+Ver también: [Instalación y configuración](es-01-4-instalacion-configuracion) para ejecutar pruebas y
+empaquetar, y [Interfaz de usuario](es-01-2-interfaz-usuario) para el comportamiento de cada vista.

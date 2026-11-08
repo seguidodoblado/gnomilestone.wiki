@@ -1,0 +1,43 @@
+# Guía de uso
+
+## Empezar un proyecto
+
+1. Crea un proyecto con el botón **+** del panel lateral y elígelo en la lista.
+2. Pulsa **Nueva tarea**, rellena título, fechas y, si quieres, columna, prioridad, etiquetas y personas
+   asignadas, y guarda. Con «Guardar y crear otra» puedes dar de alta varias seguidas.
+3. Cambia entre Lista, Tablero, Gantt, Recursos, Uso e Informes con el rail de iconos de la izquierda.
+
+## Trabajar con el Gantt
+
+- Arrastra una barra para moverla y su borde derecho para cambiar la duración; las subtareas y las tareas
+  dependientes se ajustan en cascada.
+- Con los botones de zoom, Ctrl+rueda o los botones de escala (Diario, Semanal, Mensual, Trimestral, Anual)
+  cambias la escala; Trimestral y Anual marcan meses.
+- Doble clic en una barra o en una fila, o clic derecho, para editar, archivar o eliminar la tarea.
+
+## Tablero y columna de completadas
+
+Arrastra las tarjetas entre columnas. En el engranaje del Tablero puedes crear, renombrar, ordenar y borrar
+columnas, y marcar con ✓ la que sea «de completadas»: las tareas que entren en ella pasarán al 100 %.
+
+## Etiquetas y prioridad
+
+Añade etiquetas escribiendo en el campo del diálogo de tarea; el botón de etiqueta de la barra del proyecto
+abre la gestión de etiquetas (renombrar, cambiar el color, borrar). La prioridad se elige en el diálogo de
+tarea y se ve en el Tablero, la Lista y el Gantt.
+
+## Archivar y recuperar
+
+Archiva una tarea desde su menú contextual, la tarjeta del Tablero o el diálogo; «Archivar completadas…» (menú
+de archivo de la barra) archiva de golpe las ramas completas al 100 %. Para recuperarlas, abre «Tareas
+archivadas…» y pulsa **Desarchivar**.
+
+## Sincronizar con GitHub
+
+1. Configura el token (ver [Instalación y configuración](es-01-4-instalacion-configuracion)).
+2. Vincula el proyecto con un repositorio y, si quieres, un GitHub Project desde el botón de GitHub.
+3. Pulsa **Sincronizar**. Al terminar, un diálogo avisa de los errores y de las tareas que no se actualizaron
+   porque se habían editado en local después del último sync.
+
+Los cambios que haces después en una tarea vinculada (incluidas etiquetas y comentarios) se envían en
+segundo plano al guardarlos.
