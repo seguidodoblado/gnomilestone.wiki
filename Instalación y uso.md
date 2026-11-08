@@ -35,3 +35,10 @@ opción "Sistema" sigue el idioma del escritorio o la variable `$LANGUAGE`.
 Un proyecto se puede vincular a un repositorio (y opcionalmente a un GitHub Project)
 desde su diálogo de vinculación. Ver [[Funcionalidades]] para el detalle de qué se
 sincroniza.
+
+El token de GitHub se toma del Personal Access Token que se indique en **Preferencias**
+o, si no hay ninguno, de la sesión de la CLI de GitHub (`gh auth login`). Para sincronizar
+tareas, comentarios, etiquetas y columnas necesita permisos de lectura y escritura sobre
+los issues y los proyectos del repositorio (con un token clásico, `repo` y `project`).
+Borrar un issue exige ser administrador del repositorio; sin ese permiso el issue se
+cierra como «no planificado».
