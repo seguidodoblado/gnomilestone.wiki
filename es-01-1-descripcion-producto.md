@@ -35,8 +35,8 @@ subtareas con:
 - Asignación de personas (recursos), con sugerencias bajo el campo (un clic asigna) y
   alta al vuelo si el nombre no existía, y un porcentaje de dedicación por persona.
 - Prioridad (sin prioridad, baja, media o alta) y etiquetas de colores (ver [Interfaz de usuario](es-01-2-interfaz-usuario)).
-- Comentarios por tarea  y archivo de las tareas que
-  ya no interesan .
+- Comentarios por tarea y archivo de las tareas que
+  ya no interesan.
 
 - **Vistas de un proyecto**: Lista, Tablero Kanban, Gantt, Recursos, Uso de recursos, Informes y Documentación,
   más un Gantt global que superpone varios proyectos.
