@@ -2,7 +2,8 @@
 
 Gestor de proyectos de escritorio para GNOME (GTK4/Adwaita), heredero espiritual de GNOME Planner: proyectos,
 tareas y subtareas con diagrama de Gantt, lista de tareas, tablero Kanban, gestión de recursos y uso, informes
-de avance, y sincronización bidireccional opcional con GitHub Issues y GitHub Projects.
+de avance, documentación propia de cada proyecto, y sincronización bidireccional opcional con GitHub Issues y
+GitHub Projects.
 
 ---
 

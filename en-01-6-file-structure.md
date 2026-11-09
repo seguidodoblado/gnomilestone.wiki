@@ -6,9 +6,9 @@ Package `gnomilestone` in `src/gnomilestone/`, with the interface in `ui/`.
 
 | Module | What it does |
 | --- | --- |
-| `app.py` | Entry point (`gnomilestone.app:main`) and `Gtk.Application` startup; adds `assets/icons` to the icon search path and registers `kill -USR1 <pid>` to dump the Python stack of all threads (hang diagnostics). |
-| `models.py` | Data models: projects, tasks, subtasks (with priority, archive and previous percentage), dependencies, board columns (`EstadoTablero`, with the completed-column flag), resources/assignments (`Recurso`, `Asignacion`), comments (`Comentario`) and labels (`Etiqueta`). |
-| `store.py` | SQLite persistence, with migrations through `PRAGMA user_version` (version 17): projects, tasks, dependencies (with `CicloDependenciaError` if a cycle would be created), columns, resources, comments, labels (with `EtiquetaDuplicadaError`), task archive (`archivar_tarea`, `desarchivar_tarea`, `archivar_completadas`) and the record of issues deleted on purpose (`github_descartado`). |
+| `app.py` | Entry point (`gnomilestone.app:main`) and `Gtk.Application` startup; adds `assets/icons` to the icon search path and registers `kill -USR1 <pid>` to dump the Python stack of all threads (hang diagnostics); with `GNOMILESTONE_DEBUG=1` it prints every GTK warning with the Python stack. |
+| `models.py` | Data models: projects, tasks, subtasks (with priority, archive and previous percentage), dependencies, board columns (`EstadoTablero`, with the completed-column flag), resources/assignments (`Recurso`, `Asignacion`), comments (`Comentario`), labels (`Etiqueta`) and the documentation (`SubseccionDocumentacion`, `NotaDocumentacion`, `DiagramaDocumentacion` and `VersionDocumentacion`). |
+| `store.py` | SQLite persistence, with migrations through `PRAGMA user_version` (version 23): projects, tasks, dependencies (with `CicloDependenciaError` if a cycle would be created), columns, resources, comments, labels (with `EtiquetaDuplicadaError`), task archive (`archivar_tarea`, `desarchivar_tarea`, `archivar_completadas`) the record of issues deleted on purpose (`github_descartado`) and the documentation (subsections, notes with hierarchy and status, diagrams and their earlier versions, up to 50 per item). |
 | `ganttcalc.py` | Gantt date calculations: duration, planned end, due state and the date ruler marks (`marcas_regla`, shared with Usage). |
 | `filtros.py` | Task filters reused across views (e.g. “Show completed”). |
 | `settings.py` | Reading/writing `~/.config/gnomilestone/settings.json` (language, theme, due-warning days). |
@@ -19,7 +19,16 @@ Package `gnomilestone` in `src/gnomilestone/`, with the interface in `ui/`.
 | `prioridad.py` | Priority levels (0 none to 3 high) and their mapping to the options of a Project v2 “Priority” field (`nivel_desde_opcion`, `opcion_para_nivel`). |
 | `etiquetas.py` | Label color utilities: stable automatic color by name, readable text color and the Pango markup of a “chip”. |
 | `completado.py` | The completed-column rule: entering it takes the task to 100 % (remembering the previous value) and leaving it undoes that. |
-| `markdown_pango.py` | Lightweight Markdown-to-Pango converter for the preview of descriptions and comments. |
+| `markdown_pango.py` | Lightweight Markdown-to-Pango converter for the preview of descriptions and comments; inline code uses the system monospace font (`familia_monoespaciada`). |
+| `codigo.py` | Code blocks in notes: splitting Markdown into text, horizontal rules and ``` blocks (with language and caption), trimming for the cards and syntax highlighting with Pygments (with a lexer cache; without Pygments nothing is colored). |
+| `diagrama.py` | Model of the diagrams of the built-in editor (`Nodo`, `Arista`, `Diagrama`): JSON serialization, connections without loops or duplicates and geometry (element borders, hit-testing of elements and arrows). |
+| `diagrama_layout.py` | Automatic layered layout of a diagram (TD/BT/LR/RL directions, cycles, barycenter ordering); used by the Mermaid interpreter. |
+| `documentacion.py` | Data derived from the tasks for Blueprint (history, milestones and Roadmap events), search across notes and diagrams, a note split by headings (index of the full view) and page-hierarchy helpers. |
+| `enlaces.py` | Internal links in notes (`[[Title]]`, `#27`): resolution to notes, diagrams and tasks, conversion to `gnomilestone://` links and incoming links. |
+| `mermaid.py` | Interpreter of Mermaid flowcharts (`graph`/`flowchart`) into a `Diagrama`; other types raise `MermaidNoSoportado`. |
+| `plantillas.py` | Templates to start a note, depending on the section (blank, ADR technical decision, specification and component). |
+| `report_metrics.py` | GTK-independent metrics for Reports: planning deviations, critical path, distribution by person, GitHub status and multi-project summary. |
+| `versiones.py` | Comparison of note and diagram versions: line differences, summary of a diagram's changes and date formatting. |
 | `i18n/__init__.py` | Loading of the `gettext` catalog according to the language chosen in Preferences. |
 
 ## Interface (`ui/`)
@@ -29,7 +38,7 @@ Package `gnomilestone` in `src/gnomilestone/`, with the interface in `ui/`.
 | `window.py` | Main window: header menu, collapsible project side panel and switching between the empty state and a project's detail. |
 | `project_list_view.py` | Side panel with the project list. |
 | `project_dialog.py` | Editing a project's general metadata. |
-| `project_detail_view.py` | A project's detail: view rail (List/Board/Gantt/Resources/Usage/Reports) in Planner style and a bar with the archive menu and the labels button; centralizes creating/editing/deleting/archiving tasks and the propagation of hierarchy/dependencies when dragging in the Gantt. |
+| `project_detail_view.py` | A project's detail: view rail (List/Board/Gantt/Resources/Usage/Reports/Documentation) in Planner style and a bar with the archive menu and the labels button; centralizes creating/editing/deleting/archiving tasks and the propagation of hierarchy/dependencies when dragging in the Gantt. |
 | `table_view.py` | List view: flat listing with hierarchy indentation, text search and board-column filter; priority and label columns. |
 | `kanban_view.py` | Board view: one column per `estado_tablero`, with draggable cards (priority, labels, avatars, archive and delete); applies the completed-column rule on drop. |
 | `board_settings_dialog.py` | Create/rename/order/delete the board columns, with task migration, the completed-column flag and sending the changes to GitHub's Status on close. |
@@ -38,7 +47,7 @@ Package `gnomilestone` in `src/gnomilestone/`, with the interface in `ui/`.
 | `gantt_drawing_area.py` | Gantt canvas: drawing of bars, milestones, dependencies, date ruler, drag/zoom interaction. |
 | `limite_dibujo.py` | Drawing of the deadline (slack line and flag) with the due-state color rules and its tooltip; shared by the Gantt and Usage. |
 | `global_gantt_view.py` | Gantt that overlays several projects chosen with checkboxes, to see overlaps between them. |
-| `task_dialog.py` | Task create/edit window with tabs (General, Dates and progress, Assignments, Dependencies, Comments): description with Markdown preview, suggestions for assignment and labels, date selector with shortcuts, unsaved-changes warning, save and create another, archive and delete. |
+| `task_dialog.py` | Task create/edit window with tabs (General, Dates and progress, Assignments, Dependencies, Comments): description with the Markdown editor (`markdown_editor.py`) and its preview, suggestions for assignment and labels, date selector with shortcuts, unsaved-changes warning, save and create another, archive and delete. |
 | `markdown_edicion.py` | Actions of the Markdown formatting bar over a `Gtk.TextBuffer` (wrap the selection, prefix lines), without interface and with tests. |
 | `labels_dialog.py` | Project label management: create, rename, color (GTK selector in a popover) and delete, propagated to GitHub. |
 | `archived_dialog.py` | List of a project's archived tasks, with search and unarchiving one by one or all. |
@@ -46,11 +55,35 @@ Package `gnomilestone` in `src/gnomilestone/`, with the interface in `ui/`.
 | `vencimiento.py` | Color of a task's name according to its due state. |
 | `resource_dialog.py` | Resources view: cards of grouped people, create/edit, workload per person. |
 | `resource_usage_view.py` | Resource usage view: occupancy over time, with overload marked in red and each task's deadline. |
-| `avatar_widget.py` | A resource's round avatar: local image or initials over its color. |
-| `report_view.py` | Reports view: panel with overall progress, tasks by status, progress by blocks and date alerts, drawn with Cairo (no external chart dependencies). |
+| `avatar_widget.py` | A resource's round avatar: local image (scaled once and cached) or initials over its color. |
+| `report_view.py` | Reports view: panel with overall progress, tasks by status, progress by blocks, date alerts, distribution by person and critical path, drawn with Cairo (no external chart dependencies). |
+| `code_block.py` | Code block with header (language, caption, copy and fold), line numbers and syntax highlighting with the system monospace font; also in a compact version for the cards. |
+| `diagram_canvas.py` | Diagram drawing (nodes, styled arrows and labels), card thumbnail, editable canvas (move, connect, double-click to edit, zoom under the pointer) and the shape icons of the buttons. |
+| `diagram_window.py` | Diagram editing window: toolbar (Select/Connect, elements and zoom), Save/Cancel, Delete and Versions. |
+| `dialogos.py` | Dialog helpers: modal window to ask for a text, button with icon and text, and a short datum with an icon (date, version). |
+| `documentation_view.py` | Documentation view: collapsible navigation tree with search, note subsections (cards, templates, subpage hierarchy, links) and diagram subsections, and the Blueprint subsections. |
+| `history_view.py` | Blueprint History: vertical timeline with one card per day and the tasks completed that day, with zoom and fit-to-view. |
+| `markdown_editor.py` | Markdown editor with a formatting bar and an Edit/Preview toggle; used by the task description and the documentation notes. |
+| `markdown_view.py` | Shows formatted Markdown: text as Pango labels, each code block as a `BloqueCodigo`, ```` ```mermaid ```` blocks as a diagram and horizontal rules as a separator. |
+| `mermaid_view.py` | Mermaid block drawn as a diagram, with buttons to view and copy its code (thumbnail in the cards). |
+| `milestones_view.py` | Blueprint Milestones: cards with date, status and progress which, when clicked, show the tasks the milestone depends on. |
+| `note_preview_window.py` | Full reading view of a note: side index with adjustable width, parent-page path, subpages, incoming links and versions. |
+| `note_window.py` | Note editing window: title, status, parent page and Markdown editor, with Save/Cancel, Delete and Versions. |
+| `recortado.py` | Fixed-height container that clips what does not fit, so that note cards all have the same size. |
+| `roadmap_view.py` | Blueprint Roadmap: fishbone timeline with the project on the left and the milestones and dated first-level tasks. |
+| `versiones_window.py` | Earlier versions of a note or diagram: list, content or changes against the current one, and restoration into the editor. |
+| `zoom.py` | Continuous zoom (buttons, Ctrl+wheel under the pointer and fit-to-view) and scroll centering for the timelines. |
 | `github_link_dialog.py` | Dialog to link a local project with a GitHub repository and/or Project v2. |
 | `preferences.py` | Preferences dialog: language and theme selector. |
 | `about.py` | “About” dialog (`Gtk.AboutDialog`), with the predefined GPL-3.0 license and credit to the GitHub API. |
+
+## Data
+
+The SQLite database is at `~/.local/share/gnomilestone/gnomilestone.db`. Tables: `proyecto`,
+`estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`, `comentario`, `etiqueta`,
+`tarea_etiqueta`, `github_descartado` and, for the documentation, `subseccion_documentacion`,
+`nota_documentacion`, `diagrama_documentacion` and `version_documentacion`. The schema is migrated when the
+database is opened, according to `PRAGMA user_version` (current version: 23).
 
 ## Packaging and tools
 
@@ -58,7 +91,7 @@ Package `gnomilestone` in `src/gnomilestone/`, with the interface in `ui/`.
 - `src/gnomilestone/assets/icons/hicolor/scalable/actions/`: own symbolic icons (label, archive and priority high/medium/low), with the structure of a theme so GTK recolors them.
 - `build-deb.sh`: builds the `.deb` and validates it with `lintian`.
 - `i18n-extract.sh` / `i18n-compile.sh`: extraction and compilation of `gettext` catalogs (`po/`).
-- `tests/`: one pytest module per area (`test_models.py`, `test_store.py`, `test_ganttcalc.py`, `test_filtros.py`, `test_github.py`, `test_sync.py`, `test_resource_usage.py`, `test_settings.py`, `test_theme.py`, `test_i18n.py`, `test_table_view.py`, `test_task_tree_view.py`, `test_completado.py`, `test_etiquetas.py`, `test_markdown_edicion.py`, `test_markdown_pango.py`, `test_prioridad.py`).
+- `tests/`: one pytest module per area (`test_models.py`, `test_store.py`, `test_ganttcalc.py`, `test_filtros.py`, `test_github.py`, `test_sync.py`, `test_resource_usage.py`, `test_settings.py`, `test_theme.py`, `test_i18n.py`, `test_table_view.py`, `test_task_tree_view.py`, `test_completado.py`, `test_etiquetas.py`, `test_markdown_edicion.py`, `test_markdown_pango.py`, `test_prioridad.py`, `test_codigo.py`, `test_diagrama.py`, `test_documentacion.py`, `test_enlaces.py`, `test_mermaid.py`, `test_plantillas.py`, `test_report_metrics.py`, `test_versiones.py`).
 
 See also: [Installation and setup](en-01-4-installation-and-setup) to run tests and package, and
 [User interface](en-01-2-user-interface) for the behavior of each view.

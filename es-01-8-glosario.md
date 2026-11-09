@@ -3,6 +3,9 @@
 **Archivar**
 : Quitar una tarea (con sus subtareas) de todas las vistas sin borrarla. Se recupera desde «Tareas archivadas…».
 
+**Blueprint**
+: Sección de la documentación cuyas subsecciones (Historial, Hitos y Roadmap) se calculan desde las tareas.
+
 **Columna (de tablero)**
 : Estado de una tarea en el Tablero (`estado_tablero`). Es configurable por proyecto y se sincroniza con el campo
 «Status» de un GitHub Project.
@@ -16,6 +19,9 @@
 **Dedicación**
 : Porcentaje de su tiempo que una persona dedica a una tarea. La vista Uso suma la dedicación por día.
 
+**Enlace interno**
+: Enlace dentro de una nota a otra nota, a un diagrama o a una tarea: `[[Título]]` o `#27` (issue de GitHub).
+
 **Etiqueta**
 : Marca de color de un proyecto que se asigna a las tareas y se sincroniza con las etiquetas de GitHub.
 
@@ -25,8 +31,19 @@
 **Límite**
 : Fecha límite de una tarea; se señala con una bandera en el Gantt y en Uso.
 
+**Mermaid**
+: Lenguaje de texto para describir diagramas. Se dibujan los de flujo (`graph`/`flowchart`) de un bloque
+```` ```mermaid ````.
+
+**Nota**
+: Página de documentación de un proyecto, en Markdown. Puede tener estado, versiones anteriores y subpáginas.
+
 **Planificado**
 : Final planificado de una tarea, el último día inclusive.
+
+**Plantilla**
+: Texto con el que se empieza una nota: en blanco o, según la sección, decisión técnica (ADR), especificación o
+componente.
 
 **Prioridad**
 : Nivel de una tarea: sin prioridad, baja, media o alta.
@@ -41,6 +58,15 @@ prioridad.
 **Recurso**
 : Persona, medio, equipo o lugar que se asigna a las tareas.
 
+**Subpágina**
+: Nota que cuelga de otra de su misma subsección.
+
+**Subsección**
+: Apartado de una sección de la documentación (por ejemplo, «Flujos» en Arquitectura). Es de notas o de diagramas.
+
 **Vencimiento**
 : Estado de una tarea sin completar cuya fecha límite está cerca o pasada (rojo) o cuyo final planificado ya
 pasó (naranja).
+
+**Versión (de una nota)**
+: Estado anterior de una nota o un diagrama, que se guarda al sobrescribirlo con «Guardar» (hasta 50).

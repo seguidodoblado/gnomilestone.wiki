@@ -36,6 +36,18 @@ in the repository.
 From another terminal, `kill -USR1 $(pgrep -f gnomilestone.app)` dumps the Python stack of all threads in the
 terminal it was started from, without closing it. Attach that output when opening an issue.
 
+## A Mermaid diagram is shown as code
+
+Only flowcharts (`graph` or `flowchart`) are drawn; other Mermaid types (sequence, classes…) are shown as code
+with a notice. If it is a flowchart, check that the first line is `graph TD` (or `LR`, `BT`, `RL`) or
+`flowchart TD`.
+
+## GTK warnings appear in the terminal and I want to know what causes them
+
+Start the application with `GNOMILESTONE_DEBUG=1`: every GTK warning is printed with the Python stack at that
+moment. Attach it when opening an issue. (IBus warnings such as “Type 'h' is not supported” come from the
+system's input method, not from the application.)
+
 ## I want to go back to an earlier version
 
 Database migrations cannot be undone: restore the copy of `~/.local/share/gnomilestone/gnomilestone.db` you

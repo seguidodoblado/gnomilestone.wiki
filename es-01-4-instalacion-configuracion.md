@@ -9,8 +9,8 @@ GnoMilestone se distribuye como paquete `.deb`, generado con `build-deb.sh` (req
 sudo dpkg -i ../gnomilestone_*.deb
 ```
 
-El paquete declara como dependencias `python3`, `python3-gi`, `python3-gi-cairo` y
-`gir1.2-gtk-4.0 (>= 4.10)`. Para arrancarlo:
+El paquete declara como dependencias `python3`, `python3-gi`, `python3-gi-cairo`,
+`gir1.2-gtk-4.0 (>= 4.10)` y `python3-pygments`. Para arrancarlo:
 
 ```sh
 gnomilestone
@@ -18,8 +18,8 @@ gnomilestone
 
 ## Desde el código fuente
 
-Requiere Python 3.11+, PyGObject y GTK 4 del sistema (el entorno virtual se crea con
-`--system-site-packages` para verlos).
+Requiere Python 3.11+, PyGObject y GTK 4 del sistema, y opcionalmente Pygments (`python3-pygments`, para
+colorear los bloques de código); el entorno virtual se crea con `--system-site-packages` para verlos.
 
 ```sh
 python3 -m venv --system-site-packages .venv

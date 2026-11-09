@@ -4,6 +4,9 @@
 : To remove a task (with its subtasks) from all views without deleting it. It is recovered from “Archived
 tasks…”.
 
+**Blueprint**
+: Section of the documentation whose subsections (History, Milestones and Roadmap) are computed from the tasks.
+
 **Column (board)**
 : The state of a task on the Board (`estado_tablero`). It is configurable per project and synchronized with
 the “Status” field of a GitHub Project.
@@ -17,11 +20,20 @@ the “Status” field of a GitHub Project.
 **Dedication**
 : The percentage of their time that a person spends on a task. The Usage view adds up dedication per day.
 
+**Internal link**
+: Link inside a note to another note, a diagram or a task: `[[Title]]` or `#27` (GitHub issue).
+
 **Label**
 : A colored mark of a project that is assigned to tasks and synchronized with GitHub's labels.
 
+**Mermaid**
+: Text language to describe diagrams. Flowcharts (`graph`/`flowchart`) in a ```` ```mermaid ```` block are drawn.
+
 **Milestone**
 : A point-in-time task: it has a date and no end or duration.
+
+**Note**
+: A project's documentation page, in Markdown. It can have a status, earlier versions and subpages.
 
 **Overdue (vencimiento)**
 : The state of an unfinished task whose deadline is near or past (red) or whose planned end has passed
@@ -43,6 +55,18 @@ synchronized.
 **Resource**
 : A person, medium, team or place assigned to tasks.
 
+**Subpage**
+: A note that hangs from another one in the same subsection.
+
+**Subsection**
+: A part of a documentation section (for example, “Flows” in Architecture). It is for notes or for diagrams.
+
 **Sync conflict**
 : A task or comment with local changes not yet sent when pulling; it is not overwritten and a warning is
 shown.
+
+**Template**
+: Text to start a note with: blank or, depending on the section, ADR technical decision, specification or component.
+
+**Version (of a note)**
+: Earlier state of a note or a diagram, kept when it is overwritten with “Save” (up to 50).

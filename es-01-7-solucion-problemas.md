@@ -36,6 +36,18 @@ repositorio.
 Desde otra terminal, `kill -USR1 $(pgrep -f gnomilestone.app)` vuelca en la terminal de arranque la pila de
 Python de todos los hilos sin cerrarla. Adjunta esa salida al abrir una issue.
 
+## Un diagrama Mermaid se muestra como código
+
+Solo se dibujan los diagramas de flujo (`graph` o `flowchart`); los demás tipos de Mermaid (secuencia, clases…)
+se muestran como código con un aviso. Si es un diagrama de flujo, comprueba que la primera línea sea
+`graph TD` (o `LR`, `BT`, `RL`) o `flowchart TD`.
+
+## Salen avisos de GTK en la terminal y quiero saber qué los provoca
+
+Arranca la aplicación con `GNOMILESTONE_DEBUG=1`: cada aviso de GTK se imprime con la pila de Python en ese
+momento. Adjúntala al abrir una issue. (Los avisos de IBus del tipo «Type 'h' is not supported» vienen del método
+de entrada del sistema, no de la aplicación.)
+
 ## Quiero volver a una versión anterior
 
 Las migraciones de la base de datos no se deshacen: restaura la copia de

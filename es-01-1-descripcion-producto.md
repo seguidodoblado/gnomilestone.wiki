@@ -4,7 +4,7 @@
 
 GnoMilestone es una aplicación de escritorio para GNOME (GTK 4 + PyGObject, interfaz en español e inglés),
 heredera espiritual de GNOME Planner, para gestionar proyectos: tareas y subtareas con diagrama de Gantt,
-lista, tablero Kanban, recursos y su ocupación, informes de avance y sincronización bidireccional opcional
+lista, tablero Kanban, recursos y su ocupación, informes de avance, documentación propia del proyecto y sincronización bidireccional opcional
 con GitHub Issues y GitHub Projects. Es de uso personal: sin servidor ni cuenta, con todos los datos en una
 base de datos SQLite local.
 
@@ -38,12 +38,16 @@ subtareas con:
 - Comentarios por tarea  y archivo de las tareas que
   ya no interesan .
 
-- **Vistas de un proyecto**: Lista, Tablero Kanban, Gantt, Recursos, Uso de recursos e Informes, más un
-  Gantt global que superpone varios proyectos.
+- **Vistas de un proyecto**: Lista, Tablero Kanban, Gantt, Recursos, Uso de recursos, Informes y Documentación,
+  más un Gantt global que superpone varios proyectos.
 - **Vencimientos**: nombres en naranja o rojo según el final planificado y la fecha límite, con bandera de
   holgura en el Gantt y en Uso.
 - **Columna de completadas y archivo**: opcional, entrar en esa columna completa la tarea; las tareas que
   ya no interesan se archivan y se recuperan después.
+- **Documentación del proyecto**: notas en Markdown (con plantillas, estado, subpáginas, enlaces internos,
+  bloques de código coloreados y diagramas Mermaid), diagramas dibujados en un editor propio, y las líneas de
+  tiempo de Blueprint (Historial, Hitos y Roadmap) calculadas desde las tareas; con árbol de navegación,
+  búsqueda y versiones anteriores de cada nota.
 - **Integración con GitHub** opcional y bidireccional.
 - **Idioma y tema** configurables (Sistema/Español/English y Sistema/Claro/Oscuro).
 

@@ -51,12 +51,97 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
 - **Informes**: panel visual con progreso global, tareas por estado (barras), avance
   por bloques (sin empezar/en curso/completadas, en un gráfico circular) y alertas de
   fechas (tareas vencidas, con planificación superada, próximas a 7 días, y número de
-  recursos activos).
+  recursos activos). Debajo, el reparto por persona (tareas y progreso medio) y la ruta
+  crítica: las tareas con alerta roja sobre una línea de tiempo de 7 días.
+- **Documentación**: la documentación propia del proyecto (ver
+  [Documentación del proyecto](#documentación-del-proyecto)).
 
 ## Gantt global
 
 Una vista aparte superpone los proyectos que se marquen con checks en un único
 diagrama, para detectar solapes entre ellos sin entrar en cada uno por separado.
+
+## Documentación del proyecto
+
+Cada proyecto tiene su propia documentación, escrita y editada dentro de la aplicación (no lee ficheros
+externos ni rutas locales). Se organiza en cuatro secciones, cada una con su icono:
+
+- **Arquitectura**, **Especificaciones** y **Decisiones técnicas**: tienen subsecciones editables. Al crear un
+  proyecto vienen estas: Arquitectura (Visión general, Componentes y Flujos, esta última de diagramas),
+  Especificaciones (Modelo de datos, Datos de usuario, Interfaz, Integraciones y Funcionalidades) y
+  Decisiones técnicas (General). El botón «+» de la sección añade una subsección, a elegir entre **Notas** y
+  **Diagramas**; una subsección se renombra y se elimina (con todo su contenido) desde su cabecera.
+- **Blueprint**: tiene tres subsecciones fijas, calculadas desde las tareas del proyecto (ver
+  [Blueprint](#blueprint)).
+
+### Panel de navegación y búsqueda
+
+A la izquierda hay un árbol: cada sección se pliega y despliega pulsando su cabecera; cada subsección tiene una
+flecha que muestra sus notas (anidadas según su jerarquía) o sus diagramas. Pulsar una nota la abre en su vista
+completa y deja visible su nivel; pulsar un diagrama abre su ventana. El borde entre el árbol y el contenido se
+arrastra para cambiar su ancho. Encima del árbol, el campo de búsqueda encuentra notas y diagramas (título,
+contenido y textos de los diagramas) sin distinguir mayúsculas ni acentos y exigiendo todas las palabras; cada
+resultado muestra su ruta y un extracto con la coincidencia resaltada, y al elegirlo abre el elemento.
+
+### Notas
+
+Una subsección de notas muestra **tarjetas** de altura fija con un degradado gris discreto que sigue al tema.
+Cada tarjeta lleva el título, un resumen con el formato ya aplicado (incluidos los bloques de código y los
+diagramas Mermaid, en versión compacta), la fecha de la última modificación con un icono, la versión
+actual (`v3`) si hay versiones anteriores, el estado y el botón **Subpáginas**. Un doble clic abre la ventana de
+edición; el botón de ampliar de la esquina abre la vista completa.
+
+- **Nueva nota** es un botón desplegable: nota en blanco o una plantilla según la sección (decisión técnica
+  ADR en Decisiones técnicas, especificación en Especificaciones y componente en Arquitectura).
+- **Ventana de edición** (independiente): título, estado (Sin estado, Borrador, Vigente u Obsoleta), página
+  padre y el editor Markdown con barra de formato y vista previa. **Guardar** aplica los cambios y **Cancelar**
+  (o cerrar la ventana) los descarta, avisando antes si hay cambios sin guardar. **Eliminar** y **Versiones**
+  solo aparecen en notas ya guardadas; una nota nueva no existe hasta que se guarda.
+- **Vista completa**: la nota entera en una página de lectura, con su estado, la ruta de páginas padre, un
+  índice lateral de títulos (si tiene al menos dos; el borde se arrastra para ensanchar el índice y el título
+  completo sale en el tooltip), sus subpáginas, las notas que la enlazan («Enlazada desde») y su historial de
+  versiones. Esc la cierra y «Editar» pasa a la edición.
+- **Subpáginas**: una nota puede colgar de otra de su misma subsección. «Subpáginas» en la tarjeta entra en su
+  nivel, con una ruta de migas para volver; «Nueva nota» dentro de un nivel crea una subpágina de ese nivel. Al
+  borrar una nota, sus subpáginas suben a colgar de su abuela.
+- **Enlaces internos** en el Markdown: `[[Título]]` o `[[Título|texto]]` enlaza con la nota, el diagrama o la
+  tarea con ese título (en ese orden de prioridad, sin distinguir mayúsculas ni acentos) y `#27` con la tarea
+  vinculada al issue 27. Los que no se resuelven se ven tal cual (`[[Texto]]`). Un clic en un enlace abre la nota,
+  el diagrama o la tarea.
+- **Bloques de código**: una valla ```` ```lenguaje "leyenda" ```` se muestra con cabecera (lenguaje y leyenda),
+  botón de copiar, botón de plegar, numeración de líneas, coloreado de sintaxis y la fuente monoespaciada del
+  sistema. Una línea `---` se dibuja como una línea que ocupa todo el ancho.
+- **Mermaid**: un bloque ```` ```mermaid ```` con un diagrama de flujo (`graph` o `flowchart`) se dibuja como
+  diagrama, con un botón para ver y copiar su código. Admite formas de nodo (`A[…]`, `A(…)`, `A{…}`, `A([…])`,
+  `A((…))`), flechas continuas, discontinuas y gruesas con o sin punta, etiquetas, cadenas y grupos (`A & B --> C`);
+  los demás tipos de Mermaid (secuencia, clases…) se muestran como código con un aviso.
+- **Versiones**: cada «Guardar» sobre una nota ya existente guarda su versión anterior (hasta 50). El botón
+  **Versiones** de la ventana de edición lista las versiones, muestra su contenido o lo que cambia hasta el
+  contenido actual y permite restaurar una; restaurar la devuelve al editor y no se aplica hasta guardar.
+
+### Diagramas
+
+Una subsección de diagramas muestra tarjetas con la miniatura de cada diagrama. La ventana de edición (con
+Guardar, Cancelar, Eliminar y Versiones, igual que las notas) trae un lienzo con rejilla:
+
+- Los botones **Inicio**, **Paso**, **Decisión** y **Fin** añaden un elemento (cada uno con el icono de su forma).
+- Con **Seleccionar**, un clic marca un elemento o una flecha, arrastrar un elemento lo mueve, arrastrar el fondo
+  desplaza la vista, doble clic edita su texto (o la etiqueta de una flecha) y **Supr** borra lo marcado.
+- Con **Conectar**, arrastrar de un elemento a otro crea una flecha (no admite bucles ni duplicados).
+- Zoom con los botones, **Ajustar a la vista** o Ctrl+rueda sobre el puntero; la rueda sola desplaza.
+
+### Blueprint
+
+Sus tres subsecciones se calculan desde las tareas y se pueden ampliar con el zoom (botones, Ctrl+rueda bajo el
+puntero y «Ajustar a la vista», que es lo que se ve al abrir):
+
+- **Historial**: línea de tiempo vertical con una tarjeta por día y las tareas completadas ese día (también las
+  archivadas), de lo más antiguo a lo más reciente. La fecha es la de la última modificación de la tarea.
+- **Hitos**: una tarjeta por hito, con su fecha, estado (Pendiente, Vencido o Completado), avance medio de las
+  tareas de las que depende y una barra de progreso. Al pulsarla se despliegan esas tareas y sus subtareas.
+- **Roadmap**: línea de tiempo en espina de pescado: el nombre del proyecto a la izquierda y, alternando arriba y
+  abajo, los hitos (en ámbar) y las tareas de primer nivel con fecha, en orden cronológico; las completadas se ven
+  atenuadas.
 
 ## Diálogo de tarea
 

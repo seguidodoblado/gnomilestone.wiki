@@ -44,12 +44,94 @@ A vertical icon rail (Planner style) gives access to the views of a project.
   the same as the Gantt's.
 - **Reports**: a visual panel with overall progress, tasks by status (bars), progress by blocks (not
   started/in progress/completed, in a pie chart) and date alerts (overdue tasks, planning exceeded, due in
-  7 days, and the number of active resources).
+  7 days, and the number of active resources). Below, the distribution by person (tasks and average progress)
+  and the critical path: the tasks with a red alert on a 7-day timeline.
+- **Documentation**: the project's own documentation (see
+  [Project documentation](#project-documentation)).
 
 ## Global Gantt
 
 A separate view overlays the projects you tick with checkboxes in a single chart, to spot overlaps between
 them without entering each one.
+
+## Project documentation
+
+Each project has its own documentation, written and edited inside the application (it does not read external
+files or local paths). It is organized in four sections, each with its icon:
+
+- **Architecture**, **Specifications** and **Technical decisions** have editable subsections. A new project
+  comes with these: Architecture (Overview, Components and Flows, the latter for diagrams), Specifications (Data
+  model, User data, Interface, Integrations and Features) and Technical decisions (General). The section's “+”
+  button adds a subsection, to be chosen between **Notes** and **Diagrams**; a subsection is renamed and deleted
+  (with all its content) from its header.
+- **Blueprint** has three fixed subsections, computed from the project's tasks (see [Blueprint](#blueprint)).
+
+### Navigation panel and search
+
+On the left there is a tree: each section is folded and unfolded by clicking its header; each subsection has an
+arrow that shows its notes (nested according to their hierarchy) or its diagrams. Clicking a note opens it in
+its full view and leaves its level visible; clicking a diagram opens its window. The border between the tree and
+the content can be dragged to change its width. Above the tree, the search field finds notes and diagrams (title,
+content and diagram texts) ignoring case and accents and requiring all the words; each result shows its path and
+an excerpt with the match highlighted, and choosing it opens the item.
+
+### Notes
+
+A notes subsection shows fixed-height **cards** with a discreet gray gradient that follows the theme. Each card
+has the title, a summary with the formatting already applied (including code blocks and Mermaid diagrams, in a
+compact version), the date of the last modification with an icon, the current version (`v3`) if there are earlier
+versions, the status and the **Subpages** button. A double click opens the editing window; the expand button in
+the corner opens the full view.
+
+- **New note** is a drop-down button: a blank note or a template depending on the section (ADR technical decision
+  in Technical decisions, specification in Specifications and component in Architecture).
+- **Editing window** (independent): title, status (No status, Draft, Current or Obsolete), parent page and the
+  Markdown editor with a formatting bar and preview. **Save** applies the changes and **Cancel** (or closing the
+  window) discards them, warning first if there are unsaved changes. **Delete** and **Versions** only appear on
+  notes that are already saved; a new note does not exist until it is saved.
+- **Full view**: the whole note on a reading page, with its status, the path of parent pages, a side index of
+  headings (if it has at least two; the border can be dragged to widen the index and the full heading shows in the
+  tooltip), its subpages, the notes that link to it (“Linked from”) and its version history. Esc closes it and
+  “Edit” switches to editing.
+- **Subpages**: a note can hang from another one in the same subsection. “Subpages” on the card enters its level,
+  with a breadcrumb path to go back; “New note” inside a level creates a subpage of that level. When a note is
+  deleted, its subpages move up to hang from its grandparent.
+- **Internal links** in the Markdown: `[[Title]]` or `[[Title|text]]` links to the note, diagram or task with that
+  title (in that order of priority, ignoring case and accents) and `#27` to the task linked to issue 27. Those
+  that cannot be resolved are shown as they are (`[[Text]]`). A click on a link opens the note, diagram or task.
+- **Code blocks**: a ```` ```language "caption" ```` fence is shown with a header (language and caption), a copy
+  button, a fold button, line numbers, syntax highlighting and the system monospace font. A `---` line is drawn
+  as a rule that spans the whole width.
+- **Mermaid**: a ```` ```mermaid ```` block with a flowchart (`graph` or `flowchart`) is drawn as a diagram, with
+  a button to view and copy its code. It supports node shapes (`A[…]`, `A(…)`, `A{…}`, `A([…])`, `A((…))`),
+  solid, dashed and thick arrows with or without a head, labels, chains and groups (`A & B --> C`); other
+  Mermaid types (sequence, classes…) are shown as code with a notice.
+- **Versions**: every “Save” on an existing note keeps its previous version (up to 50). The **Versions** button
+  in the editing window lists the versions, shows their content or what changes up to the current content, and
+  lets you restore one; restoring it puts it back in the editor and it is not applied until you save.
+
+### Diagrams
+
+A diagrams subsection shows cards with the thumbnail of each diagram. The editing window (with Save, Cancel,
+Delete and Versions, like notes) has a canvas with a grid:
+
+- The **Start**, **Step**, **Decision** and **End** buttons add an element (each one with the icon of its shape).
+- With **Select**, a click marks an element or an arrow, dragging an element moves it, dragging the background
+  scrolls the view, a double click edits its text (or an arrow's label) and **Del** deletes what is marked.
+- With **Connect**, dragging from one element to another creates an arrow (loops and duplicates are not allowed).
+- Zoom with the buttons, **Fit to view** or Ctrl+wheel over the pointer; the wheel alone scrolls.
+
+### Blueprint
+
+Its three subsections are computed from the tasks and can be enlarged with the zoom (buttons, Ctrl+wheel under the
+pointer and “Fit to view”, which is what you see on opening):
+
+- **History**: vertical timeline with one card per day and the tasks completed that day (archived ones too), from
+  the oldest to the most recent. The date is the task's last modification date.
+- **Milestones**: one card per milestone, with its date, status (Pending, Overdue or Completed), the average
+  progress of the tasks it depends on and a progress bar. Clicking it unfolds those tasks and their subtasks.
+- **Roadmap**: fishbone timeline: the project's name on the left and, alternating above and below, the milestones
+  (in amber) and the dated first-level tasks, in chronological order; completed ones look dimmed.
 
 ## Task dialog
 

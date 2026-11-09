@@ -14,4 +14,8 @@ figuran en la sección `[Unreleased]` del CHANGELOG. El desarrollo, por fechas:
 - **2026-11-08**: rediseño del diálogo de tarea (pestañas, descripción en Markdown, selectores con búsqueda),
   prioridad, etiquetas, comentarios, columna de completadas, archivo de tareas, bandera de fecha límite en Uso,
   regla de fechas común y sincronización con GitHub de etiquetas, comentarios, prioridad, columnas y borrado
-  de issues (issue #11).
+  de issues (issue #11), y mejora de Informes con el reparto por persona y la ruta crítica.
+- **2026-11-09**: sección Documentación en cada proyecto (issue #27): árbol de navegación y búsqueda, notas en
+  tarjetas con plantillas, estado, subpáginas, enlaces internos y versiones anteriores, bloques de código
+  coloreados, diagramas Mermaid de flujo, editor de diagramas propio y las líneas de tiempo de Blueprint
+  (Historial, Hitos y Roadmap).

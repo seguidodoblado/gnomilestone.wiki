@@ -2,9 +2,9 @@
 
 ## Stack
 
-- Python 3.11+ with GTK 4 (≥ 4.10) and PyGObject (≥ 3.46), the only Python dependency at runtime
+- Python 3.11+ with GTK 4 (≥ 4.10) and PyGObject (≥ 3.46); Pygments is optional (it highlights code blocks and, without it, they are shown without colors)
 - SQLite persistence (`~/.local/share/gnomilestone/gnomilestone.db`), with migrations by
-  `PRAGMA user_version` (current version: 17)
+  `PRAGMA user_version` (current version: 23)
 - GitHub: REST and GraphQL APIs through `urllib` (no third-party libraries)
 - GPL-3.0-or-later license; “About” uses GTK's predefined license
 
@@ -21,10 +21,28 @@
 ## Data
 
 Tables: `proyecto`, `estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`, `comentario`,
-`etiqueta`, `tarea_etiqueta` and `github_descartado`. Besides the fields shown in the views, tasks store
+`etiqueta`, `tarea_etiqueta`, `github_descartado` and, for the documentation, `subseccion_documentacion`,
+`nota_documentacion`, `diagrama_documentacion` and `version_documentacion`. Besides the fields shown in the views, tasks store
 `prioridad` (0 none to 3 high), `archivada`, `porcentaje_previo` and the GitHub identifiers
 (`github_issue_number`, `github_item_id`, `github_url`). Board columns have an `es_final` flag. The migration
 runs by itself when the database is opened and cannot be undone: copy it before upgrading.
+
+## Documentation
+
+- A subsection (`subseccion_documentacion`) is of type `notas` (notes) or `diagramas` (diagrams); Blueprint's are
+  not stored: they are computed from the tasks. A note (`nota_documentacion`) stores title, Markdown content,
+  status (empty, `borrador`, `vigente` or `obsoleta`) and its parent page (`padre_id`), which must exist, belong to
+  the same subsection and not form a cycle; when a note is deleted, its subpages move to its grandparent. A
+  diagram (`diagrama_documentacion`) stores its content as JSON (elements with type, text, position and optional
+  size, and arrows with label, style and head).
+- When a note or a diagram is overwritten, its previous state is stored in `version_documentacion` if the title or
+  the content changes, and the 50 most recent versions are kept. Versions are deleted with their note or diagram.
+- Internal links are resolved when the note is drawn (they are not stored): `[[Title]]` by title, ignoring case
+  and accents, and `#N` by GitHub issue number.
+- Code blocks and Mermaid diagrams are interpreted when drawn. The Mermaid interpreter covers flowcharts; it
+  ignores `style`, `classDef`, `class`, `linkStyle`, `click` and `subgraph`, and does not support bidirectional
+  arrows or several arrows between the same two nodes.
+- With the environment variable `GNOMILESTONE_DEBUG=1`, every GTK warning is printed with the Python stack.
 
 ## Due dates
 
@@ -82,7 +100,7 @@ them automatically. The language selector in Preferences covers System/Español/
 ## Continuous integration and deployment
 
 - **CI** (`.github/workflows/ci.yml`): on every push to `main`, on every pull request, by hand and as a
-  workflow reusable from CD. It installs the system dependencies (PyGObject, GTK 4, `gettext`, `xvfb`), runs
+  workflow reusable from CD. It installs the system dependencies (PyGObject, GTK 4, Pygments, `gettext`, `xvfb`), runs
   `ruff`, compiles the translations and runs `pytest`.
 - **CD** (`.github/workflows/cd.yml`): when a `vX.Y.Z` tag is pushed, it runs the CI on that commit and, only
   if it passes, leaves a draft release on GitHub with the same `.deb` the CI built.

@@ -2,7 +2,7 @@
 
 Desktop project manager for GNOME (GTK4/Adwaita), the spiritual successor to GNOME Planner: projects, tasks
 and subtasks with a Gantt chart, task list, Kanban board, resource and usage management, progress reports,
-and optional two-way synchronization with GitHub Issues and GitHub Projects.
+each project's own documentation, and optional two-way synchronization with GitHub Issues and GitHub Projects.
 
 ---
 

@@ -2,9 +2,9 @@
 
 ## Pila
 
-- Python 3.11+ con GTK 4 (≥ 4.10) y PyGObject (≥ 3.46), la única dependencia de Python en ejecución
+- Python 3.11+ con GTK 4 (≥ 4.10) y PyGObject (≥ 3.46); Pygments es opcional (colorea los bloques de código y, sin él, se muestran sin colores)
 - Persistencia en SQLite (`~/.local/share/gnomilestone/gnomilestone.db`), con migraciones por
-  `PRAGMA user_version` (versión actual: 17)
+  `PRAGMA user_version` (versión actual: 23)
 - GitHub: API REST y GraphQL con `urllib` (sin librerías de terceros)
 - Licencia GPL-3.0 o posterior; el «Acerca de» usa la licencia predefinida de GTK
 
@@ -20,11 +20,30 @@
 ## Datos
 
 Tablas: `proyecto`, `estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`, `comentario`,
-`etiqueta`, `tarea_etiqueta` y `github_descartado`. Las tareas guardan, además de los campos de la vista,
+`etiqueta`, `tarea_etiqueta`, `github_descartado` y, para la documentación, `subseccion_documentacion`,
+`nota_documentacion`, `diagrama_documentacion` y `version_documentacion`. Las tareas guardan, además de los campos de la vista,
 `prioridad` (0 ninguna a 3 alta), `archivada`, `porcentaje_previo` y los identificadores de GitHub
 (`github_issue_number`, `github_item_id`, `github_url`). Las columnas del tablero tienen una marca
 `es_final`. La migración se aplica sola al abrir la base de datos y no se deshace: conviene copiarla antes de
 actualizar.
+
+## Documentación
+
+- Una subsección (`subseccion_documentacion`) es de tipo `notas` o `diagramas`; las de Blueprint no se guardan:
+  se calculan desde las tareas. Una nota (`nota_documentacion`) guarda título, contenido Markdown, estado
+  (vacío, `borrador`, `vigente` u `obsoleta`) y su página padre (`padre_id`), que debe existir, ser de la misma
+  subsección y no formar un ciclo; al borrar una nota, sus subpáginas pasan a su abuela. Un diagrama
+  (`diagrama_documentacion`) guarda su contenido como JSON (elementos con tipo, texto, posición y tamaño
+  opcional, y flechas con etiqueta, estilo y punta).
+- Al sobrescribir una nota o un diagrama se guarda su estado anterior en `version_documentacion` si cambia el
+  título o el contenido, y se conservan las 50 versiones más recientes. Las versiones se borran con su nota o su
+  diagrama.
+- Los enlaces internos se resuelven al pintar la nota (no se guardan): `[[Título]]` por título, sin distinguir
+  mayúsculas ni acentos, y `#N` por número de issue de GitHub.
+- Los bloques de código y los diagramas Mermaid se interpretan al pintar. El intérprete de Mermaid cubre los
+  diagramas de flujo; ignora `style`, `classDef`, `class`, `linkStyle`, `click` y `subgraph`, y no admite flechas
+  bidireccionales ni varias flechas entre los mismos dos nodos.
+- Con la variable de entorno `GNOMILESTONE_DEBUG=1`, cada aviso de GTK se imprime con la pila de Python.
 
 ## Vencimientos
 
@@ -91,7 +110,7 @@ Preferencias cubre Sistema/Español/English.
 
 - **CI** (`.github/workflows/ci.yml`): en cada push a `main`, en cada pull request, a
   mano y como workflow reutilizable desde CD. Instala las dependencias del sistema
-  (PyGObject, GTK4, `gettext`, `xvfb`), ejecuta `ruff`, compila las traducciones y
+  (PyGObject, GTK4, Pygments, `gettext`, `xvfb`), ejecuta `ruff`, compila las traducciones y
   corre `pytest`.
 - **CD** (`.github/workflows/cd.yml`): al subir una etiqueta `vX.Y.Z`, ejecuta el CI
   sobre ese commit y, solo si pasa, deja en GitHub una release en borrador con el

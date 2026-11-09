@@ -5,7 +5,7 @@
 1. Create a project with the **+** button of the side panel and pick it in the list.
 2. Press **New task**, fill in the title, dates and, if you wish, column, priority, labels and assigned
    people, and save. With “Save and create another” you can add several in a row.
-3. Switch between List, Board, Gantt, Resources, Usage and Reports with the icon rail on the left.
+3. Switch between List, Board, Gantt, Resources, Usage, Reports and Documentation with the icon rail on the left.
 
 ## Working with the Gantt
 
@@ -31,6 +31,20 @@ List and the Gantt.
 Archive a task from its context menu, the Board card or the dialog; “Archive completed…” (archive menu of the
 bar) archives complete branches at 100 % in one go. To recover them, open “Archived tasks…” and press
 **Unarchive**.
+
+## Documenting a project
+
+1. Open **Documentation** in the rail and pick a subsection in the tree on the left (for example, Architecture ›
+   Overview).
+2. Press **New note**, choose a blank note or a template, write the title and the content in Markdown and save
+   with **Save**. Double-click a card to edit it; the expand button in its corner opens the whole note.
+3. Link notes, diagrams and tasks with `[[Title]]` and `#27`, and put code between fences with its language
+   (```` ```python ````). A flowchart can be written as ```` ```mermaid ```` or drawn in a **Diagrams**
+   subsection (for example, Flows).
+4. To organize, use **Subpages** on a card or change a note's “Parent page”; to recover an earlier text, use
+   **Versions** in the editing window.
+5. **Blueprint** (History, Milestones and Roadmap) fills itself from the tasks: mark tasks as milestones and give
+   them a date to see them in Milestones and Roadmap.
 
 ## Syncing with GitHub
 

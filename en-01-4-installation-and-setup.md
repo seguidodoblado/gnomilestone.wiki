@@ -9,7 +9,7 @@ GnoMilestone is distributed as a `.deb` package, built with `build-deb.sh` (requ
 sudo dpkg -i ../gnomilestone_*.deb
 ```
 
-The package declares `python3`, `python3-gi`, `python3-gi-cairo` and `gir1.2-gtk-4.0 (>= 4.10)` as
+The package declares `python3`, `python3-gi`, `python3-gi-cairo`, `gir1.2-gtk-4.0 (>= 4.10)` and `python3-pygments` as
 dependencies. To start it:
 
 ```sh
@@ -18,8 +18,8 @@ gnomilestone
 
 ## From source
 
-Requires Python 3.11+, PyGObject and the system's GTK 4 (the virtual environment is created with
-`--system-site-packages` to see them).
+Requires Python 3.11+, PyGObject and the system's GTK 4, and optionally Pygments (`python3-pygments`, to
+highlight code blocks); the virtual environment is created with `--system-site-packages` to see them.
 
 ```sh
 python3 -m venv --system-site-packages .venv

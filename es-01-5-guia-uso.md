@@ -5,7 +5,7 @@
 1. Crea un proyecto con el botón **+** del panel lateral y elígelo en la lista.
 2. Pulsa **Nueva tarea**, rellena título, fechas y, si quieres, columna, prioridad, etiquetas y personas
    asignadas, y guarda. Con «Guardar y crear otra» puedes dar de alta varias seguidas.
-3. Cambia entre Lista, Tablero, Gantt, Recursos, Uso e Informes con el rail de iconos de la izquierda.
+3. Cambia entre Lista, Tablero, Gantt, Recursos, Uso, Informes y Documentación con el rail de iconos de la izquierda.
 
 ## Trabajar con el Gantt
 
@@ -31,6 +31,21 @@ tarea y se ve en el Tablero, la Lista y el Gantt.
 Archiva una tarea desde su menú contextual, la tarjeta del Tablero o el diálogo; «Archivar completadas…» (menú
 de archivo de la barra) archiva de golpe las ramas completas al 100 %. Para recuperarlas, abre «Tareas
 archivadas…» y pulsa **Desarchivar**.
+
+## Documentar un proyecto
+
+1. Abre **Documentación** en el rail y elige una subsección en el árbol de la izquierda (por ejemplo,
+   Arquitectura › Visión general).
+2. Pulsa **Nueva nota**, elige una nota en blanco o una plantilla, escribe el título y el contenido en Markdown y
+   guarda con **Guardar**. Doble clic en una tarjeta para editarla; el botón de ampliar de su esquina abre la nota
+   entera.
+3. Enlaza notas, diagramas y tareas con `[[Título]]` y `#27`, y pon código entre vallas con su lenguaje
+   (```` ```python ````). Un diagrama de flujo puede escribirse como ```` ```mermaid ```` o dibujarse en una
+   subsección de **Diagramas** (por ejemplo, Flujos).
+4. Para ordenar, usa **Subpáginas** en una tarjeta o cambia la «Página padre» de una nota; para recuperar un
+   texto anterior, **Versiones** en la ventana de edición.
+5. **Blueprint** (Historial, Hitos y Roadmap) se rellena solo a partir de las tareas: marca tareas como hito y
+   dales fecha para verlas en Hitos y Roadmap.
 
 ## Sincronizar con GitHub
 
