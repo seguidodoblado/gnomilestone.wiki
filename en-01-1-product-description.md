@@ -23,9 +23,18 @@ labels, comments, priority and board columns in sync.
 
 ## Main features
 
-- **Projects and tasks**: create/delete projects, tasks and subtasks with hierarchy, board column, dates,
-  duration, % complete, milestones, dependencies (with cycle detection), people assignment with their
-  dedication, priority, colored labels and comments.
+- **Projects and tasks**: create and delete projects. Inside each one, create, edit and delete tasks and subtasks
+  with:
+    - Hierarchy (parent/child, at any depth).
+    - Board column (`estado_tablero`), configurable per project.
+    - Start and end dates, duration and deadline (`fecha_limite`).
+    - Percentage complete and milestones (a task marked as a milestone requires a date).
+    - Dependencies between tasks, with cycle detection.
+    - Assignment of people (resources), with suggestions under the field (one click assigns) and on-the-fly
+      creation if the name did not exist, and a dedication percentage per person.
+    - Priority (none, low, medium or high) and colored labels (see
+      [User interface](en-01-2-user-interface)).
+    - Comments per task and archiving of the tasks that no longer matter.
 - **Views of a project**: List, Kanban board, Gantt, Resources, Resource usage, Reports and Documentation, plus a
   global Gantt that overlays several projects.
 - **Due dates**: names in orange or red depending on the planned end and the deadline, with a slack flag in

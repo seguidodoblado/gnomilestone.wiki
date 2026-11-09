@@ -24,20 +24,18 @@ tablero.
 
 ## Características principales
 
-Alta y baja de proyectos. Dentro de cada uno, alta/edición/borrado de tareas y
-subtareas con:
-
-- Jerarquía (padre/hija, a cualquier profundidad).
-- Columna del tablero (`estado_tablero`), configurable por proyecto.
-- Fechas de inicio y fin, duración y fecha límite (`fecha_limite`).
-- Porcentaje completado e hitos (una tarea marcada como hito exige fecha).
-- Dependencias entre tareas, con detección de ciclos.
-- Asignación de personas (recursos), con sugerencias bajo el campo (un clic asigna) y
-  alta al vuelo si el nombre no existía, y un porcentaje de dedicación por persona.
-- Prioridad (sin prioridad, baja, media o alta) y etiquetas de colores (ver [Interfaz de usuario](es-01-2-interfaz-usuario)).
-- Comentarios por tarea y archivo de las tareas que
-  ya no interesan.
-
+- **Proyectos y tareas**: alta y baja de proyectos. Dentro de cada uno, alta, edición y borrado de tareas y
+  subtareas con:
+    - Jerarquía (padre/hija, a cualquier profundidad).
+    - Columna del tablero (`estado_tablero`), configurable por proyecto.
+    - Fechas de inicio y fin, duración y fecha límite (`fecha_limite`).
+    - Porcentaje completado e hitos (una tarea marcada como hito exige fecha).
+    - Dependencias entre tareas, con detección de ciclos.
+    - Asignación de personas (recursos), con sugerencias bajo el campo (un clic asigna) y alta al vuelo si el
+      nombre no existía, y un porcentaje de dedicación por persona.
+    - Prioridad (sin prioridad, baja, media o alta) y etiquetas de colores (ver
+      [Interfaz de usuario](es-01-2-interfaz-usuario)).
+    - Comentarios por tarea y archivo de las tareas que ya no interesan.
 - **Vistas de un proyecto**: Lista, Tablero Kanban, Gantt, Recursos, Uso de recursos, Informes y Documentación,
   más un Gantt global que superpone varios proyectos.
 - **Vencimientos**: nombres en naranja o rojo según el final planificado y la fecha límite, con bandera de
