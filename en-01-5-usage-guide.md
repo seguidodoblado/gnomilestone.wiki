@@ -15,10 +15,18 @@
   change the scale; Quarterly and Annual mark months.
 - Double click a bar or a row, or right click, to edit, archive or delete the task.
 
+## List
+
+The `⋯` button next to the filter chooses the visible columns (the choice is remembered); turn on “Issue” to get a
+link to each task's GitHub issue, and drag the edge of a header to change a column's width.
+
 ## Board and completed column
 
-Drag the cards between columns. In the Board's gear you can create, rename, reorder and delete columns, and
+Drag the cards between columns, or within a column to order them: a colored line marks where the card will land. In the Board's gear you can create, rename, reorder and delete columns, and
 mark with ✓ the one that is “completed”: tasks that enter it go to 100 %.
+
+If you complete a task that depends on unfinished ones (at 100 %, from the dialog or by dragging it to the completed
+column), a warning shows them and lets you cancel or complete anyway.
 
 ## Labels and priority
 
@@ -31,6 +39,12 @@ List and the Gantt.
 Archive a task from its context menu, the Board card or the dialog; “Archive completed…” (archive menu of the
 bar) archives complete branches at 100 % in one go. To recover them, open “Archived tasks…” and press
 **Unarchive**.
+
+## Seeing the work rhythm
+
+Open **Reports** and look at the “Work rhythm” panel (bottom right): a heat map of each day's activity, with an
+Annual/Monthly selector; the hotter the color, the more activity. What counts as activity and how much each kind
+of change weighs is in [Technical specifications](en-01-3-technical-specifications).
 
 ## Documenting a project
 

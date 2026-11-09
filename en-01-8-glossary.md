@@ -20,6 +20,9 @@ the “Status” field of a GitHub Project.
 **Dedication**
 : The percentage of their time that a person spends on a task. The Usage view adds up dedication per day.
 
+**History (of a task)**
+: A task's recorded changes (column, progress, dates…), with their date. It feeds the dialog's “History” tab and the Work rhythm.
+
 **Internal link**
 : Link inside a note to another note, a diagram or a task: `[[Title]]` or `#27` (GitHub issue).
 
@@ -70,3 +73,9 @@ shown.
 
 **Version (of a note)**
 : Earlier state of a note or a diagram, kept when it is overwritten with “Save” (up to 50).
+
+**Weight (of an event)**
+: What a history change contributes to its day's activity in the Work rhythm: 3 column and actual end, 2 progress and planning, 1 creation, start and deadline.
+
+**Work rhythm**
+: A Reports panel with a heat map of each day's activity, computed with the weights of the history changes.

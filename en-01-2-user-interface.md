@@ -3,7 +3,9 @@
 ## Main window
 
 A collapsible side panel lists the projects (create, delete, and an edit and a delete button for each one);
-choosing one shows its detail. The header gives access to **Preferences** and **About**. The project bar has
+choosing one shows its detail. The “Nombre” field above it filters the list as you type (anywhere in the name,
+case-insensitive). Enter opens the project whose name is exactly the typed one and, if there is none, creates a
+new project with that name; the “+” button always creates, even if the name is repeated. The header gives access to **Preferences** and **About**. The project bar has
 the “New task” button, the “Show completed” filter, the archive menu, the project labels button and the
 buttons to link and sync with GitHub.
 
@@ -12,12 +14,22 @@ buttons to link and sync with GitHub.
 A vertical icon rail (Planner style) gives access to the views of a project.
 
 - **List**: a flat listing with hierarchy indentation (connector lines in the style of `tree`), text search
-  and a filter by board column. Columns: title, assignee, column, priority, labels, start, planned,
-  deadline, duration and % complete (with the % symbol).
+  and a filter by board column. Columns: title, assignee, column (with a dot in the color of that board
+  column), priority, labels, issue, start, planned, deadline, duration and % complete (with the % symbol). The
+  `⋯` button next to the filter chooses which columns are shown (all but “Issue”, which starts hidden; “Title”
+  cannot be hidden) and the choice is remembered between sessions. The “Issue” column shows `#N` as a link that
+  opens the GitHub issue in the browser, and is empty if the task has no issue. Every column, “Title”
+  included, can be narrowed and widened by dragging the right edge of its header. After saving an edited task,
+  the list keeps the selection and its position.
 - **Board (Kanban)**: one column per board column, each with its own color, with cards you can drag between
   them. Create, rename, reorder and delete columns from a settings button of this view (tasks left without a
   column are migrated). Each card shows the priority icon, the title, the avatars, the labels and buttons to
-  archive and delete the task. One column can be marked as the “completed” one (see *Completed column*
+  archive and delete the task. A subtask shows above its title a chip with its parent task's name (`↑ Parent`),
+  and a task with subtasks shows “Subtasks: x/y” and a bar with those at 100 %. While dragging, the card itself
+  follows the pointer, and a colored line marks where it will land: before or after the card it is dropped on
+  (depending on whether the pointer is in its upper or lower half), or at the end of the column when dropped on
+  a gap or on an empty column. The position is kept and it is the same order the List and the Gantt use
+  (reordering on the Board also reorders sibling tasks there). One column can be marked as the “completed” one (see *Completed column*
   below).
 - **Gantt**: a task tree synchronized in scroll with the bars (split in a draggable `Gtk.Paned`, tree columns
   resizable separately). It includes:
@@ -42,12 +54,31 @@ A vertical icon rail (Planner style) gives access to the views of a project.
   person is already assigned on an ancestor, the child task does not add its load again. Bars also carry the
   slack line and the deadline flag, with the same colors and tooltip as in the Gantt, and the date ruler is
   the same as the Gantt's.
-- **Reports**: a visual panel with overall progress, tasks by status (bars), progress by blocks (not
-  started/in progress/completed, in a pie chart) and date alerts (overdue tasks, planning exceeded, due in
-  7 days, and the number of active resources). Below, the distribution by person (tasks and average progress)
-  and the critical path: the tasks with a red alert on a 7-day timeline.
+- **Reports**: a summary (tasks, completed and average progress) and, below it, the panels: overall progress;
+  tasks by status (bars or pie chart, your choice); progress rate (burndown or burnup of the completed tasks,
+  with its deviation from the ideal); progress by blocks (not started, in progress and completed); time risk
+  (red alerts, planning exceeded, due in 7 days and active resources); distribution by person (tasks and
+  average progress); critical path (the chain of dependencies and a 7-day timeline centered on the first
+  critical event); and the **work rhythm**, a heat map of daily activity (see [Work rhythm](#work-rhythm)).
 - **Documentation**: the project's own documentation (see
   [Project documentation](#project-documentation)).
+
+## Work rhythm
+
+This is the Reports panel that shows, as a heat map, how much work was done each day in the project. Each cell is
+a day; the hotter its color, the more recorded activity that day had compared with the most active day in the
+project's history (green, blue, yellow, orange and red; gray with an outline when there was none). The selector at
+the top right switches between two views:
+
+- **Annual**: one cell per day of the current year (24 columns × 16 rows, left to right and top to bottom from
+  January 1st).
+- **Monthly**: one cell per day of the current month (7 columns × 5 rows, from day 1).
+
+Activity comes from the tasks' history: every recorded change adds a weight to the day it happened, and the
+changes to the most important things (column, actual end date) weigh more than the minor ones. The exact weights,
+and what counts and what does not, are in [Technical specifications](en-01-3-technical-specifications#work-rhythm-activity-and-weights).
+The panel is recomputed every time the project view refreshes (when saving a task, dragging on the Board or the
+Gantt, or syncing with GitHub). At the bottom, a legend of the color scale and the total recorded activity.
 
 ## Global Gantt
 
@@ -140,18 +171,31 @@ maximized) with tabs:
 
 - **General**: title, description, parent task, column, priority and labels. The description is written in
   Markdown with a formatting bar (bold, italic, strikethrough, code, link, heading, lists, task list and
-  quote) and can be switched to a rendered preview. The parent task is chosen from a searchable list that
-  shows the hierarchy with the same connectors as the List.
+  quote) and can be switched to a rendered preview. Pressing Enter on a list, numbered list, task list or quote line
+  starts the next line with its prefix (numbering continues and checkboxes start unchecked); Enter on an empty
+  item removes the prefix and ends the list, and Shift+Enter breaks the line without a prefix. The line
+  buttons (heading, lists, quote) are toggles: pressing them again removes the prefix, the numbered list
+  included. The parent task is chosen from a searchable list that
+  shows the hierarchy with the same connectors as the List; the search looks anywhere in the title.
 - **Dates and progress**: start, planned end (“Planned”), deadline (“Deadline”), duration in days and %
   complete. Each date is chosen in a calendar with shortcuts (Today, Tomorrow, Next week —the following
   Monday— and No date) that apply and close at once; the day marked in the calendar is confirmed with
   “Apply”. Duration, start and end stay consistent: changing the duration moves the end, changing the end
   recomputes the duration and changing the start shifts the end keeping the duration. The percentage is set
   with a slider and 0/25/50/75/100 % buttons. A milestone hides the end and the duration and requires a start
-  date.
+  date. The planned end is the last day, inclusive (from the 11th to the 15th is 5 days), as the tooltip of those
+  fields explains. “Planned (initial)” stores the baseline planning the first time it is saved and stays locked
+  until you tick “Unlock editing”. “Actual end” fills itself: on reaching 100 % (with the slider, the buttons or
+  by moving to the completed column) it takes today's date if it was empty, and it is cleared when going below
+  100 %; a date set by hand is respected while the task stays complete.
 - **Assignments**: assigned people with their dedication (slider and 0/25/50/75/100 % buttons).
 - **Dependencies**: a searchable list with hierarchy; a dependency that would create a cycle is rejected.
+  Completing a task (100 % or the completed column, in the dialog or by dragging on the Board) when some
+  dependency is not at 100 % opens a warning that names them with their percentage and offers “Cancel” or
+  “Complete anyway”.
 - **Comments** (only when editing an already saved task).
+- **History** (only when editing): the task's recorded changes, newest first, each with its date and, when a value
+  changes, “before → after”. It is the source of the [Work rhythm](#work-rhythm) in Reports.
 
 Validation errors mark the specific field in red and take you to its tab. Closing with unsaved changes asks
 for confirmation. When creating there is a “Save and create another” button, and when editing, “Archive” and

@@ -18,3 +18,8 @@ GnoMilestone has no tags or releases yet: the package version is 0.1.0-1 and all
 - **2026-11-09**: Documentation section in each project (issue #27): navigation tree and search, notes as cards
   with templates, status, subpages, internal links and earlier versions, highlighted code blocks, Mermaid
   flowcharts, a built-in diagram editor and the Blueprint timelines (History, Milestones and Roadmap).
+- **2026-11-09 (manual testing of the task dialog, issue #17)**: Enter continues description lists and line buttons are
+  toggles; an actual end date that fills itself and a warning when completing with unfinished dependencies; in the
+  List, a visible-columns menu, an “Issue” column with a link and the column's color dot; on the Board, a drag icon,
+  a target line, ordering by dragging and the parent-child relation; a name filter in the project panel; and a fix
+  for a duplicate issue when editing a just-created task.

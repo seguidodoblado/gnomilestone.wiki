@@ -15,10 +15,19 @@
   cambias la escala; Trimestral y Anual marcan meses.
 - Doble clic en una barra o en una fila, o clic derecho, para editar, archivar o eliminar la tarea.
 
+## Lista
+
+El botón `⋯` junto al filtro elige las columnas visibles (la elección se recuerda); activa «Issue» para tener un
+enlace al issue de GitHub de cada tarea, y arrastra el borde de una cabecera para cambiar el ancho de la columna.
+
 ## Tablero y columna de completadas
 
-Arrastra las tarjetas entre columnas. En el engranaje del Tablero puedes crear, renombrar, ordenar y borrar
+Arrastra las tarjetas entre columnas, o dentro de una columna para ordenarlas: una línea de color marca dónde
+caerá la tarjeta. En el engranaje del Tablero puedes crear, renombrar, ordenar y borrar
 columnas, y marcar con ✓ la que sea «de completadas»: las tareas que entren en ella pasarán al 100 %.
+
+Si completas una tarea que depende de otras sin terminar (al 100 %, desde el diálogo o arrastrándola a la columna de
+completadas), un aviso te las muestra y te deja cancelar o completar de todos modos.
 
 ## Etiquetas y prioridad
 
@@ -31,6 +40,12 @@ tarea y se ve en el Tablero, la Lista y el Gantt.
 Archiva una tarea desde su menú contextual, la tarjeta del Tablero o el diálogo; «Archivar completadas…» (menú
 de archivo de la barra) archiva de golpe las ramas completas al 100 %. Para recuperarlas, abre «Tareas
 archivadas…» y pulsa **Desarchivar**.
+
+## Ver el ritmo de trabajo
+
+Abre **Informes** y mira el panel «Ritmo de trabajo» (abajo a la derecha): un mapa de calor de la actividad de cada
+día, con el selector Anual/Mensual; cuanto más caliente el color, más actividad. Lo que cuenta como actividad y
+cuánto pesa cada tipo de cambio está en [Especificaciones técnicas](es-01-3-especificaciones-tecnicas).
 
 ## Documentar un proyecto
 

@@ -3,7 +3,10 @@
 ## Ventana principal
 
 Un panel lateral colapsable lista los proyectos (alta, baja, y los botones de editar y eliminar de cada
-uno); al elegir uno se muestra su detalle. La cabecera da acceso a **Preferencias** y a **Acerca de**. La
+uno); al elegir uno se muestra su detalle. El campo «Nombre» de arriba filtra la lista mientras se escribe (en
+cualquier parte del nombre, sin distinguir mayúsculas). Intro abre el proyecto cuyo nombre sea exactamente el
+escrito y, si no hay ninguno, crea uno nuevo con ese nombre; el botón «+» crea siempre, aunque el nombre se
+repita. La cabecera da acceso a **Preferencias** y a **Acerca de**. La
 barra del proyecto tiene el botón «Nueva tarea», el filtro «Mostrar completadas», el menú de archivo, el
 botón de etiquetas del proyecto y los botones para vincular y sincronizar con GitHub.
 
@@ -15,13 +18,24 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
 
 - **Lista**: listado plano con indentación de jerarquía (líneas conectoras estilo
   `tree`), búsqueda por texto y filtro por columna del tablero. Columnas: título,
-  asignado, columna, prioridad, etiquetas, inicio, planificado, límite, duración y
-  % completado (con el símbolo %).
+  asignado, columna (con un punto del color de esa columna del tablero), prioridad, etiquetas, issue, inicio,
+  planificado, límite, duración y % completado (con el símbolo %). El botón `⋯` junto al filtro elige qué
+  columnas se ven (todas salvo «Issue», que empieza oculta; «Título» no se puede ocultar) y la elección se
+  recuerda entre sesiones. La columna «Issue» muestra `#N` como enlace que abre el issue de GitHub en el
+  navegador; vacía si la tarea no tiene issue. Todas las columnas, «Título» incluida, se pueden estrechar y
+  ensanchar arrastrando el borde derecho de su cabecera. Al guardar una tarea editada, la lista conserva la
+  selección y su posición.
 - **Tablero (Kanban)**: una columna por cada columna del tablero, cada una con su
   propio color, con tarjetas arrastrables entre ellas. Alta, renombrado, reordenación
   y borrado de columnas desde un botón de ajustes propio de esta vista (con migración
   de las tareas que queden sin columna). Cada tarjeta muestra el icono de prioridad, el
-  título, los avatares, las etiquetas y botones para archivar y eliminar la tarea.
+  título, los avatares, las etiquetas y botones para archivar y eliminar la tarea. Una subtarea muestra encima
+  del título un chip con el nombre de su tarea padre (`↑ Padre`) y una tarea con subtareas muestra
+  «Subtareas: x/y» y una barra con las que están al 100 %. Al arrastrar, lo que sigue al puntero es la propia
+  tarjeta, y una línea de color marca dónde caerá: antes o después de la tarjeta sobre la que se suelta (según
+  la mitad superior o inferior en que esté el puntero), o al final de la columna si se suelta en un hueco o en
+  una columna vacía. La posición se conserva y es el mismo orden que usan la Lista y el Gantt (reordenar en el
+  Tablero reordena también allí a las tareas hermanas).
   Una de las columnas se puede marcar como «de completadas» (ver
   [Columna de completadas](#columna-de-completadas)).
 - **Gantt**: árbol de tareas sincronizado en scroll con las barras (reparto en un
@@ -48,13 +62,33 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
   tarea hija no vuelve a sumar su carga. Las barras llevan también la línea de holgura y
   la bandera de la fecha límite, con los mismos colores y el mismo tooltip que en el
   Gantt, y la regla de fechas es la misma que la del Gantt.
-- **Informes**: panel visual con progreso global, tareas por estado (barras), avance
-  por bloques (sin empezar/en curso/completadas, en un gráfico circular) y alertas de
-  fechas (tareas vencidas, con planificación superada, próximas a 7 días, y número de
-  recursos activos). Debajo, el reparto por persona (tareas y progreso medio) y la ruta
-  crítica: las tareas con alerta roja sobre una línea de tiempo de 7 días.
+- **Informes**: un resumen (tareas, completadas y progreso medio) y, debajo, los paneles: progreso global;
+  tareas por estado (barras o gráfico circular, a elegir); ritmo de avance (burndown o burnup de las tareas
+  completadas, con su desviación respecto al ideal); avance por bloques (sin empezar, en curso y completadas);
+  riesgo temporal (alertas rojas, planificación pasada, próximas 7 días y recursos activos); reparto por
+  persona (tareas y progreso medio); ruta crítica (la cadena de dependencias y una línea de tiempo de 7 días
+  centrada en el primer evento crítico) y el **ritmo de trabajo**, un mapa de calor de la actividad diaria (ver
+  [Ritmo de trabajo](#ritmo-de-trabajo)).
 - **Documentación**: la documentación propia del proyecto (ver
   [Documentación del proyecto](#documentación-del-proyecto)).
+
+## Ritmo de trabajo
+
+Es el panel de Informes que muestra, como un mapa de calor, cuánto se ha trabajado cada día en el proyecto.
+Cada casilla es un día; cuanto más caliente su color, más actividad registrada tuvo ese día respecto al día más
+activo del historial del proyecto (verde, azul, amarillo, naranja y rojo; gris con borde si no hubo ninguna). El
+selector de arriba a la derecha alterna entre dos vistas:
+
+- **Anual**: una casilla por cada día del año en curso (24 columnas × 16 filas, de izquierda a derecha y de
+  arriba abajo desde el 1 de enero).
+- **Mensual**: una casilla por cada día del mes en curso (7 columnas × 5 filas, desde el día 1).
+
+La actividad sale del historial de las tareas: cada cambio registrado suma un peso al día en que ocurrió, y los
+cambios de lo más importante (columna, fecha de fin real) pesan más que los de menor entidad. Los pesos exactos,
+qué cuenta y qué no están en [Especificaciones técnicas](es-01-3-especificaciones-tecnicas#ritmo-de-trabajo-actividad-y-pesos).
+El panel se vuelve a calcular cada vez que la vista del proyecto se refresca (al guardar una tarea, arrastrar
+en el Tablero o el Gantt, o sincronizar con GitHub). Al pie, una leyenda de la escala de color y el total de
+actividad registrada.
 
 ## Gantt global
 
@@ -151,8 +185,13 @@ dependiente de la principal, para poder maximizarla) con pestañas:
 - **General**: título, descripción, tarea padre, columna, prioridad y etiquetas. La
   descripción se escribe en Markdown con una barra de formato (negrita, cursiva,
   tachado, código, enlace, título, listas, lista de tareas y cita) y se puede alternar
-  con una vista previa renderizada. La tarea padre se elige en una lista con búsqueda
-  que muestra la jerarquía con los mismos conectores que la Lista.
+  con una vista previa renderizada. Al pulsar Enter en una línea de lista, lista numerada, lista de tareas o cita,
+  la línea siguiente empieza con su prefijo (la numeración sigue y las casillas nacen sin marcar); pulsar Enter
+  en un elemento vacío quita el prefijo y termina la lista, y Mayús+Enter salta de línea sin prefijo. Los
+  botones de línea (título, listas, cita) son interruptores: pulsarlos de nuevo quita el prefijo, también el de
+  la lista numerada. La tarea padre se elige en una lista con búsqueda
+  que muestra la jerarquía con los mismos conectores que la Lista; la búsqueda mira en cualquier parte del
+  título.
 - **Fechas y progreso**: inicio, final planificado («Planificado»), fecha límite
   («Límite»), duración en días y porcentaje completado. Cada fecha se elige en un
   calendario con atajos (Hoy, Mañana, Próxima semana —el lunes siguiente— y Sin fecha),
@@ -160,12 +199,22 @@ dependiente de la principal, para poder maximizarla) con pestañas:
   «Aplicar». Duración, inicio y final se mantienen coherentes: cambiar la duración
   mueve el final, cambiar el final recalcula la duración y cambiar el inicio desplaza el
   final conservando la duración. El porcentaje se ajusta con un deslizador y botones
-  de 0/25/50/75/100 %. Un hito oculta el final y la duración y exige fecha de inicio.
+  de 0/25/50/75/100 %. Un hito oculta el final y la duración y exige fecha de inicio. El final planificado es el último
+  día inclusive (del 11 al 15 son 5 días), como explica el tooltip de esos campos. «Planificado inicial» guarda
+  la planificación base en la primera vez que se guarda y queda bloqueado hasta marcar «Desbloquear edición».
+  «Final real» se rellena solo: al llegar al 100 % (con el deslizador, los botones o al pasar a la columna de
+  completadas) toma la fecha de hoy si estaba vacío, y al bajar de 100 % se borra; una fecha puesta a mano se
+  respeta mientras la tarea siga completa.
 - **Asignaciones**: personas asignadas con su dedicación (deslizador y botones de
   0/25/50/75/100 %).
 - **Dependencias**: lista con búsqueda y jerarquía; una dependencia que crearía un
-  ciclo se rechaza.
+  ciclo se rechaza. Completar una tarea (100 % o columna de completadas, en el diálogo o arrastrando en el
+  Tablero) cuando alguna dependencia no está al 100 % abre un aviso que las nombra con su porcentaje y ofrece
+  «Cancelar» o «Completar de todos modos».
 - **Comentarios** (solo al editar una tarea ya guardada).
+- **Historial** (solo al editar): los cambios registrados de la tarea, del más reciente al más antiguo, cada uno con
+  su fecha y, si cambia un valor, «antes → después». Es la fuente del [Ritmo de trabajo](#ritmo-de-trabajo) de
+  Informes.
 
 Los errores de validación marcan en rojo el campo concreto y llevan a su pestaña. Cerrar
 con cambios sin guardar pide confirmación. Al crear hay un botón «Guardar y crear otra»

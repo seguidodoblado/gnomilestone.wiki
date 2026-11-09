@@ -19,3 +19,8 @@ figuran en la sección `[Unreleased]` del CHANGELOG. El desarrollo, por fechas:
   tarjetas con plantillas, estado, subpáginas, enlaces internos y versiones anteriores, bloques de código
   coloreados, diagramas Mermaid de flujo, editor de diagramas propio y las líneas de tiempo de Blueprint
   (Historial, Hitos y Roadmap).
+- **2026-11-09 (pruebas manuales de la modal de tarea, issue #17)**: Enter continúa las listas de la descripción y los
+  botones de línea son interruptores; fin real que se rellena solo y aviso al completar con dependencias sin
+  terminar; en la Lista, menú de columnas visibles, columna «Issue» con enlace y punto de color de la columna; en el
+  Tablero, icono de arrastre, línea de destino, orden por arrastre y relación padre-hijo; filtro por nombre en el
+  panel de proyectos; y corrección de un issue duplicado al editar una tarea recién creada.

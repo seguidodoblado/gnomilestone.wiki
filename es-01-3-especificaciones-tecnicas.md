@@ -4,7 +4,7 @@
 
 - Python 3.11+ con GTK 4 (≥ 4.10) y PyGObject (≥ 3.46); Pygments es opcional (colorea los bloques de código y, sin él, se muestran sin colores)
 - Persistencia en SQLite (`~/.local/share/gnomilestone/gnomilestone.db`), con migraciones por
-  `PRAGMA user_version` (versión actual: 23)
+  `PRAGMA user_version` (versión actual: 29)
 - GitHub: API REST y GraphQL con `urllib` (sin librerías de terceros)
 - Licencia GPL-3.0 o posterior; el «Acerca de» usa la licencia predefinida de GTK
 
@@ -20,10 +20,11 @@
 ## Datos
 
 Tablas: `proyecto`, `estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`, `comentario`,
-`etiqueta`, `tarea_etiqueta`, `github_descartado` y, para la documentación, `subseccion_documentacion`,
+`etiqueta`, `tarea_etiqueta`, `historial_tarea`, `github_descartado` y, para la documentación, `subseccion_documentacion`,
 `nota_documentacion`, `diagrama_documentacion` y `version_documentacion`. Las tareas guardan, además de los campos de la vista,
-`prioridad` (0 ninguna a 3 alta), `archivada`, `porcentaje_previo` y los identificadores de GitHub
-(`github_issue_number`, `github_item_id`, `github_url`). Las columnas del tablero tienen una marca
+`prioridad` (0 ninguna a 3 alta), `archivada`, `porcentaje_previo`, `fecha_fin_planificada_inicial`,
+`fecha_fin_real` y los identificadores de GitHub (`github_issue_number`, `github_issue_id`, `github_item_id`,
+`github_url`). Las columnas del tablero tienen una marca
 `es_final`. La migración se aplica sola al abrir la base de datos y no se deshace: conviene copiarla antes de
 actualizar.
 
@@ -45,6 +46,44 @@ actualizar.
   bidireccionales ni varias flechas entre los mismos dos nodos.
 - Con la variable de entorno `GNOMILESTONE_DEBUG=1`, cada aviso de GTK se imprime con la pila de Python.
 
+## Ritmo de trabajo: actividad y pesos
+
+El panel «Ritmo de trabajo» de Informes (ver [Interfaz de usuario](es-01-2-interfaz-usuario#ritmo-de-trabajo)) pinta la
+**actividad registrada** de cada día a partir de `historial_tarea`, la tabla donde `actualizar_tarea` (y la
+creación de la tarea) anotan un evento por cada campo que cambia de verdad.
+
+| Evento (`tipo`) | Lo genera | Peso |
+| --- | --- | :---: |
+| `estado` | Cambiar de columna del tablero | 3 |
+| `fin_real` | Cambiar la fecha de fin real (p. ej. al completar la tarea) | 3 |
+| `progreso` | Cambiar el % completado | 2 |
+| `planificacion` | Cambiar el final planificado | 2 |
+| `planificacion_base` | Cambiar el planificado inicial | 2 |
+| `creacion` | Crear la tarea | 1 |
+| `fecha_inicio` | Cambiar la fecha de inicio | 1 |
+| `limite` | Cambiar la fecha límite | 1 |
+
+Un evento de cualquier otro tipo pesaría 1; hoy no existe ninguno. La actividad de un día es la suma de los pesos
+de sus eventos (completar una tarea desde el diálogo suele sumar 8: progreso, columna y fin real). Detalles:
+
+- **Qué cuenta.** Solo los cambios de esos campos hechos desde la aplicación o traídos de GitHub al
+  sincronizar (que cuentan el día del sync, no el día en que se hicieron allí). Título, descripción, etiquetas,
+  asignaciones, comentarios y archivar no generan eventos. Cuentan también las tareas archivadas, y no hay
+  actividad anterior a la existencia del historial.
+- **Escala de color.** La intensidad de un día es su actividad dividida por la del día más activo de **todo** el
+  historial (no solo del periodo mostrado). Un día sin actividad se pinta en gris con borde; el resto, sobre una
+  escala continua verde, azul, amarillo, naranja y rojo.
+- **Vistas.** Anual: 24 × 16 casillas, una por día del año en curso (365 o 366; las sobrantes quedan vacías).
+  Mensual: 7 × 5 casillas, una por día del mes en curso. No se alinean con los días de la semana.
+- **Total de la leyenda.** «Actividad registrada · N eventos» muestra la suma de los pesos de todo el historial
+  (no el número de eventos ni solo el periodo visible).
+- **Fecha del evento.** Se guarda en UTC (`datetime('now')` de SQLite) y se compara con «hoy» en hora local, así
+  que un cambio cercano a la medianoche puede caer en el día anterior o posterior.
+- **Refresco.** Se recalcula con cada refresco de la vista del proyecto, no en tiempo real.
+
+Los mismos eventos alimentan la pestaña «Historial» del diálogo de tarea y el burndown/burnup de Informes (que
+cuenta los de tipo `progreso` cuyo valor nuevo es 100).
+
 ## Vencimientos
 
 El aviso rojo salta cuando falta el margen configurado (por defecto 1 día) o menos para la fecha límite, y el
@@ -60,7 +99,11 @@ GitHub Project (v2). La sincronización es bidireccional:
   que falten.
 - **Enviar (push)**: al cambiar una tarea vinculada, actualiza su issue en GitHub
   (incluido su estado abierto/cerrado según el % completado); si una tarea no tiene
-  issue asociado pero el proyecto sí tiene repositorio, crea uno nuevo.
+  issue asociado pero el proyecto sí tiene repositorio, crea uno nuevo. El vínculo de una tarea con su issue
+  (`github_issue_number`, `github_issue_id`, `github_item_id` y `github_url`) no se borra al guardar la tarea
+  desde una copia antigua (el almacén conserva el valor guardado si recibe uno vacío) y, al crear el issue, solo
+  se guardan su número y su URL sin reescribir el resto de la tarea: así una edición hecha mientras se envía
+  no hace que el siguiente envío cree un issue duplicado.
 
 También se sincronizan:
 
