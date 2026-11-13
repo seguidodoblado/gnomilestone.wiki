@@ -48,9 +48,24 @@ A vertical icon rail (Planner style) gives access to the views of a project.
     year in January). It is the same ruler that Usage uses.
   - Double click or context menu (right button) to edit/archive/delete a task, also available in List and
     Board.
-- **Resources**: create/edit people, with an avatar (color or local image; ready for the GitHub avatar when
-  linking) and workload per person.
-- **Resource usage**: occupancy over time per person; days above 100 % dedication are marked in red. If a
+- **Resources**: four categories (People, Equipment, Media and Places), each with its own filter; the view opens on People.
+  - Each person is a full-width **business card** with a gradient outline in the color of their avatar: avatar,
+    name, role, email and phone (a missing one reads “No role”, “No email”…) and, below, three tables (Equipment,
+    Media and Places) with all the data of each item. Every row has a pencil to edit it and a trash can to delete it;
+    the “+” of a section adds an existing one (with suggestions) or creates a new one and opens its form. The header
+    has edit, delete and fold; the button next to the filters folds or unfolds every card (the state is remembered
+    while the application is open; folded, the card keeps the summary “N equipment · N media · N places”).
+  - **Equipment** (hardware): type, brand, model, serial number, purchase date, warranty until, status and notes.
+    **Media** (licenses and access): type, provider, identifier, expiry, cost and notes. **Places**: type (office,
+    remote, coworking…), address and notes. Each one is edited with its own form, which includes “Assigned to”. An
+    item belongs to at most one person; a person can have several. The Equipment, Media and Places filters show them
+    in a table with the columns of their type.
+  - Avatar: color, local image or **Fetch data from GitHub**, which fills in the full name, public email and avatar
+    of the GitHub user (the one set on the person or, if none, their name; it uses the connected GitHub account).
+    A person's pencil opens name, GitHub user, role, email, phone and global scope.
+  - Deleting a resource asks for confirmation and says how many tasks it leaves unassigned and, for a person, how
+    many pieces of equipment, media and places become free.
+- **Resource usage**: occupancy over time per person (equipment, media and places do not count); days above 100 % dedication are marked in red. If a
   person is already assigned on an ancestor, the child task does not add its load again. Bars also carry the
   slack line and the deadline flag, with the same colors and tooltip as in the Gantt, and the date ruler is
   the same as the Gantt's.

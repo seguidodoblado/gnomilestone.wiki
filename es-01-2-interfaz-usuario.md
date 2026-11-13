@@ -55,9 +55,25 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
     Trimestral y Anual, meses (con el año en enero). Es la misma regla que usa Uso.
   - Doble clic o menú contextual (botón derecho) para editar, archivar o eliminar una tarea,
     también disponible en Lista y Tablero.
-- **Recursos**: alta/edición de personas, con avatar (color o imagen local; preparado
-  para el avatar de GitHub al vincular) y carga por persona.
-- **Uso de recursos**: ocupación en el tiempo por persona; los días con más del 100 %
+- **Recursos**: cuatro categorías (Personas, Equipos, Medios y Lugares), cada una con su filtro; la vista abre en Personas.
+  - Cada persona es una **tarjeta de visita** a todo el ancho, con el contorno degradado del color de su avatar:
+    avatar, nombre, cargo, email y teléfono (si falta alguno, se lee «Sin cargo», «Sin email»…) y, debajo, tres
+    tablas (Equipos, Medios y Lugares) con todos los datos de cada elemento. Cada fila tiene un lápiz para editarlo y
+    una papelera para eliminarlo; el «+» de la sección añade uno existente (con sugerencias) o crea uno nuevo y abre
+    su formulario. La cabecera lleva editar, eliminar y plegar; el botón junto a los filtros pliega o despliega todas
+    las tarjetas (el estado se recuerda mientras la aplicación está abierta; plegada, la tarjeta deja el resumen
+    «N equipos · N medios · N lugares»).
+  - **Equipos** (hardware): tipo, marca, modelo, número de serie, fecha de compra, garantía hasta, estado y notas.
+    **Medios** (licencias y accesos): tipo, proveedor, identificador, caducidad, coste y notas. **Lugares**: tipo
+    (oficina, remoto, coworking…), dirección y notas. Cada uno se edita con su propio formulario, que incluye
+    «Asignado a». Un equipo, un medio o un lugar pertenece como mucho a una persona; una persona puede tener varios.
+    Los filtros Equipos, Medios y Lugares los muestran en una tabla con las columnas de su tipología.
+  - Avatar: color, imagen local o **Traer datos de GitHub**, que rellena el nombre completo, el email público y el
+    avatar del usuario de GitHub (el indicado en la persona o, si no, su nombre; usa la cuenta de GitHub conectada).
+    El lápiz de la persona abre nombre, usuario de GitHub, cargo, email, teléfono y alcance global.
+  - Eliminar un recurso pide confirmación y dice cuántas tareas deja sin asignar y, en una persona, cuántos equipos,
+    medios y lugares quedan libres.
+- **Uso de recursos**: ocupación en el tiempo por persona (los equipos, medios y lugares no cuentan); los días con más del 100 %
   de dedicación se marcan en rojo. Si una persona ya está asignada en un ancestro, la
   tarea hija no vuelve a sumar su carga. Las barras llevan también la línea de holgura y
   la bandera de la fecha límite, con los mismos colores y el mismo tooltip que en el

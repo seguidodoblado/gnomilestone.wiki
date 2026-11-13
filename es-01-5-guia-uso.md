@@ -41,6 +41,13 @@ Archiva una tarea desde su menú contextual, la tarjeta del Tablero o el diálog
 de archivo de la barra) archiva de golpe las ramas completas al 100 %. Para recuperarlas, abre «Tareas
 archivadas…» y pulsa **Desarchivar**.
 
+## Gestionar recursos
+
+1. En **Recursos** abre el filtro Personas y da de alta a una persona con el campo de arriba; su tarjeta es su tarjeta de visita.
+2. Con el lápiz de la tarjeta rellena cargo, email y teléfono. Con el avatar puedes elegir color o imagen, o pulsar **Traer datos de GitHub** para rellenar nombre, email público y avatar de su usuario de GitHub.
+3. En las secciones Equipos, Medios y Lugares de la tarjeta, el **+** añade uno existente o crea uno nuevo y abre su formulario; el lápiz de cada fila lo edita y la papelera lo elimina (pide confirmación).
+4. Pliega las tarjetas con la flecha de su cabecera o todas a la vez con el botón junto a los filtros.
+
 ## Ver el ritmo de trabajo
 
 Abre **Informes** y mira el panel «Ritmo de trabajo» (abajo a la derecha): un mapa de calor de la actividad de cada

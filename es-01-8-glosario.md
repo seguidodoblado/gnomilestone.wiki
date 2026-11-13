@@ -62,7 +62,10 @@ prioridad.
 : Traer cambios de GitHub a GnoMilestone y enviar cambios de GnoMilestone a GitHub.
 
 **Recurso**
-: Persona, medio, equipo o lugar que se asigna a las tareas.
+: Persona, equipo, medio o lugar. Las personas se asignan a las tareas; los equipos (hardware), medios (licencias y accesos) y lugares pertenecen a una persona.
+
+**Tarjeta de visita**
+: Tarjeta de una persona en Recursos, con sus datos de contacto y las tablas de sus equipos, medios y lugares.
 
 **Ritmo de trabajo**
 : Panel de Informes con un mapa de calor de la actividad de cada día, calculada con los pesos de los cambios del historial.

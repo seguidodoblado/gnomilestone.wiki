@@ -37,6 +37,9 @@ labels, comments, priority and board columns in sync.
     - Comments per task and archiving of the tasks that no longer matter.
 - **Views of a project**: List, Kanban board, Gantt, Resources, Resource usage, Reports and Documentation, plus a
   global Gantt that overlays several projects.
+- **Resources**: each person is a business card with their equipment (hardware), media (licenses and access) and
+  workplaces, in editable tables with the data specific to each type; the profile, name and avatar can be fetched
+  from GitHub (see [User interface](en-01-2-user-interface)). Usage and Reports measure people only.
 - **Due dates**: names in orange or red depending on the planned end and the deadline, with a slack flag in
   the Gantt and in Usage.
 - **Completed column and archive**: optional; entering that column completes the task, and tasks that no

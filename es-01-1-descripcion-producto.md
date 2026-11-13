@@ -38,6 +38,9 @@ tablero.
     - Comentarios por tarea y archivo de las tareas que ya no interesan.
 - **Vistas de un proyecto**: Lista, Tablero Kanban, Gantt, Recursos, Uso de recursos, Informes y Documentación,
   más un Gantt global que superpone varios proyectos.
+- **Recursos**: cada persona es una tarjeta de visita con sus equipos (hardware), medios (licencias y accesos) y
+  lugares de trabajo, en tablas editables con los datos propios de cada tipo; el perfil, el nombre y el avatar se
+  pueden traer de GitHub (ver [Interfaz de usuario](es-01-2-interfaz-usuario)). Uso e Informes miden solo a las personas.
 - **Vencimientos**: nombres en naranja o rojo según el final planificado y la fecha límite, con bandera de
   holgura en el Gantt y en Uso.
 - **Columna de completadas y archivo**: opcional, entrar en esa columna completa la tarea; las tareas que

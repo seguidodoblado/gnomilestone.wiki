@@ -24,3 +24,7 @@ figuran en la sección `[Unreleased]` del CHANGELOG. El desarrollo, por fechas:
   terminar; en la Lista, menú de columnas visibles, columna «Issue» con enlace y punto de color de la columna; en el
   Tablero, icono de arrastre, línea de destino, orden por arrastre y relación padre-hijo; filtro por nombre en el
   panel de proyectos; y corrección de un issue duplicado al editar una tarea recién creada.
+- **2026-11-13 (recursos, issue #16)**: tarjeta de visita de cada persona con sus Equipos, Medios y Lugares en tablas
+  editables (plegables, con contorno degradado del color del avatar), formularios propios por tipología (hardware,
+  licencias y accesos, direcciones), relación persona-elemento, cargo, teléfono y usuario de GitHub, «Traer datos de
+  GitHub» (nombre, email público y avatar), confirmación al eliminar, y Uso e Informes solo para personas.

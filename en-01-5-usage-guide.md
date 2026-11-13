@@ -40,6 +40,13 @@ Archive a task from its context menu, the Board card or the dialog; “Archive c
 bar) archives complete branches at 100 % in one go. To recover them, open “Archived tasks…” and press
 **Unarchive**.
 
+## Managing resources
+
+1. In **Resources** open the People filter and add a person with the field at the top; their card is their business card.
+2. With the card's pencil fill in role, email and phone. With the avatar you can pick a color or an image, or press **Fetch data from GitHub** to fill in the name, public email and avatar of their GitHub user.
+3. In the Equipment, Media and Places sections of the card, the **+** adds an existing one or creates a new one and opens its form; each row's pencil edits it and the trash can deletes it (it asks for confirmation).
+4. Fold the cards with the arrow in their header, or all at once with the button next to the filters.
+
 ## Seeing the work rhythm
 
 Open **Reports** and look at the “Work rhythm” panel (bottom right): a heat map of each day's activity, with an

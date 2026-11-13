@@ -17,14 +17,33 @@
   puede ser anterior al inicio ni existir sin él, y la fecha límite no puede ser anterior al final planificado.
 - Un hito oculta el final y la duración.
 
+## Recursos
+
+- Un recurso tiene una de cuatro categorías (`personas`, `equipos`, `medios`, `lugares`) y puede ser global
+  (`es_global`: aparece y se asigna en todos los proyectos).
+- `persona_id` (clave foránea a otro recurso, `ON DELETE SET NULL`) liga un Equipo, un Medio o un Lugar con su
+  Persona: como mucho una por elemento, y nunca entre elementos que no sean personas (no hay relación Equipo↔Lugar,
+  etc.). En una Persona queda vacía, y si una Persona cambia de categoría sus elementos quedan libres. Al borrar una
+  persona sus elementos quedan sin asignar, no se borran.
+- Una Persona guarda además `cargo`, `telefono` y `github_login` (usuario de GitHub). La sincronización reconoce a
+  la persona por `github_login` y, si no, por el nombre, así que cambiar el nombre visible no la duplica.
+- Los datos propios de cada categoría (marca y modelo de un equipo, caducidad de una licencia, dirección de un
+  lugar…) están en `detalles`, un diccionario guardado como JSON y definido por categoría en `recurso_campos.py`;
+  añadir un campo no requiere migrar la base de datos.
+- «Traer datos de GitHub» consulta `GET /users/<login>` con el token de la cuenta conectada y descarga el avatar de
+  `github.com/<login>.png` (solo HTTPS, con caché en disco); rellena nombre, email público y avatar sin tocar el
+  cargo ni el teléfono.
+- La vista Uso y los Informes solo reciben a las personas.
+
 ## Datos
 
 Tablas: `proyecto`, `estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`, `comentario`,
-`etiqueta`, `tarea_etiqueta`, `historial_tarea`, `github_descartado` y, para la documentación, `subseccion_documentacion`,
+`etiqueta`, `tarea_etiqueta`, `historial_tarea`, `hito`, `usuario`, `github_descartado` y, para la documentación, `subseccion_documentacion`,
 `nota_documentacion`, `diagrama_documentacion` y `version_documentacion`. Las tareas guardan, además de los campos de la vista,
 `prioridad` (0 ninguna a 3 alta), `archivada`, `porcentaje_previo`, `fecha_fin_planificada_inicial`,
 `fecha_fin_real` y los identificadores de GitHub (`github_issue_number`, `github_issue_id`, `github_item_id`,
-`github_url`). Las columnas del tablero tienen una marca
+`github_url`). Un recurso guarda, además, `categoria`, `es_global`, `persona_id`, `cargo`, `telefono`, `github_login` y `detalles`
+(ver Recursos). Las columnas del tablero tienen una marca
 `es_final`. La migración se aplica sola al abrir la base de datos y no se deshace: conviene copiarla antes de
 actualizar.
 

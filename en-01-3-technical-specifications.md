@@ -18,14 +18,34 @@
   end.
 - A milestone hides the end and the duration.
 
+## Resources
+
+- A resource has one of four categories (`personas`, `equipos`, `medios`, `lugares`) and can be global
+  (`es_global`: it appears and can be assigned in every project).
+- `persona_id` (foreign key to another resource, `ON DELETE SET NULL`) links a piece of equipment, a medium or a
+  place to its person: at most one per item, and never between items that are not people (no equipment↔place
+  relation, etc.). It stays empty on a person, and if a person changes category their items become free. Deleting a
+  person leaves their items unassigned; they are not deleted.
+- A person also stores `cargo` (role), `telefono` (phone) and `github_login` (GitHub user). Synchronization
+  recognizes the person by `github_login` and, failing that, by name, so changing the visible name does not
+  duplicate them.
+- The data specific to each category (brand and model of a piece of equipment, expiry of a license, address of a
+  place…) lives in `detalles`, a dictionary stored as JSON and defined per category in `recurso_campos.py`; adding a
+  field needs no database migration.
+- “Fetch data from GitHub” queries `GET /users/<login>` with the connected account's token and downloads the avatar
+  from `github.com/<login>.png` (HTTPS only, with a disk cache); it fills in name, public email and avatar without
+  touching role or phone.
+- The Usage view and the Reports only receive people.
+
 ## Data
 
 Tables: `proyecto`, `estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`, `comentario`,
-`etiqueta`, `tarea_etiqueta`, `historial_tarea`, `github_descartado` and, for the documentation, `subseccion_documentacion`,
+`etiqueta`, `tarea_etiqueta`, `historial_tarea`, `hito`, `usuario`, `github_descartado` and, for the documentation, `subseccion_documentacion`,
 `nota_documentacion`, `diagrama_documentacion` and `version_documentacion`. Besides the fields shown in the views, tasks store
 `prioridad` (0 none to 3 high), `archivada`, `porcentaje_previo`, `fecha_fin_planificada_inicial`,
 `fecha_fin_real` and the GitHub identifiers (`github_issue_number`, `github_issue_id`, `github_item_id`,
-`github_url`). Board columns have an `es_final` flag. The migration
+`github_url`). A resource also stores `categoria`, `es_global`, `persona_id`, `cargo`, `telefono`, `github_login` and `detalles`
+(see Resources). Board columns have an `es_final` flag. The migration
 runs by itself when the database is opened and cannot be undone: copy it before upgrading.
 
 ## Documentation

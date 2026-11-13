@@ -23,3 +23,7 @@ GnoMilestone has no tags or releases yet: the package version is 0.1.0-1 and all
   List, a visible-columns menu, an “Issue” column with a link and the column's color dot; on the Board, a drag icon,
   a target line, ordering by dragging and the parent-child relation; a name filter in the project panel; and a fix
   for a duplicate issue when editing a just-created task.
+- **2026-11-13 (resources, issue #16)**: a business card for each person with their Equipment, Media and Places in
+  editable tables (foldable, with a gradient outline in the color of the avatar), a form specific to each type
+  (hardware, licenses and access, addresses), the person-item relation, role, phone and GitHub user, “Fetch data
+  from GitHub” (name, public email and avatar), confirmation before deleting, and Usage and Reports for people only.

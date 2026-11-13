@@ -56,7 +56,10 @@ synchronized.
 : Bringing changes from GitHub to GnoMilestone and sending changes from GnoMilestone to GitHub.
 
 **Resource**
-: A person, medium, team or place assigned to tasks.
+: A person, piece of equipment, medium or place. People are assigned to tasks; equipment (hardware), media (licenses and access) and places belong to a person.
+
+**Business card**
+: A person's card in Resources, with their contact details and the tables of their equipment, media and places.
 
 **Subpage**
 : A note that hangs from another one in the same subsection.
