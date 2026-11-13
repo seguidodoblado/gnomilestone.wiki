@@ -29,7 +29,10 @@
 : Los cambios registrados de una tarea (columna, progreso, fechas…), con su fecha. Alimenta la pestaña «Historial» del diálogo y el Ritmo de trabajo.
 
 **Hito**
-: Tarea puntual: tiene una fecha y no tiene final ni duración.
+: Punto de control con fecha objetivo (un Milestone de GitHub). No es una tarea: las tareas que contribuyen a él lo apuntan y su avance sale de ellas.
+
+**Usuario de gestión**
+: Quien maneja la aplicación (no confundir con un recurso); firma los cambios del historial.
 
 **Límite**
 : Fecha límite de una tarea; se señala con una bandera en el Gantt y en Uso.
@@ -52,7 +55,7 @@
 componente.
 
 **Prioridad**
-: Nivel de una tarea: sin prioridad, baja, media o alta.
+: Nivel de una tarea: sin prioridad, baja, media, alta o urgente.
 
 **Project v2 / Status / Priority**
 : El proyecto de GitHub, su campo de columnas y su campo de prioridad, con los que se sincronizan el tablero y la

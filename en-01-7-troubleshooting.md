@@ -48,7 +48,14 @@ Start the application with `GNOMILESTONE_DEBUG=1`: every GTK warning is printed 
 moment. Attach it when opening an issue. (IBus warnings such as “Type 'h' is not supported” come from the
 system's input method, not from the application.)
 
+## “Fetch data from GitHub” does not find the person
+
+The button on a person's avatar queries the profile of the GitHub user set in “GitHub user” or, if empty, the person's name; if
+that user does not exist, or there is no session or token, a warning gives the reason. Type the exact user in the person's edit
+window and try again.
+
 ## I want to go back to an earlier version
 
 Database migrations cannot be undone: restore the copy of `~/.local/share/gnomilestone/gnomilestone.db` you
-made before upgrading.
+made before upgrading. When migrating Milestones (from tasks to their own entity), the application also saves a copy next to the
+database: `gnomilestone.db.copia-antes-de-hitos`.

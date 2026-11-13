@@ -3,7 +3,7 @@
 ## Ventana principal
 
 Un panel lateral colapsable lista los proyectos (alta, baja, y los botones de editar y eliminar de cada
-uno); al elegir uno se muestra su detalle. El campo «Nombre» de arriba filtra la lista mientras se escribe (en
+uno, con su avance medio y una barra de progreso); al elegir uno se muestra su detalle. El campo «Nombre» de arriba filtra la lista mientras se escribe (en
 cualquier parte del nombre, sin distinguir mayúsculas). Intro abre el proyecto cuyo nombre sea exactamente el
 escrito y, si no hay ninguno, crea uno nuevo con ese nombre; el botón «+» crea siempre, aunque el nombre se
 repita. La cabecera da acceso a **Preferencias** y a **Acerca de**. La
@@ -18,8 +18,10 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
 
 - **Lista**: listado plano con indentación de jerarquía (líneas conectoras estilo
   `tree`), búsqueda por texto y filtro por columna del tablero. Columnas: título,
-  asignado, columna (con un punto del color de esa columna del tablero), prioridad, etiquetas, issue, inicio,
-  planificado, límite, duración y % completado (con el símbolo %). El botón `⋯` junto al filtro elige qué
+  asignado, columna (con un punto del color de esa columna del tablero), prioridad, tipo, etiquetas, issue, inicio,
+  planificado, límite, real, duración y % completado (con el símbolo %). Las tareas padre se pliegan con ▾/▸ junto al título
+  (con el número de subtareas al plegar, teclas ←/→ y el estado recordado entre sesiones; la búsqueda y el filtro de columna lo
+  ignoran), y un icono de enlace indica, en su tooltip, de qué tareas depende. El botón `⋯` junto al filtro elige qué
   columnas se ven (todas salvo «Issue», que empieza oculta; «Título» no se puede ocultar) y la elección se
   recuerda entre sesiones. La columna «Issue» muestra `#N` como enlace que abre el issue de GitHub en el
   navegador; vacía si la tarea no tiene issue. Todas las columnas, «Título» incluida, se pueden estrechar y
@@ -31,7 +33,9 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
   de las tareas que queden sin columna). Cada tarjeta muestra el icono de prioridad, el
   título, los avatares, las etiquetas y botones para archivar y eliminar la tarea. Una subtarea muestra encima
   del título un chip con el nombre de su tarea padre (`↑ Padre`) y una tarea con subtareas muestra
-  «Subtareas: x/y» y una barra con las que están al 100 %. Al arrastrar, lo que sigue al puntero es la propia
+  «Subtareas: x/y» y una cápsula por cada subtarea, rellena según su avance (el texto cambia de color donde cruza
+  el relleno). Pulsar el chip del padre filtra el Tablero a esa tarea y sus subtareas (con «Quitar filtro»). Una tarea que
+  contribuye a un Hito lo muestra con un rombo ámbar. Al arrastrar, lo que sigue al puntero es la propia
   tarjeta, y una línea de color marca dónde caerá: antes o después de la tarjeta sobre la que se suelta (según
   la mitad superior o inferior en que esté el puntero), o al final de la columna si se suelta en un hueco o en
   una columna vacía. La posición se conserva y es el mismo orden que usan la Lista y el Gantt (reordenar en el
@@ -40,7 +44,9 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
   [Columna de completadas](#columna-de-completadas)).
 - **Gantt**: árbol de tareas sincronizado en scroll con las barras (reparto en un
   `Gtk.Paned` arrastrable, columnas del árbol redimensionables por separado). Incluye:
-  - Barras con relleno de progreso, hitos y flechas de dependencia (curva bézier).
+  - Barras con relleno de progreso y flechas de dependencia (curva bézier). Los Hitos se ven «por conseguir»: un rombo ámbar
+    hueco en la regla de fechas (relleno al cumplirse; el tooltip da título y estado) con una línea de meta discontinua que
+    cruza todas las filas; doble clic en el rombo lo edita, y «Nuevo hito» crea otro.
   - Arrastrar una barra mueve su inicio; arrastrar su borde derecho cambia la
     duración, siempre encajado al día, con vista previa en vivo.
   - Al mover o redimensionar una tarea con subtareas, estas la siguen o se recortan en
@@ -78,13 +84,17 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
   tarea hija no vuelve a sumar su carga. Las barras llevan también la línea de holgura y
   la bandera de la fecha límite, con los mismos colores y el mismo tooltip que en el
   Gantt, y la regla de fechas es la misma que la del Gantt.
-- **Informes**: un resumen (tareas, completadas y progreso medio) y, debajo, los paneles: progreso global;
-  tareas por estado (barras o gráfico circular, a elegir); ritmo de avance (burndown o burnup de las tareas
-  completadas, con su desviación respecto al ideal); avance por bloques (sin empezar, en curso y completadas);
-  riesgo temporal (alertas rojas, planificación pasada, próximas 7 días y recursos activos); reparto por
-  persona (tareas y progreso medio); ruta crítica (la cadena de dependencias y una línea de tiempo de 7 días
-  centrada en el primer evento crítico) y el **ritmo de trabajo**, un mapa de calor de la actividad diaria (ver
-  [Ritmo de trabajo](#ritmo-de-trabajo)).
+- **Informes**: un resumen arriba (tareas, completadas y progreso medio), la casilla «Incluir archivadas» y cinco pestañas:
+  - **Resumen**: Estado general (progreso global, sin empezar, en curso, completadas, vencidas y progreso medio) y Riesgo
+    temporal (alertas rojas, planificación pasada, próximas 7 días, recursos activos y tareas sin asignar).
+  - **Flujo de trabajo**: Tareas por estado (barras o circular, a elegir), **Ritmo de trabajo** (mapa de calor de la
+    actividad diaria; ver [Ritmo de trabajo](#ritmo-de-trabajo)), Tiempo medio por columna y Acumulación por columna (CFD).
+  - **Planificación**: Ritmo de avance (burndown o burnup, con su desviación respecto al ideal), Desviación de
+    planificación, Fechas planificadas frente a reales y Ruta crítica (la cadena de dependencias y una línea de tiempo de
+    7 días centrada en el primer evento crítico).
+  - **Equipo**: Reparto por persona (tareas y progreso medio), Trabajo por tipo y persona (hechas en 30 días o abiertas) y
+    Resultados y riesgo por persona (hechas en 30 días, a tiempo, estancadas, urgentes y vencidas). Solo cuentan personas.
+  - **Auditoría**: qué usuario de gestión hizo cada cambio (ver [Usuarios y auditoría](#usuarios-y-auditoría)).
 - **Documentación**: la documentación propia del proyecto (ver
   [Documentación del proyecto](#documentación-del-proyecto)).
 
@@ -106,6 +116,15 @@ El panel se vuelve a calcular cada vez que la vista del proyecto se refresca (al
 en el Tablero o el Gantt, o sincronizar con GitHub). Al pie, una leyenda de la escala de color y el total de
 actividad registrada.
 
+## Usuarios y auditoría
+
+Quien maneja la aplicación es un **usuario de gestión** (distinto de un recurso, que es quien trabaja en las tareas). Es
+global, y el primero se crea solo con el nombre de la sesión del sistema. Cada cambio que se guarda en una tarea queda
+firmado con el usuario activo en el historial. La pestaña **Auditoría** de Informes permite elegir el usuario activo, crear
+(«Nuevo…»), renombrar y eliminar usuarios (sus cambios pasan a «Sin autor»), «Atribuir cambios sin autor» (firma con el
+usuario activo los cambios anteriores del proyecto sin autor), y muestra los cambios por usuario y el **Registro de cambios**
+(fecha, usuario, tarea, cambio y detalle), filtrable por usuario o por «Sin autor».
+
 ## Gantt global
 
 Una vista aparte superpone los proyectos que se marquen con checks en un único
@@ -114,13 +133,18 @@ diagrama, para detectar solapes entre ellos sin entrar en cada uno por separado.
 ## Documentación del proyecto
 
 Cada proyecto tiene su propia documentación, escrita y editada dentro de la aplicación (no lee ficheros
-externos ni rutas locales). Se organiza en cuatro secciones, cada una con su icono:
+externos ni rutas locales). Se organiza en cinco secciones, cada una con su icono:
 
-- **Arquitectura**, **Especificaciones** y **Decisiones técnicas**: tienen subsecciones editables. Al crear un
-  proyecto vienen estas: Arquitectura (Visión general, Componentes y Flujos, esta última de diagramas),
-  Especificaciones (Modelo de datos, Datos de usuario, Interfaz, Integraciones y Funcionalidades) y
+- **Visión general**: su subsección «Contexto del proyecto» se rellena sola con los ficheros del repositorio de GitHub
+  (README, Código de conducta, Contribuyendo, Licencia y Seguridad) cada vez que se sincroniza; GitHub manda, así que si
+  una nota difiere se sobrescribe y su versión anterior queda en «Versiones». El HTML de los README se convierte a Markdown
+  y los badges y logotipos se muestran como imágenes (solo HTTPS, con caché en disco).
+- **Arquitectura**, **Especificaciones** y **Decisiones técnicas**: tienen subsecciones editables. Al crear un proyecto
+  vienen estas: Arquitectura (Diseño y estructura, Stack y empaquetado, Calidad y entrega, y Diagramas, esta última de
+  diagramas), Especificaciones (Modelo de datos, Datos de usuario, Interfaz, Integraciones y Funcionalidades) y
   Decisiones técnicas (General). El botón «+» de la sección añade una subsección, a elegir entre **Notas** y
-  **Diagramas**; una subsección se renombra y se elimina (con todo su contenido) desde su cabecera.
+  **Diagramas**, con un selector de icono; una subsección se renombra, cambia de icono y se elimina (con todo su
+  contenido) desde su cabecera.
 - **Blueprint**: tiene tres subsecciones fijas, calculadas desde las tareas del proyecto (ver
   [Blueprint](#blueprint)).
 
@@ -187,18 +211,23 @@ puntero y «Ajustar a la vista», que es lo que se ve al abrir):
 
 - **Historial**: línea de tiempo vertical con una tarjeta por día y las tareas completadas ese día (también las
   archivadas), de lo más antiguo a lo más reciente. La fecha es la de la última modificación de la tarea.
-- **Hitos**: una tarjeta por hito, con su fecha, estado (Pendiente, Vencido o Completado), avance medio de las
-  tareas de las que depende y una barra de progreso. Al pulsarla se despliegan esas tareas y sus subtareas.
+- **Hitos**: un **Hito** es un punto de control con fecha objetivo, un Milestone de GitHub; no es una tarea (no tiene
+  columna, recursos, duración ni issue). Una tarjeta por hito, con su fecha, estado (Pendiente, Vencido o Completado), el
+  avance medio de las tareas que contribuyen a él (ponderado por su duración) y una barra de progreso. Al pulsarla se
+  despliegan esas tareas y sus subtareas; «Añadir tareas…» (casillas para marcar varias), ✕ para quitar y ▾/▸ para
+  plegar. «Nuevo hito» y el lápiz de cada tarjeta abren el diálogo del hito (título, fecha objetivo, descripción y
+  «Conseguido»: también se da por conseguido al completar todas sus tareas).
 - **Roadmap**: línea de tiempo en espina de pescado: el nombre del proyecto a la izquierda y, alternando arriba y
   abajo, los hitos (en ámbar) y las tareas de primer nivel con fecha, en orden cronológico; las completadas se ven
-  atenuadas.
+  atenuadas. Una marca «Hoy» separa el pasado (más tenue) del futuro.
 
 ## Diálogo de tarea
 
 El alta y la edición de una tarea se hacen en una ventana normal (ni modal ni
 dependiente de la principal, para poder maximizarla) con pestañas:
 
-- **General**: título, descripción, tarea padre, columna, prioridad y etiquetas. La
+- **General**: título, descripción, tarea padre, columna, prioridad, tipo (trabajo, error o funcionalidad, con icono),
+  hito y etiquetas. La
   descripción se escribe en Markdown con una barra de formato (negrita, cursiva,
   tachado, código, enlace, título, listas, lista de tareas y cita) y se puede alternar
   con una vista previa renderizada. Al pulsar Enter en una línea de lista, lista numerada, lista de tareas o cita,
@@ -215,7 +244,7 @@ dependiente de la principal, para poder maximizarla) con pestañas:
   «Aplicar». Duración, inicio y final se mantienen coherentes: cambiar la duración
   mueve el final, cambiar el final recalcula la duración y cambiar el inicio desplaza el
   final conservando la duración. El porcentaje se ajusta con un deslizador y botones
-  de 0/25/50/75/100 %. Un hito oculta el final y la duración y exige fecha de inicio. El final planificado es el último
+  de 0/25/50/75/100 %. El final planificado es el último
   día inclusive (del 11 al 15 son 5 días), como explica el tooltip de esos campos. «Planificado inicial» guarda
   la planificación base en la primera vez que se guarda y queda bloqueado hasta marcar «Desbloquear edición».
   «Final real» se rellena solo: al llegar al 100 % (con el deslizador, los botones o al pasar a la columna de
@@ -238,7 +267,7 @@ y al editar, «Archivar» y «Eliminar» (con confirmación).
 
 ## Etiquetas y prioridad
 
-- **Prioridad**: sin prioridad, baja, media o alta, con un icono propio por nivel
+- **Prioridad**: sin prioridad, baja, media, alta o urgente, con un icono propio por nivel
   (doble chevron rojo, dos barras naranjas y chevron azul). Se muestra en las tarjetas
   del Tablero, en el selector del diálogo y en una columna de la Lista y del Gantt.
 - **Etiquetas**: por proyecto, con nombre (sin distinguir mayúsculas) y color. En el
@@ -298,6 +327,6 @@ oculta si toda su rama está completada.
 
 ## Preferencias
 
-Idioma (Sistema/Español/English), tema (Sistema/Claro/Oscuro), días de aviso rojo antes de la fecha límite,
-estilo de la barra de las tareas resumen del Gantt y Personal Access Token de GitHub. Los ajustes se
+Idioma (Sistema/Español/English), tema (Sistema/Claro/Oscuro), días de aviso rojo antes de la fecha límite, días sin
+cambios para considerar estancada una tarea (Informes), estilo de la barra de las tareas resumen del Gantt y Personal Access Token de GitHub. Los ajustes se
 guardan en `~/.config/gnomilestone/settings.json`; el idioma y el tema se aplican al reiniciar.

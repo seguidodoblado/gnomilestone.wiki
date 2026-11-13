@@ -4,7 +4,7 @@
 
 - Python 3.11+ con GTK 4 (≥ 4.10) y PyGObject (≥ 3.46); Pygments es opcional (colorea los bloques de código y, sin él, se muestran sin colores)
 - Persistencia en SQLite (`~/.local/share/gnomilestone/gnomilestone.db`), con migraciones por
-  `PRAGMA user_version` (versión actual: 29)
+  `PRAGMA user_version` (versión actual: 42)
 - GitHub: API REST y GraphQL con `urllib` (sin librerías de terceros)
 - Licencia GPL-3.0 o posterior; el «Acerca de» usa la licencia predefinida de GTK
 
@@ -13,9 +13,35 @@
 - Duración, inicio y final planificado se mantienen coherentes mientras se edita: cambiar la duración mueve el
   final, cambiar el final recalcula la duración y cambiar el inicio desplaza el final conservando la
   duración. Se cuentan días naturales.
-- Al guardar, un hito necesita fecha de inicio y se guarda con final igual al inicio y duración 1; el final no
-  puede ser anterior al inicio ni existir sin él, y la fecha límite no puede ser anterior al final planificado.
-- Un hito oculta el final y la duración.
+- Al guardar, el final planificado no puede ser anterior al inicio ni existir sin él, y la fecha límite no puede ser anterior
+  al final planificado.
+
+## Hitos
+
+- Un Hito (tabla `hito`) no es una tarea: tiene título, fecha objetivo (`fecha`), descripción, estado `conseguido` y, si
+  se sincroniza, el número de su Milestone de GitHub (`github_milestone_number`). No tiene columna, recursos, duración ni issue.
+- Las tareas que contribuyen a él lo apuntan con `hito_id`. Su avance es la media del % completado de sus tareas ponderada
+  por su duración (mínimo un día); sin tareas es 100 si está conseguido y 0 si no. Está conseguido si se marca a mano o si
+  todas sus tareas (y al menos una) están completas.
+- Migración de los Hitos antiguos (versión 32): cada tarea «hito» pasa a ser un Hito con su fecha límite (o la de inicio), las
+  tareas que la precedían por una dependencia «fin a inicio» y sus subtareas contribuyen a él, y antes se guarda una copia
+  de la base junto a ella (`gnomilestone.db.copia-antes-de-hitos`). Se pierden columna, recursos y dependencias salientes.
+- GitHub: al enviar, crea o actualiza su Milestone (se cierra al conseguirlo) y mete en él los issues de sus tareas; al
+  traer, cada Milestone del repositorio es un Hito local (se empareja por título con uno local sin Milestone). Un issue dentro
+  de un Milestone ya no se trae como Hito.
+
+## Tipos de tarea
+
+Una tarea tiene un `tipo`: `trabajo`, `error`, `funcionalidad` o vacío. Corresponden a los tipos de issue que GitHub ofrece por
+defecto (Task, Bug y Feature; «Tarea» ya es el nombre de nuestras issues, de ahí «Trabajo»): se envían con el nombre que
+GitHub espera, si el repositorio lo tiene, y se traen al sincronizar. Cada tipo tiene un icono propio con forma y color, visible
+en el selector del diálogo, en la columna «Tipo» de la Lista y del Gantt y en las tarjetas del Tablero.
+
+## Usuarios y auditoría
+
+La tabla `usuario` guarda los usuarios de gestión, globales; el activo se guarda en los ajustes (`usuario_actual`) y la primera
+vez se crea uno con el nombre de la sesión del sistema. Cada evento de `historial_tarea` guarda en `usuario_id` quién lo firmó;
+al eliminar un usuario, sus eventos se quedan sin autor. Con la pestaña Auditoría de Informes se ve el registro por usuario.
 
 ## Recursos
 
@@ -40,7 +66,7 @@
 Tablas: `proyecto`, `estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`, `comentario`,
 `etiqueta`, `tarea_etiqueta`, `historial_tarea`, `hito`, `usuario`, `github_descartado` y, para la documentación, `subseccion_documentacion`,
 `nota_documentacion`, `diagrama_documentacion` y `version_documentacion`. Las tareas guardan, además de los campos de la vista,
-`prioridad` (0 ninguna a 3 alta), `archivada`, `porcentaje_previo`, `fecha_fin_planificada_inicial`,
+`prioridad` (0 ninguna a 4 urgente), `tipo`, `hito_id`, `archivada`, `porcentaje_previo`, `fecha_fin_planificada_inicial`,
 `fecha_fin_real` y los identificadores de GitHub (`github_issue_number`, `github_issue_id`, `github_item_id`,
 `github_url`). Un recurso guarda, además, `categoria`, `es_global`, `persona_id`, `cargo`, `telefono`, `github_login` y `detalles`
 (ver Recursos). Las columnas del tablero tienen una marca
@@ -132,7 +158,10 @@ También se sincronizan:
   nuevas se crean en el repositorio. Renombrar, cambiar el color o borrar una etiqueta
   del proyecto se aplica también en el repositorio (borrarla la quita de todos sus
   issues); si la etiqueta aún no existe allí, no es un error.
-- **Prioridad**: con el campo de selección «Priority» (o «Prioridad») del Project v2,
+- **Prioridad, fechas y jerarquía**: la prioridad (con el nivel «Urgente», que se vincula con «Urgent») y las fechas «Start
+  date»/«Target date» se envían a los campos de issue nativos de GitHub, no solo a los del Project v2, y la jerarquía de tareas se
+  envía como subissues; los nombres de campo se comparan sin distinguir mayúsculas (también «Status»). Con el campo de
+  selección «Priority» (o «Prioridad») del Project v2,
   si existe. Reconoce nombres como High/Medium/Low, Alta/Media/Baja y P0/P1/P2; una
   opción que no reconoce no se toca. Quitar la prioridad en local no la quita en GitHub.
 - **Comentarios**: se traen los de los issues (nuevos, editados y borrados allí) y los

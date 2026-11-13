@@ -24,6 +24,16 @@ figuran en la sección `[Unreleased]` del CHANGELOG. El desarrollo, por fechas:
   terminar; en la Lista, menú de columnas visibles, columna «Issue» con enlace y punto de color de la columna; en el
   Tablero, icono de arrastre, línea de destino, orden por arrastre y relación padre-hijo; filtro por nombre en el
   panel de proyectos; y corrección de un issue duplicado al editar una tarea recién creada.
+- **2026-11-10**: mejoras de Informes (#55, #58), de la vista Lista (dependencias señaladas con un icono, #19) y de la
+  sincronización de tableros, y «Contexto del proyecto» en la documentación: se rellena con los ficheros del repositorio de
+  GitHub (README, código de conducta, contribución, licencia y seguridad) y las notas se ven como una página tipo A4.
+- **2026-11-11**: avance de cada proyecto (barra y porcentaje) en el panel lateral (#63), subtareas e hitos en el Tablero
+  (#64) y arreglos del estado por defecto de GitHub y de la ventana de edición de proyectos (#62, #68).
+- **2026-11-12**: campos de issue nativos de GitHub (prioridad con nivel «Urgente», fechas Start/Target y subissues), los
+  **Hitos** como entidad propia ligada a los Milestones de GitHub (migración con copia previa de la base), plegado de tareas
+  padre en la Lista y cápsulas de subtarea en el Tablero (#69); y Informes rehechos en cinco pestañas (Resumen, Flujo de
+  trabajo, Planificación, Equipo y Auditoría), **usuarios de gestión** que firman los cambios y **tipos de tarea** (trabajo,
+  error y funcionalidad) enlazados con los tipos de issue de GitHub (#71).
 - **2026-11-13 (recursos, issue #16)**: tarjeta de visita de cada persona con sus Equipos, Medios y Lugares en tablas
   editables (plegables, con contorno degradado del color del avatar), formularios propios por tipología (hardware,
   licencias y accesos, direcciones), relación persona-elemento, cargo, teléfono y usuario de GitHub, «Traer datos de

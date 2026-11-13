@@ -53,6 +53,14 @@ Open **Reports** and look at the “Work rhythm” panel (bottom right): a heat 
 Annual/Monthly selector; the hotter the color, the more activity. What counts as activity and how much each kind
 of change weighs is in [Technical specifications](en-01-3-technical-specifications).
 
+## Milestones
+
+1. Press **New milestone** (in the Gantt or in Blueprint › Milestones), give it a title and a target date and save.
+2. Assign tasks: “Milestone” on the General tab of the task dialog, “Assign to milestone” in the context menu of the List and the
+   Gantt, or “Add tasks…” on the milestone's card.
+3. A milestone is considered achieved when all its tasks are complete, or if you mark it by hand. With a linked repository, it syncs
+   with its GitHub Milestone.
+
 ## Documenting a project
 
 1. Open **Documentation** in the rail and pick a subsection in the tree on the left (for example, Architecture ›
@@ -64,8 +72,9 @@ of change weighs is in [Technical specifications](en-01-3-technical-specificatio
    subsection (for example, Flows).
 4. To organize, use **Subpages** on a card or change a note's “Parent page”; to recover an earlier text, use
    **Versions** in the editing window.
-5. **Blueprint** (History, Milestones and Roadmap) fills itself from the tasks: mark tasks as milestones and give
-   them a date to see them in Milestones and Roadmap.
+5. **Blueprint** (History, Milestones and Roadmap) fills itself from the tasks and Milestones: create a Milestone with “New milestone”
+   (or pull it as a GitHub Milestone) and assign tasks to it with the “Milestone” selector of the task dialog or the context menu to see
+   its progress in Milestones and Roadmap.
 
 ## Syncing with GitHub
 

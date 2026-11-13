@@ -23,6 +23,15 @@ GnoMilestone has no tags or releases yet: the package version is 0.1.0-1 and all
   List, a visible-columns menu, an “Issue” column with a link and the column's color dot; on the Board, a drag icon,
   a target line, ordering by dragging and the parent-child relation; a name filter in the project panel; and a fix
   for a duplicate issue when editing a just-created task.
+- **2026-11-10**: improvements to Reports (#55, #58), to the List view (dependencies marked with an icon, #19) and to board
+  synchronization, and “Project context” in the documentation: it fills itself with the GitHub repository's files (README, code
+  of conduct, contributing, license and security) and notes are shown as an A4-style page.
+- **2026-11-11**: each project's progress (bar and percentage) in the side panel (#63), subtasks and milestones on the Board
+  (#64) and fixes to GitHub's default status and to the project edit window (#62, #68).
+- **2026-11-12**: native GitHub issue fields (priority with an “Urgent” level, Start/Target dates and sub-issues), **Milestones** as
+  their own entity tied to GitHub Milestones (migration with a prior copy of the database), folding of parent tasks in the List and
+  subtask capsules on the Board (#69); and Reports rebuilt in five tabs (Summary, Workflow, Planning, Team and Audit),
+  **management users** who sign the changes and **task types** (work, bug and feature) linked to GitHub's issue types (#71).
 - **2026-11-13 (resources, issue #16)**: a business card for each person with their Equipment, Media and Places in
   editable tables (foldable, with a gradient outline in the color of the avatar), a form specific to each type
   (hardware, licenses and access, addresses), the person-item relation, role, phone and GitHub user, “Fetch data

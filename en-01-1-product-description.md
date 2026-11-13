@@ -28,15 +28,18 @@ labels, comments, priority and board columns in sync.
     - Hierarchy (parent/child, at any depth).
     - Board column (`estado_tablero`), configurable per project.
     - Start and end dates, duration and deadline (`fecha_limite`).
-    - Percentage complete and milestones (a task marked as a milestone requires a date).
+    - Percentage complete, type (work, bug or feature) and the Milestone it contributes to.
     - Dependencies between tasks, with cycle detection.
     - Assignment of people (resources), with suggestions under the field (one click assigns) and on-the-fly
       creation if the name did not exist, and a dedication percentage per person.
-    - Priority (none, low, medium or high) and colored labels (see
+    - Priority (none, low, medium, high or urgent) and colored labels (see
       [User interface](en-01-2-user-interface)).
     - Comments per task and archiving of the tasks that no longer matter.
 - **Views of a project**: List, Kanban board, Gantt, Resources, Resource usage, Reports and Documentation, plus a
   global Gantt that overlays several projects.
+- **Milestones**: checkpoints with a target date, tied to GitHub Milestones; each task can contribute to one and its progress comes from
+  its tasks. They show in the Gantt, in Blueprint and in the Roadmap.
+- **Users and audit**: every change is signed with the active management user and is reviewed in the Audit tab of Reports.
 - **Resources**: each person is a business card with their equipment (hardware), media (licenses and access) and
   workplaces, in editable tables with the data specific to each type; the profile, name and avatar can be fetched
   from GitHub (see [User interface](en-01-2-user-interface)). Usage and Reports measure people only.
@@ -46,7 +49,7 @@ labels, comments, priority and board columns in sync.
   longer matter are archived and can be recovered later.
 - **Project documentation**: Markdown notes (with templates, status, subpages, internal links, highlighted code
   blocks and Mermaid diagrams), diagrams drawn in a built-in editor, and the Blueprint timelines (History,
-  Milestones and Roadmap) computed from the tasks; with a navigation tree, search and earlier versions of each
+  Milestones and Roadmap) computed from the tasks, the project context pulled from the GitHub repository; with a navigation tree, search and earlier versions of each
   note.
 - **Optional two-way GitHub integration.**
 - **Configurable language and theme** (System/Español/English and System/Light/Dark).

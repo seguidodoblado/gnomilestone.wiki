@@ -48,7 +48,14 @@ Arranca la aplicación con `GNOMILESTONE_DEBUG=1`: cada aviso de GTK se imprime 
 momento. Adjúntala al abrir una issue. (Los avisos de IBus del tipo «Type 'h' is not supported» vienen del método
 de entrada del sistema, no de la aplicación.)
 
+## «Traer datos de GitHub» no encuentra a la persona
+
+El botón del avatar de una persona consulta el perfil del usuario de GitHub indicado en «Usuario de GitHub» o, si está
+vacío, el nombre de la persona; si ese usuario no existe, o no hay sesión o token, sale un aviso con el motivo. Escribe el
+usuario exacto en la ventana de edición de la persona y vuelve a probar.
+
 ## Quiero volver a una versión anterior
 
 Las migraciones de la base de datos no se deshacen: restaura la copia de
-`~/.local/share/gnomilestone/gnomilestone.db` que hiciste antes de actualizar.
+`~/.local/share/gnomilestone/gnomilestone.db` que hiciste antes de actualizar. Al migrar los Hitos (de tareas a entidad propia),
+la aplicación guarda además una copia junto a la base: `gnomilestone.db.copia-antes-de-hitos`.

@@ -29,15 +29,19 @@ tablero.
     - Jerarquía (padre/hija, a cualquier profundidad).
     - Columna del tablero (`estado_tablero`), configurable por proyecto.
     - Fechas de inicio y fin, duración y fecha límite (`fecha_limite`).
-    - Porcentaje completado e hitos (una tarea marcada como hito exige fecha).
+    - Porcentaje completado, tipo (trabajo, error o funcionalidad) y el Hito al que contribuye.
     - Dependencias entre tareas, con detección de ciclos.
     - Asignación de personas (recursos), con sugerencias bajo el campo (un clic asigna) y alta al vuelo si el
       nombre no existía, y un porcentaje de dedicación por persona.
-    - Prioridad (sin prioridad, baja, media o alta) y etiquetas de colores (ver
+    - Prioridad (sin prioridad, baja, media, alta o urgente) y etiquetas de colores (ver
       [Interfaz de usuario](es-01-2-interfaz-usuario)).
     - Comentarios por tarea y archivo de las tareas que ya no interesan.
 - **Vistas de un proyecto**: Lista, Tablero Kanban, Gantt, Recursos, Uso de recursos, Informes y Documentación,
   más un Gantt global que superpone varios proyectos.
+- **Hitos**: puntos de control con fecha objetivo, ligados a los Milestones de GitHub; cada tarea puede contribuir a uno y su
+  avance sale de sus tareas. Se ven en el Gantt, en Blueprint y en el Roadmap.
+- **Usuarios y auditoría**: cada cambio queda firmado con el usuario de gestión activo y se consulta en la pestaña Auditoría
+  de Informes.
 - **Recursos**: cada persona es una tarjeta de visita con sus equipos (hardware), medios (licencias y accesos) y
   lugares de trabajo, en tablas editables con los datos propios de cada tipo; el perfil, el nombre y el avatar se
   pueden traer de GitHub (ver [Interfaz de usuario](es-01-2-interfaz-usuario)). Uso e Informes miden solo a las personas.
@@ -47,7 +51,7 @@ tablero.
   ya no interesan se archivan y se recuperan después.
 - **Documentación del proyecto**: notas en Markdown (con plantillas, estado, subpáginas, enlaces internos,
   bloques de código coloreados y diagramas Mermaid), diagramas dibujados en un editor propio, y las líneas de
-  tiempo de Blueprint (Historial, Hitos y Roadmap) calculadas desde las tareas; con árbol de navegación,
+  tiempo de Blueprint (Historial, Hitos y Roadmap) calculadas desde las tareas, el contexto del proyecto traído del repositorio de GitHub; con árbol de navegación,
   búsqueda y versiones anteriores de cada nota.
 - **Integración con GitHub** opcional y bidireccional.
 - **Idioma y tema** configurables (Sistema/Español/English y Sistema/Claro/Oscuro).

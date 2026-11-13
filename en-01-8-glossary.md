@@ -33,7 +33,10 @@ the “Status” field of a GitHub Project.
 : Text language to describe diagrams. Flowcharts (`graph`/`flowchart`) in a ```` ```mermaid ```` block are drawn.
 
 **Milestone**
-: A point-in-time task: it has a date and no end or duration.
+: A checkpoint with a target date (a GitHub Milestone). It is not a task: the tasks that contribute to it point to it and its progress comes from them.
+
+**Management user**
+: Whoever uses the application (not to be confused with a resource); signs the history's changes.
 
 **Note**
 : A project's documentation page, in Markdown. It can have a status, earlier versions and subpages.
@@ -46,7 +49,7 @@ the “Status” field of a GitHub Project.
 : A task's planned end, the last day inclusive.
 
 **Priority**
-: A task's level: no priority, low, medium or high.
+: A task's level: no priority, low, medium, high or urgent.
 
 **Project v2 / Status / Priority**
 : GitHub's project, its columns field and its priority field, with which the board and the priority are

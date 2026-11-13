@@ -54,10 +54,18 @@ Abre **Informes** y mira el panel «Ritmo de trabajo» (abajo a la derecha): un 
 día, con el selector Anual/Mensual; cuanto más caliente el color, más actividad. Lo que cuenta como actividad y
 cuánto pesa cada tipo de cambio está en [Especificaciones técnicas](es-01-3-especificaciones-tecnicas).
 
+## Hitos
+
+1. Pulsa **Nuevo hito** (en Gantt o en Blueprint › Hitos), pon título y fecha objetivo y guarda.
+2. Asigna tareas: «Hito» en la pestaña General del diálogo de tarea, «Asignar a hito» en el menú contextual de la Lista y
+   del Gantt, o «Añadir tareas…» en la tarjeta del hito.
+3. El hito se da por conseguido al completar todas sus tareas, o si lo marcas a mano. Con un repositorio vinculado, se
+   sincroniza con su Milestone de GitHub.
+
 ## Documentar un proyecto
 
 1. Abre **Documentación** en el rail y elige una subsección en el árbol de la izquierda (por ejemplo,
-   Arquitectura › Visión general).
+   Arquitectura › Diseño y estructura).
 2. Pulsa **Nueva nota**, elige una nota en blanco o una plantilla, escribe el título y el contenido en Markdown y
    guarda con **Guardar**. Doble clic en una tarjeta para editarla; el botón de ampliar de su esquina abre la nota
    entera.
@@ -66,8 +74,9 @@ cuánto pesa cada tipo de cambio está en [Especificaciones técnicas](es-01-3-e
    subsección de **Diagramas** (por ejemplo, Flujos).
 4. Para ordenar, usa **Subpáginas** en una tarjeta o cambia la «Página padre» de una nota; para recuperar un
    texto anterior, **Versiones** en la ventana de edición.
-5. **Blueprint** (Historial, Hitos y Roadmap) se rellena solo a partir de las tareas: marca tareas como hito y
-   dales fecha para verlas en Hitos y Roadmap.
+5. **Blueprint** (Historial, Hitos y Roadmap) se rellena a partir de las tareas y los Hitos: crea un Hito con «Nuevo hito»
+   (o tráelo como Milestone de GitHub) y asígnale tareas con el desplegable «Hito» del diálogo de tarea o el menú contextual
+   para ver su avance en Hitos y Roadmap.
 
 ## Sincronizar con GitHub
 

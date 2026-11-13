@@ -4,7 +4,7 @@
 
 - Python 3.11+ with GTK 4 (≥ 4.10) and PyGObject (≥ 3.46); Pygments is optional (it highlights code blocks and, without it, they are shown without colors)
 - SQLite persistence (`~/.local/share/gnomilestone/gnomilestone.db`), with migrations by
-  `PRAGMA user_version` (current version: 29)
+  `PRAGMA user_version` (current version: 42)
 - GitHub: REST and GraphQL APIs through `urllib` (no third-party libraries)
 - GPL-3.0-or-later license; “About” uses GTK's predefined license
 
@@ -13,10 +13,35 @@
 - Duration, start and planned end stay consistent while editing: changing the duration moves the end,
   changing the end recomputes the duration and changing the start shifts the end keeping the duration.
   Calendar days are counted.
-- On save, a milestone needs a start date and is stored with end equal to the start and duration 1; the end
-  cannot be earlier than the start nor exist without it, and the deadline cannot be earlier than the planned
-  end.
-- A milestone hides the end and the duration.
+- On save, the planned end cannot be earlier than the start nor exist without it, and the deadline cannot be earlier than the
+  planned end.
+
+## Milestones
+
+- A Milestone (table `hito`) is not a task: it has a title, a target date (`fecha`), a description, an `conseguido` (achieved) flag and,
+  when synced, the number of its GitHub Milestone (`github_milestone_number`). It has no column, resources, duration or issue.
+- The tasks that contribute to it point to it with `hito_id`. Its progress is the average % complete of its tasks weighted by their
+  duration (minimum one day); with no tasks it is 100 if achieved and 0 if not. It is achieved if marked by hand or if all its tasks
+  (and at least one) are complete.
+- Migration of the old Milestones (version 32): each “milestone” task becomes a Milestone with its deadline (or start date), the tasks
+  that preceded it through a “finish to start” dependency and their subtasks contribute to it, and a copy of the database is saved
+  next to it first (`gnomilestone.db.copia-antes-de-hitos`). Column, resources and outgoing dependencies are lost.
+- GitHub: when sending, it creates or updates its Milestone (closed when achieved) and puts its tasks' issues in it; when pulling, each
+  Milestone of the repository is a local Milestone (matched by title with a local one that has no Milestone). An issue inside a
+  Milestone is no longer pulled as a Milestone.
+
+## Task types
+
+A task has a `tipo`: `trabajo` (work), `error` (bug), `funcionalidad` (feature) or empty. They match the issue types GitHub offers by
+default (Task, Bug and Feature; “Tarea” is already the name of our issues, hence “Trabajo”): they are sent with the name GitHub expects,
+if the repository has it, and pulled when syncing. Each type has its own icon with its own shape and color, visible in the dialog's
+selector, in the “Type” column of the List and the Gantt and on the Board's cards.
+
+## Users and audit
+
+The `usuario` table stores the management users, which are global; the active one is saved in the settings (`usuario_actual`) and the
+first time one is created with the system session's name. Each `historial_tarea` event stores in `usuario_id` who signed it; when a user
+is deleted, their events become authorless. The Audit tab of Reports shows the log per user.
 
 ## Resources
 
@@ -42,7 +67,7 @@
 Tables: `proyecto`, `estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`, `comentario`,
 `etiqueta`, `tarea_etiqueta`, `historial_tarea`, `hito`, `usuario`, `github_descartado` and, for the documentation, `subseccion_documentacion`,
 `nota_documentacion`, `diagrama_documentacion` and `version_documentacion`. Besides the fields shown in the views, tasks store
-`prioridad` (0 none to 3 high), `archivada`, `porcentaje_previo`, `fecha_fin_planificada_inicial`,
+`prioridad` (0 none to 4 urgent), `tipo`, `hito_id`, `archivada`, `porcentaje_previo`, `fecha_fin_planificada_inicial`,
 `fecha_fin_real` and the GitHub identifiers (`github_issue_number`, `github_issue_id`, `github_item_id`,
 `github_url`). A resource also stores `categoria`, `es_global`, `persona_id`, `cargo`, `telefono`, `github_login` and `detalles`
 (see Resources). Board columns have an `es_final` flag. The migration
@@ -129,7 +154,9 @@ Also synchronized:
   not deleted. New labels are created in the repository. Renaming, recoloring or deleting a project label is
   also applied in the repository (deleting it removes it from all its issues); if the label does not exist
   there yet, it is not an error.
-- **Priority**: with the “Priority” (or “Prioridad”) selection field of the Project v2, if it exists. It
+- **Priority, dates and hierarchy**: the priority (with the “Urgent” level, linked to “Urgent”) and the “Start date”/“Target date”
+  dates are sent to GitHub's native issue fields, not just the Project v2's, and the task hierarchy is sent as sub-issues; field names are
+  compared case-insensitively (also “Status”). With the “Priority” (or “Prioridad”) selection field of the Project v2, if it exists. It
   recognizes names such as High/Medium/Low, Alta/Media/Baja and P0/P1/P2; an option it does not recognize is
   left alone. Removing the priority locally does not remove it on GitHub.
 - **Comments**: the issues' comments are pulled (new, edited and deleted there) and those written locally are

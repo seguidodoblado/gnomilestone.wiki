@@ -3,7 +3,7 @@
 ## Main window
 
 A collapsible side panel lists the projects (create, delete, and an edit and a delete button for each one);
-choosing one shows its detail. The “Nombre” field above it filters the list as you type (anywhere in the name,
+choosing one shows its detail (each project shows its average progress and a progress bar). The “Nombre” field above it filters the list as you type (anywhere in the name,
 case-insensitive). Enter opens the project whose name is exactly the typed one and, if there is none, creates a
 new project with that name; the “+” button always creates, even if the name is repeated. The header gives access to **Preferences** and **About**. The project bar has
 the “New task” button, the “Show completed” filter, the archive menu, the project labels button and the
@@ -15,7 +15,9 @@ A vertical icon rail (Planner style) gives access to the views of a project.
 
 - **List**: a flat listing with hierarchy indentation (connector lines in the style of `tree`), text search
   and a filter by board column. Columns: title, assignee, column (with a dot in the color of that board
-  column), priority, labels, issue, start, planned, deadline, duration and % complete (with the % symbol). The
+  column), priority, type, labels, issue, start, planned, deadline, actual, duration and % complete (with the % symbol). Parent tasks fold
+  with ▾/▸ next to the title (with the subtask count when folded, ←/→ keys and the state remembered between sessions; the search and
+  the column filter ignore it), and a link icon says, in its tooltip, which tasks it depends on. The
   `⋯` button next to the filter chooses which columns are shown (all but “Issue”, which starts hidden; “Title”
   cannot be hidden) and the choice is remembered between sessions. The “Issue” column shows `#N` as a link that
   opens the GitHub issue in the browser, and is empty if the task has no issue. Every column, “Title”
@@ -25,7 +27,9 @@ A vertical icon rail (Planner style) gives access to the views of a project.
   them. Create, rename, reorder and delete columns from a settings button of this view (tasks left without a
   column are migrated). Each card shows the priority icon, the title, the avatars, the labels and buttons to
   archive and delete the task. A subtask shows above its title a chip with its parent task's name (`↑ Parent`),
-  and a task with subtasks shows “Subtasks: x/y” and a bar with those at 100 %. While dragging, the card itself
+  and a task with subtasks shows “Subtasks: x/y” and a capsule per subtask, filled according to its progress (the text changes
+  color where it crosses the fill). Clicking the parent chip filters the Board to that task and its subtasks (with “Remove filter”).
+  A task that contributes to a Milestone shows it with an amber diamond. While dragging, the card itself
   follows the pointer, and a colored line marks where it will land: before or after the card it is dropped on
   (depending on whether the pointer is in its upper or lower half), or at the end of the column when dropped on
   a gap or on an empty column. The position is kept and it is the same order the List and the Gantt use
@@ -33,7 +37,9 @@ A vertical icon rail (Planner style) gives access to the views of a project.
   below).
 - **Gantt**: a task tree synchronized in scroll with the bars (split in a draggable `Gtk.Paned`, tree columns
   resizable separately). It includes:
-  - Bars with progress fill, milestones and dependency arrows (Bézier curve).
+  - Bars with progress fill and dependency arrows (Bézier curve). Milestones show as “to be achieved”: a hollow amber diamond on
+    the date ruler (filled when reached; the tooltip gives title and status) with a dashed goal line crossing every row;
+    double-clicking the diamond edits it, and “New milestone” creates another.
   - Dragging a bar moves its start; dragging its right edge changes the duration, always snapped to the day,
     with a live preview.
   - When a task with subtasks is moved or resized, they follow it or are trimmed in cascade at any depth; a
@@ -69,12 +75,16 @@ A vertical icon rail (Planner style) gives access to the views of a project.
   person is already assigned on an ancestor, the child task does not add its load again. Bars also carry the
   slack line and the deadline flag, with the same colors and tooltip as in the Gantt, and the date ruler is
   the same as the Gantt's.
-- **Reports**: a summary (tasks, completed and average progress) and, below it, the panels: overall progress;
-  tasks by status (bars or pie chart, your choice); progress rate (burndown or burnup of the completed tasks,
-  with its deviation from the ideal); progress by blocks (not started, in progress and completed); time risk
-  (red alerts, planning exceeded, due in 7 days and active resources); distribution by person (tasks and
-  average progress); critical path (the chain of dependencies and a 7-day timeline centered on the first
-  critical event); and the **work rhythm**, a heat map of daily activity (see [Work rhythm](#work-rhythm)).
+- **Reports**: a summary at the top (tasks, completed and average progress), the “Include archived” box and five tabs:
+  - **Summary**: General status (overall progress, not started, in progress, completed, overdue and average progress) and Time risk
+    (red alerts, planning exceeded, due in 7 days, active resources and unassigned tasks).
+  - **Workflow**: Tasks by status (bars or pie chart, your choice), **Work rhythm** (heat map of daily activity; see
+    [Work rhythm](#work-rhythm)), Average time per column and Accumulation per column (CFD).
+  - **Planning**: Progress rate (burndown or burnup, with its deviation from the ideal), Planning deviation, Planned versus actual
+    dates and Critical path (the chain of dependencies and a 7-day timeline centered on the first critical event).
+  - **Team**: Distribution by person (tasks and average progress), Work by type and person (done in 30 days or open) and Results and
+    risk per person (done in 30 days, on time, stalled, urgent and overdue). Only people count.
+  - **Audit**: which management user made each change (see [Users and audit](#users-and-audit)).
 - **Documentation**: the project's own documentation (see
   [Project documentation](#project-documentation)).
 
@@ -95,6 +105,14 @@ and what counts and what does not, are in [Technical specifications](en-01-3-tec
 The panel is recomputed every time the project view refreshes (when saving a task, dragging on the Board or the
 Gantt, or syncing with GitHub). At the bottom, a legend of the color scale and the total recorded activity.
 
+## Users and audit
+
+Whoever uses the application is a **management user** (different from a resource, who is whoever works on the tasks). It is global,
+and the first one is created by itself with the name of the system session. Every change saved on a task is signed in the history
+with the active user. The **Audit** tab of Reports lets you choose the active user, create (“New…”), rename and delete users (their
+changes become “No author”), “Attribute changes without author” (signs with the active user the project's earlier changes that have
+none), and shows the changes per user and the **Change log** (date, user, task, change and detail), filterable by user or by “No author”.
+
 ## Global Gantt
 
 A separate view overlays the projects you tick with checkboxes in a single chart, to spot overlaps between
@@ -103,13 +121,16 @@ them without entering each one.
 ## Project documentation
 
 Each project has its own documentation, written and edited inside the application (it does not read external
-files or local paths). It is organized in four sections, each with its icon:
+files or local paths). It is organized in five sections, each with its icon:
 
-- **Architecture**, **Specifications** and **Technical decisions** have editable subsections. A new project
-  comes with these: Architecture (Overview, Components and Flows, the latter for diagrams), Specifications (Data
-  model, User data, Interface, Integrations and Features) and Technical decisions (General). The section's “+”
-  button adds a subsection, to be chosen between **Notes** and **Diagrams**; a subsection is renamed and deleted
-  (with all its content) from its header.
+- **Overview**: its “Project context” subsection fills itself with the files of the GitHub repository (README, Code of conduct,
+  Contributing, License and Security) every time it syncs; GitHub wins, so a note that differs is overwritten and its earlier version
+  stays in “Versions”. A README's HTML is converted to Markdown and badges and logos are shown as images (HTTPS only, with a disk cache).
+- **Architecture**, **Specifications** and **Technical decisions** have editable subsections. A new project comes with these:
+  Architecture (Design and structure, Stack and packaging, Quality and delivery, and Diagrams, the latter for diagrams),
+  Specifications (Data model, User data, Interface, Integrations and Features) and Technical decisions (General). The section's “+”
+  button adds a subsection, to be chosen between **Notes** and **Diagrams**, with an icon picker; a subsection is renamed, changes
+  icon and is deleted (with all its content) from its header.
 - **Blueprint** has three fixed subsections, computed from the project's tasks (see [Blueprint](#blueprint)).
 
 ### Navigation panel and search
@@ -174,17 +195,21 @@ pointer and “Fit to view”, which is what you see on opening):
 
 - **History**: vertical timeline with one card per day and the tasks completed that day (archived ones too), from
   the oldest to the most recent. The date is the task's last modification date.
-- **Milestones**: one card per milestone, with its date, status (Pending, Overdue or Completed), the average
-  progress of the tasks it depends on and a progress bar. Clicking it unfolds those tasks and their subtasks.
+- **Milestones**: a **Milestone** is a checkpoint with a target date, a GitHub Milestone; it is not a task (it has no column,
+  resources, duration or issue). One card per milestone, with its date, status (Pending, Overdue or Completed), the average progress of
+  the tasks that contribute to it (weighted by their duration) and a progress bar. Clicking it unfolds those tasks and their subtasks;
+  “Add tasks…” (checkboxes to tick several), ✕ to remove and ▾/▸ to fold. “New milestone” and each card's pencil open the milestone's
+  dialog (title, target date, description and “Achieved”: it is also considered achieved when all its tasks are complete).
 - **Roadmap**: fishbone timeline: the project's name on the left and, alternating above and below, the milestones
-  (in amber) and the dated first-level tasks, in chronological order; completed ones look dimmed.
+  (in amber) and the dated first-level tasks, in chronological order; completed ones look dimmed. A “Today” mark separates the
+  past (dimmer) from the future.
 
 ## Task dialog
 
 Creating and editing a task is done in a normal window (neither modal nor tied to the main one, so it can be
 maximized) with tabs:
 
-- **General**: title, description, parent task, column, priority and labels. The description is written in
+- **General**: title, description, parent task, column, priority, type (work, bug or feature, with an icon), milestone and labels. The description is written in
   Markdown with a formatting bar (bold, italic, strikethrough, code, link, heading, lists, task list and
   quote) and can be switched to a rendered preview. Pressing Enter on a list, numbered list, task list or quote line
   starts the next line with its prefix (numbering continues and checkboxes start unchecked); Enter on an empty
@@ -197,8 +222,7 @@ maximized) with tabs:
   Monday— and No date) that apply and close at once; the day marked in the calendar is confirmed with
   “Apply”. Duration, start and end stay consistent: changing the duration moves the end, changing the end
   recomputes the duration and changing the start shifts the end keeping the duration. The percentage is set
-  with a slider and 0/25/50/75/100 % buttons. A milestone hides the end and the duration and requires a start
-  date. The planned end is the last day, inclusive (from the 11th to the 15th is 5 days), as the tooltip of those
+  with a slider and 0/25/50/75/100 % buttons. The planned end is the last day, inclusive (from the 11th to the 15th is 5 days), as the tooltip of those
   fields explains. “Planned (initial)” stores the baseline planning the first time it is saved and stays locked
   until you tick “Unlock editing”. “Actual end” fills itself: on reaching 100 % (with the slider, the buttons or
   by moving to the completed column) it takes today's date if it was empty, and it is cleared when going below
@@ -218,7 +242,7 @@ for confirmation. When creating there is a “Save and create another” button,
 
 ## Labels and priority
 
-- **Priority**: no priority, low, medium or high, with its own icon per level (red double chevron, orange
+- **Priority**: no priority, low, medium, high or urgent, with its own icon per level (red double chevron, orange
   bars and blue chevron). It shows on Board cards, in the dialog selector and in a column of the List and the
   Gantt.
 - **Labels**: per project, with a name (case-insensitive) and a color. In the dialog they are added with a
@@ -271,6 +295,6 @@ completed.
 
 ## Preferences
 
-Language (System/Español/English), theme (System/Light/Dark), days of red warning before the deadline, style
-of the Gantt summary task bar and the GitHub Personal Access Token. Settings are stored in
+Language (System/Español/English), theme (System/Light/Dark), days of red warning before the deadline, days without
+changes for a task to count as stalled (Reports), style of the Gantt summary task bar and the GitHub Personal Access Token. Settings are stored in
 `~/.config/gnomilestone/settings.json`; language and theme apply on restart.
