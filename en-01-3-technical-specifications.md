@@ -4,7 +4,7 @@
 
 - Python 3.11+ with GTK 4 (≥ 4.10) and PyGObject (≥ 3.46); Pygments is optional (it highlights code blocks and, without it, they are shown without colors)
 - SQLite persistence (`~/.local/share/gnomilestone/gnomilestone.db`), with migrations by
-  `PRAGMA user_version` (current version: 42)
+  `PRAGMA user_version` (current version: 43)
 - GitHub: REST and GraphQL APIs through `urllib` (no third-party libraries)
 - GPL-3.0-or-later license; “About” uses GTK's predefined license
 
@@ -65,7 +65,7 @@ is deleted, their events become authorless. The Audit tab of Reports shows the l
 ## Data
 
 Tables: `proyecto`, `estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`, `comentario`,
-`etiqueta`, `tarea_etiqueta`, `historial_tarea`, `hito`, `usuario`, `github_descartado` and, for the documentation, `subseccion_documentacion`,
+`etiqueta`, `tarea_etiqueta`, `historial_tarea`, `hito`, `usuario`, `github_descartado` and, for the documentation, `subseccion_documentacion` (with its optional symbolic icon, `icon_name`),
 `nota_documentacion`, `diagrama_documentacion` and `version_documentacion`. Besides the fields shown in the views, tasks store
 `prioridad` (0 none to 4 urgent), `tipo`, `hito_id`, `archivada`, `porcentaje_previo`, `fecha_fin_planificada_inicial`,
 `fecha_fin_real` and the GitHub identifiers (`github_issue_number`, `github_issue_id`, `github_item_id`,
@@ -153,7 +153,9 @@ Also synchronized:
   has now, what it had at the last sync and what is local) so that labels other people added on GitHub are
   not deleted. New labels are created in the repository. Renaming, recoloring or deleting a project label is
   also applied in the repository (deleting it removes it from all its issues); if the label does not exist
-  there yet, it is not an error.
+  there yet, it is not an error. Each label has a description (max. 100 characters, as on GitHub): it is sent when it
+  changes or when the label is created, and a sync pulls every label of the repository, including those no issue
+  carries, with their color and description (an empty description on GitHub does not erase the local one).
 - **Priority, dates and hierarchy**: the priority (with the “Urgent” level, linked to “Urgent”) and the “Start date”/“Target date”
   dates are sent to GitHub's native issue fields, not just the Project v2's, and the task hierarchy is sent as sub-issues; field names are
   compared case-insensitively (also “Status”). With the “Priority” (or “Prioridad”) selection field of the Project v2, if it exists. It
@@ -166,7 +168,16 @@ Also synchronized:
   administrator permissions, and removes its item from the Project. The next pull does not bring it back.
 - **Board columns**: when closing the columns dialog after changing them, their names, order, additions and
   removals are sent to the Project v2 “Status” field. GitHub regenerates the option ids, so afterwards they
-  are re-associated and each item's state is restored. Renames made on GitHub are not pulled to local.
+  are re-associated and each item's state is restored. Renames made on GitHub are not pulled to local. When a local
+  project is first synchronized with a Project v2, GitHub's board still replaces the local one, but tasks keep their
+  column: they are migrated to the column of the same option or name and, if a local column with tasks does not
+  exist on GitHub, a window asks which remote column its tasks go to (or whether they are left without a column).
+- **Assignees**: they are sent to GitHub by the person's GitHub user (`github_login`); a person without one is not
+  sent as an assignee, because GitHub rejects a full name (a 422 that would fail the task's whole push). If GitHub
+  answers “Content already exists in this project” when adding an issue to the Project v2, the item it already has is reused.
+- **Column history**: every column change also stores the name of the previous and of the new column (in the event's
+  `detalle` field), so the log stays readable if the column is deleted later; older events of an already deleted column
+  show “(deleted column)”.
 - A synchronization or a push waits for any other one in progress to finish (so tasks are not read while the
   columns are being replaced), and reads are retried once after a network failure.
 

@@ -82,8 +82,9 @@ A vertical icon rail (Planner style) gives access to the views of a project.
     [Work rhythm](#work-rhythm)), Average time per column and Accumulation per column (CFD).
   - **Planning**: Progress rate (burndown or burnup, with its deviation from the ideal), Planning deviation, Planned versus actual
     dates and Critical path (the chain of dependencies and a 7-day timeline centered on the first critical event).
-  - **Team**: Distribution by person (tasks and average progress), Work by type and person (done in 30 days or open) and Results and
-    risk per person (done in 30 days, on time, stalled, urgent and overdue). Only people count.
+  - **Team**: Distribution by person (tasks and average progress), Tasks by type and person (done in 30 days or open) and Results and
+    risk per person (done in 30 days, on time, stalled, urgent and overdue). Only people count, and they are named by
+    their GitHub user when they have one (otherwise by name).
   - **Audit**: which management user made each change (see [Users and audit](#users-and-audit)).
 - **Documentation**: the project's own documentation (see
   [Project documentation](#project-documentation)).
@@ -111,7 +112,8 @@ Whoever uses the application is a **management user** (different from a resource
 and the first one is created by itself with the name of the system session. Every change saved on a task is signed in the history
 with the active user. The **Audit** tab of Reports lets you choose the active user, create (“New…”), rename and delete users (their
 changes become “No author”), “Attribute changes without author” (signs with the active user the project's earlier changes that have
-none), and shows the changes per user and the **Change log** (date, user, task, change and detail), filterable by user or by “No author”.
+none), and shows the changes per user and the **Change log** (date, user, task, change and detail), filterable by user or by “No author”. Column changes show the column names, even if the column was deleted
+later (“(deleted column)” on older events).
 
 ## Global Gantt
 
@@ -130,7 +132,9 @@ files or local paths). It is organized in five sections, each with its icon:
   Architecture (Design and structure, Stack and packaging, Quality and delivery, and Diagrams, the latter for diagrams),
   Specifications (Data model, User data, Interface, Integrations and Features) and Technical decisions (General). The section's “+”
   button adds a subsection, to be chosen between **Notes** and **Diagrams**, with an icon picker; a subsection is renamed, changes
-  icon and is deleted (with all its content) from its header.
+  icon and is deleted (with all its content) from its header. Each predefined subsection has its own symbolic icon,
+  different from its section's and from the others'; the picker offers a grid of theme icons and “Default” restores
+  the generic one for its type. In Overview, notes called “Licencia”, “License”, “Licence” or “COPYING” show a scale.
 - **Blueprint** has three fixed subsections, computed from the project's tasks (see [Blueprint](#blueprint)).
 
 ### Navigation panel and search
@@ -227,7 +231,8 @@ maximized) with tabs:
   until you tick “Unlock editing”. “Actual end” fills itself: on reaching 100 % (with the slider, the buttons or
   by moving to the completed column) it takes today's date if it was empty, and it is cleared when going below
   100 %; a date set by hand is respected while the task stays complete.
-- **Assignments**: assigned people with their dedication (slider and 0/25/50/75/100 % buttons).
+- **Assignments**: assigned people with their dedication (slider and 0/25/50/75/100 % buttons). Autocompletion only
+  offers people, not equipment, media or places.
 - **Dependencies**: a searchable list with hierarchy; a dependency that would create a cycle is rejected.
   Completing a task (100 % or the completed column, in the dialog or by dragging on the Board) when some
   dependency is not at 100 % opens a warning that names them with their percentage and offers “Cancel” or
@@ -248,7 +253,7 @@ for confirmation. When creating there is a “Save and create another” button,
 - **Labels**: per project, with a name (case-insensitive) and a color. In the dialog they are added with a
   field with suggestions; if they do not exist they are created with a stable color derived from the name.
   They show as colored “chips” on the Board and in a column of the List and the Gantt.
-- **Project labels** (button of the project bar): create, rename, change the color (GTK color selector) and
+- **Project labels** (button of the project bar): create, rename, change the color (GTK color selector), the description (up to 100 characters) and
   delete labels, with the number of tasks that use each one.
 
 ## Comments

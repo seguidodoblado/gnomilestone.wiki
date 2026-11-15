@@ -4,7 +4,7 @@
 
 - Python 3.11+ con GTK 4 (≥ 4.10) y PyGObject (≥ 3.46); Pygments es opcional (colorea los bloques de código y, sin él, se muestran sin colores)
 - Persistencia en SQLite (`~/.local/share/gnomilestone/gnomilestone.db`), con migraciones por
-  `PRAGMA user_version` (versión actual: 42)
+  `PRAGMA user_version` (versión actual: 43)
 - GitHub: API REST y GraphQL con `urllib` (sin librerías de terceros)
 - Licencia GPL-3.0 o posterior; el «Acerca de» usa la licencia predefinida de GTK
 
@@ -64,7 +64,7 @@ al eliminar un usuario, sus eventos se quedan sin autor. Con la pestaña Auditor
 ## Datos
 
 Tablas: `proyecto`, `estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`, `comentario`,
-`etiqueta`, `tarea_etiqueta`, `historial_tarea`, `hito`, `usuario`, `github_descartado` y, para la documentación, `subseccion_documentacion`,
+`etiqueta`, `tarea_etiqueta`, `historial_tarea`, `hito`, `usuario`, `github_descartado` y, para la documentación, `subseccion_documentacion` (con su icono simbólico opcional, `icon_name`),
 `nota_documentacion`, `diagrama_documentacion` y `version_documentacion`. Las tareas guardan, además de los campos de la vista,
 `prioridad` (0 ninguna a 4 urgente), `tipo`, `hito_id`, `archivada`, `porcentaje_previo`, `fecha_fin_planificada_inicial`,
 `fecha_fin_real` y los identificadores de GitHub (`github_issue_number`, `github_issue_id`, `github_item_id`,
@@ -157,7 +157,11 @@ También se sincronizan:
   local) para no borrar las que otras personas hayan puesto en GitHub. Las etiquetas
   nuevas se crean en el repositorio. Renombrar, cambiar el color o borrar una etiqueta
   del proyecto se aplica también en el repositorio (borrarla la quita de todos sus
-  issues); si la etiqueta aún no existe allí, no es un error.
+  issues); si la etiqueta aún no existe allí, no es un error. Cada etiqueta tiene una
+  descripción (máx. 100 caracteres, como en GitHub): se envía al cambiarla o al crear la
+  etiqueta, y al sincronizar se traen todas las etiquetas del repositorio, también las que
+  ningún issue lleva, con su color y descripción (una descripción vacía en GitHub no borra
+  la local).
 - **Prioridad, fechas y jerarquía**: la prioridad (con el nivel «Urgente», que se vincula con «Urgent») y las fechas «Start
   date»/«Target date» se envían a los campos de issue nativos de GitHub, no solo a los del Project v2, y la jerarquía de tareas se
   envía como subissues; los nombres de campo se comparan sin distinguir mayúsculas (también «Status»). Con el campo de
@@ -174,7 +178,18 @@ También se sincronizan:
 - **Columnas del tablero**: al cerrar el diálogo de columnas tras cambiarlas, sus
   nombres, orden, altas y bajas se envían al campo «Status» del Project v2. GitHub
   regenera los ids de las opciones, así que después se reasocian y se restituye el
-  estado de cada item. Los renombrados hechos en GitHub no se traen a local.
+  estado de cada item. Los renombrados hechos en GitHub no se traen a local. Al sincronizar
+  por primera vez un proyecto local con un Project v2, el tablero de GitHub sigue sustituyendo
+  al local, pero las tareas no pierden su columna: se migran a la columna de la misma opción o
+  del mismo nombre y, si una columna local con tareas no existe en GitHub, una ventana pregunta
+  a qué columna remota pasan sus tareas (o si se quedan sin columna).
+- **Asignados**: se envían a GitHub por el usuario de GitHub de la persona (`github_login`);
+  una persona sin él no se envía como asignado, porque GitHub rechaza un nombre completo (un
+  422 que haría fallar el envío entero de la tarea). Si GitHub responde «Content already
+  exists in this project» al añadir un issue al Project v2, se reutiliza el item que ya tiene.
+- **Historial de columna**: cada cambio de columna guarda también el nombre de la columna anterior
+  y de la nueva (en el campo `detalle` del evento), de modo que el registro sigue legible si la
+  columna se elimina después; los eventos antiguos de una columna ya eliminada muestran «(columna eliminada)».
 - Una sincronización o un envío espera a que termine cualquier otro que esté en curso
   (así no se leen las tareas mientras se reemplazan las columnas), y las lecturas se
   reintentan una vez ante un fallo de red.

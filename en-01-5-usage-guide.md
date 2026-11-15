@@ -31,7 +31,7 @@ column), a warning shows them and lets you cancel or complete anyway.
 ## Labels and priority
 
 Add labels by typing in the task dialog's field; the label button of the project bar opens the label
-management (rename, change color, delete). Priority is chosen in the task dialog and shows on the Board, the
+management (rename, change color and description, delete). Priority is chosen in the task dialog and shows on the Board, the
 List and the Gantt.
 
 ## Archiving and recovering
@@ -82,6 +82,10 @@ of change weighs is in [Technical specifications](en-01-3-technical-specificatio
 2. Link the project with a repository and, if you wish, a GitHub Project from the GitHub button.
 3. Press **Sync**. When it finishes, a dialog reports errors and the tasks that were not updated because they
    had been edited locally after the last sync.
+
+If the project was local, GitHub's board replaces yours, but your tasks keep their column: they move to the GitHub column
+of the same option or name and, if one of your columns with tasks does not exist there, a window asks which GitHub column
+they go to. For GitHub to assign you the tasks, the person needs their “GitHub user”.
 
 Changes you make afterwards to a linked task (including labels and comments) are sent in the background when
 you save them.

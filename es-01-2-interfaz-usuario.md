@@ -92,8 +92,9 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
   - **Planificación**: Ritmo de avance (burndown o burnup, con su desviación respecto al ideal), Desviación de
     planificación, Fechas planificadas frente a reales y Ruta crítica (la cadena de dependencias y una línea de tiempo de
     7 días centrada en el primer evento crítico).
-  - **Equipo**: Reparto por persona (tareas y progreso medio), Trabajo por tipo y persona (hechas en 30 días o abiertas) y
-    Resultados y riesgo por persona (hechas en 30 días, a tiempo, estancadas, urgentes y vencidas). Solo cuentan personas.
+  - **Equipo**: Reparto por persona (tareas y progreso medio), Tareas por tipo y persona (hechas en 30 días o abiertas) y
+    Resultados y riesgo por persona (hechas en 30 días, a tiempo, estancadas, urgentes y vencidas). Solo cuentan personas, y
+    se nombran por su usuario de GitHub si lo tienen (si no, por su nombre).
   - **Auditoría**: qué usuario de gestión hizo cada cambio (ver [Usuarios y auditoría](#usuarios-y-auditoría)).
 - **Documentación**: la documentación propia del proyecto (ver
   [Documentación del proyecto](#documentación-del-proyecto)).
@@ -123,7 +124,8 @@ global, y el primero se crea solo con el nombre de la sesión del sistema. Cada 
 firmado con el usuario activo en el historial. La pestaña **Auditoría** de Informes permite elegir el usuario activo, crear
 («Nuevo…»), renombrar y eliminar usuarios (sus cambios pasan a «Sin autor»), «Atribuir cambios sin autor» (firma con el
 usuario activo los cambios anteriores del proyecto sin autor), y muestra los cambios por usuario y el **Registro de cambios**
-(fecha, usuario, tarea, cambio y detalle), filtrable por usuario o por «Sin autor».
+(fecha, usuario, tarea, cambio y detalle), filtrable por usuario o por «Sin autor». Los cambios de columna muestran su nombre, también si la columna se eliminó
+después («(columna eliminada)» en los eventos antiguos).
 
 ## Gantt global
 
@@ -144,7 +146,9 @@ externos ni rutas locales). Se organiza en cinco secciones, cada una con su icon
   diagramas), Especificaciones (Modelo de datos, Datos de usuario, Interfaz, Integraciones y Funcionalidades) y
   Decisiones técnicas (General). El botón «+» de la sección añade una subsección, a elegir entre **Notas** y
   **Diagramas**, con un selector de icono; una subsección se renombra, cambia de icono y se elimina (con todo su
-  contenido) desde su cabecera.
+  contenido) desde su cabecera. Cada subsección predefinida lleva su propio icono simbólico, distinto del de su sección
+  y del de las demás; el selector ofrece una cuadrícula de iconos del tema y «Por defecto» devuelve el genérico de su
+  tipo. En Visión general, las notas «Licencia», «License», «Licence» y «COPYING» se muestran con una balanza.
 - **Blueprint**: tiene tres subsecciones fijas, calculadas desde las tareas del proyecto (ver
   [Blueprint](#blueprint)).
 
@@ -251,7 +255,7 @@ dependiente de la principal, para poder maximizarla) con pestañas:
   completadas) toma la fecha de hoy si estaba vacío, y al bajar de 100 % se borra; una fecha puesta a mano se
   respeta mientras la tarea siga completa.
 - **Asignaciones**: personas asignadas con su dedicación (deslizador y botones de
-  0/25/50/75/100 %).
+  0/25/50/75/100 %). El autocompletado solo ofrece personas, no equipos, medios ni lugares.
 - **Dependencias**: lista con búsqueda y jerarquía; una dependencia que crearía un
   ciclo se rechaza. Completar una tarea (100 % o columna de completadas, en el diálogo o arrastrando en el
   Tablero) cuando alguna dependencia no está al 100 % abre un aviso que las nombra con su porcentaje y ofrece
@@ -275,7 +279,7 @@ y al editar, «Archivar» y «Eliminar» (con confirmación).
   estable según su nombre. Se ven como «chips» de color en el Tablero y en una columna
   de la Lista y del Gantt.
 - **Etiquetas del proyecto** (botón de la barra del proyecto): alta, renombrado, cambio
-  de color (selector de color de GTK) y borrado de las etiquetas, con el número de
+  de color (selector de color de GTK), descripción (hasta 100 caracteres) y borrado de las etiquetas, con el número de
   tareas que usa cada una.
 
 ## Comentarios

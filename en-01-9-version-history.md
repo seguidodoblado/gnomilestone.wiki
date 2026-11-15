@@ -36,3 +36,9 @@ GnoMilestone has no tags or releases yet: the package version is 0.1.0-1 and all
   editable tables (foldable, with a gradient outline in the color of the avatar), a form specific to each type
   (hardware, licenses and access, addresses), the person-item relation, role, phone and GitHub user, “Fetch data
   from GitHub” (name, public email and avatar), confirmation before deleting, and Usage and Reports for people only.
+- **2026-11-15 (board and label synchronization, #78)**: labels have a description and all of the repository's are
+  pulled; when synchronizing a local project with a Project v2 tasks keep their column (with a window that asks where
+  the tasks of columns with no equivalent go); assignees are sent by their GitHub user; each Documentation subsection
+  has its own icon (and the license, a scale); Reports name people by their GitHub user and the history keeps column
+  names. Fixes: the refresh after dropping tasks or deleting columns with tasks is deferred to avoid unexpected closes, and the
+  existing item is reused when GitHub warns “Content already exists” when adding an issue to the Project.

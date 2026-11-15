@@ -38,3 +38,10 @@ figuran en la sección `[Unreleased]` del CHANGELOG. El desarrollo, por fechas:
   editables (plegables, con contorno degradado del color del avatar), formularios propios por tipología (hardware,
   licencias y accesos, direcciones), relación persona-elemento, cargo, teléfono y usuario de GitHub, «Traer datos de
   GitHub» (nombre, email público y avatar), confirmación al eliminar, y Uso e Informes solo para personas.
+- **2026-11-15 (sincronización de tableros y etiquetas, #78)**: las etiquetas tienen descripción y se traen todas las del
+  repositorio; al sincronizar un proyecto local con un Project v2 las tareas conservan su columna (con una ventana que
+  pregunta a dónde van las de las columnas sin equivalente); los asignados se envían por su usuario de GitHub; las
+  subsecciones de Documentación tienen cada una su icono (y la licencia, una balanza); los Informes nombran a las
+  personas por su usuario de GitHub y el historial conserva el nombre de las columnas. Arreglos: el refresco tras soltar
+  tareas o eliminar columnas con tareas se difiere para evitar cierres inesperados, y se reutiliza el item cuando GitHub
+  avisa de «Content already exists» al añadir un issue al Project.

@@ -32,7 +32,7 @@ completadas), un aviso te las muestra y te deja cancelar o completar de todos mo
 ## Etiquetas y prioridad
 
 Añade etiquetas escribiendo en el campo del diálogo de tarea; el botón de etiqueta de la barra del proyecto
-abre la gestión de etiquetas (renombrar, cambiar el color, borrar). La prioridad se elige en el diálogo de
+abre la gestión de etiquetas (renombrar, cambiar el color y la descripción, borrar). La prioridad se elige en el diálogo de
 tarea y se ve en el Tablero, la Lista y el Gantt.
 
 ## Archivar y recuperar
@@ -84,6 +84,10 @@ cuánto pesa cada tipo de cambio está en [Especificaciones técnicas](es-01-3-e
 2. Vincula el proyecto con un repositorio y, si quieres, un GitHub Project desde el botón de GitHub.
 3. Pulsa **Sincronizar**. Al terminar, un diálogo avisa de los errores y de las tareas que no se actualizaron
    porque se habían editado en local después del último sync.
+
+Si el proyecto era local, el tablero de GitHub sustituye al tuyo, pero tus tareas no pierden su columna: pasan a la
+columna de GitHub de la misma opción o nombre y, si una columna tuya con tareas no existe allí, una ventana te pregunta a
+qué columna de GitHub se mueven. Para que GitHub te asigne las tareas, la persona necesita su «Usuario de GitHub».
 
 Los cambios que haces después en una tarea vinculada (incluidas etiquetas y comentarios) se envían en
 segundo plano al guardarlos.
