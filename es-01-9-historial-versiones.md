@@ -5,8 +5,7 @@ Este es un resumen. El detalle completo está en
 
 ## Sin versión publicada todavía
 
-GnoMilestone aún no tiene etiquetas ni releases: la versión del paquete es 0.1.0-1 y todos los cambios
-figuran en la sección `[Unreleased]` del CHANGELOG. El desarrollo, por fechas:
+La primera release es la v0.1.0 (2026-11-15); lo posterior figura en la sección `[Unreleased]` del CHANGELOG. El desarrollo, por fechas:
 
 - **2026-11-06**: primera versión funcional con proyectos, Gantt, Tablero, Recursos e internacionalización.
 - **2026-11-07**: fechas límite y vencimientos, filtro de completadas, sincronización con GitHub, vista de
@@ -45,3 +44,8 @@ figuran en la sección `[Unreleased]` del CHANGELOG. El desarrollo, por fechas:
   personas por su usuario de GitHub y el historial conserva el nombre de las columnas. Arreglos: el refresco tras soltar
   tareas o eliminar columnas con tareas se difiere para evitar cierres inesperados, y se reutiliza el item cuando GitHub
   avisa de «Content already exists» al añadir un issue al Project.
+- **2026-11-24 (estudio de sincronización con GitHub, #60)**: el botón Sincronizar envía antes de traer y avisa de los
+  envíos fallidos (con un aviso flotante para los sueltos); el Gantt global envía sus movimientos; los asignados se fusionan a
+  tres bandas; las tareas cuyo issue se borró en GitHub se archivan; los campos de una tarea se fusionan por campo; y se traen y
+  envían los subissues y las dependencias «blocked by». Se descartó sincronizar el % de avance (Projects no tiene un campo
+  propio). Esquema 45.

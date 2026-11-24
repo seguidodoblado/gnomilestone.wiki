@@ -8,7 +8,7 @@ Package `gnomilestone` in `src/gnomilestone/`, with the interface in `ui/`.
 | --- | --- |
 | `app.py` | Entry point (`gnomilestone.app:main`) and `Gtk.Application` startup; adds `assets/icons` to the icon search path and registers `kill -USR1 <pid>` to dump the Python stack of all threads (hang diagnostics); with `GNOMILESTONE_DEBUG=1` it prints every GTK warning with the Python stack. |
 | `models.py` | Data models: projects, tasks, subtasks (with priority, archive and previous percentage), dependencies, board columns (`EstadoTablero`, with the completed-column flag), resources (`Recurso`, with category, owner `persona_id`, role, phone, GitHub user and the `detalles` of its category) and assignments (`Asignacion`), milestones (`Hito`), management users (`Usuario`), history (`HistorialTarea`), comments (`Comentario`), labels (`Etiqueta`) and the documentation (`SubseccionDocumentacion`, `NotaDocumentacion`, `DiagramaDocumentacion` and `VersionDocumentacion`). |
-| `store.py` | SQLite persistence, with migrations through `PRAGMA user_version` (version 42): projects, tasks, dependencies (with `CicloDependenciaError` if a cycle would be created), columns, resources (`listar_recursos_de_persona`, `fijar_recursos_de_persona`), comments, labels (with `EtiquetaDuplicadaError`), task archive (`archivar_tarea`, `desarchivar_tarea`, `archivar_completadas`), task order (`reordenar_tareas`), the link to the GitHub issue without touching the rest of the row (`vincular_issue_github`), each task's change history (`historial_tarea`) the record of issues deleted on purpose (`github_descartado`) and the documentation (subsections, notes with hierarchy and status, diagrams and their earlier versions, up to 50 per item). |
+| `store.py` | SQLite persistence, with migrations through `PRAGMA user_version` (version 45): projects, tasks, dependencies (with `CicloDependenciaError` if a cycle would be created), columns, resources (`listar_recursos_de_persona`, `fijar_recursos_de_persona`), comments, labels (with `EtiquetaDuplicadaError`), task archive (`archivar_tarea`, `desarchivar_tarea`, `archivar_completadas`), task order (`reordenar_tareas`), the link to the GitHub issue without touching the rest of the row (`vincular_issue_github`), each task's change history (`historial_tarea`) the record of issues deleted on purpose (`github_descartado`) and the documentation (subsections, notes with hierarchy and status, diagrams and their earlier versions, up to 50 per item). |
 | `ganttcalc.py` | Gantt date calculations: duration, planned end, due state and the date ruler marks (`marcas_regla` and the two levels of `niveles_regla`, shared with Usage) and the six-month coverage around today. |
 | `filtros.py` | Task filters reused across views (e.g. “Show completed”). |
 | `settings.py` | Reading/writing `~/.config/gnomilestone/settings.json` (language, theme, due-warning days). |
@@ -109,7 +109,7 @@ The SQLite database is at `~/.local/share/gnomilestone/gnomilestone.db`. Tables:
 `estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`, `comentario`, `etiqueta`,
 `tarea_etiqueta`, `historial_tarea`, `hito`, `usuario`, `github_descartado` and, for the documentation, `subseccion_documentacion`,
 `nota_documentacion`, `diagrama_documentacion` and `version_documentacion`. The schema is migrated when the
-database is opened, according to `PRAGMA user_version` (current version: 42).
+database is opened, according to `PRAGMA user_version` (current version: 45).
 
 ## Packaging and tools
 

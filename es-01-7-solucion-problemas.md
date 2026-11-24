@@ -13,7 +13,19 @@ leer y escribir issues y proyectos (con un token clásico, `repo` y `project`; c
 ## «se editó en local después del último sync: no se han traído los cambios de GitHub»
 
 Es un aviso de conflicto, no un error: la tarea (o un comentario) tiene cambios locales sin enviar y el pull no
-los pisa. Se envía la versión local en el siguiente guardado o sincronización.
+los pisa. Se envía la versión local en el siguiente guardado o sincronización. Si el aviso nombra campos («título se cambió en
+local y en GitHub; se mantiene la versión local»), el resto de campos sí se fusionó y solo esos conservan lo tuyo.
+
+## «No se pudo enviar a GitHub la tarea…; sigue pendiente»
+
+El envío falló (red, permisos, límite de peticiones…) y la tarea queda pendiente: se reintenta al pulsar **Sincronizar**. Si
+se repite, mira el error del diálogo. Un único aviso de «token no válido o caducado (HTTP 401)» significa que hay que revisar
+el token en Preferencias.
+
+## Una tarea aparece archivada tras sincronizar
+
+Su issue ya no existe en GitHub (se borró allí): GnoMilestone la archiva en lugar de dejarla huérfana. La recuperas desde
+«Tareas archivadas…» si te interesa conservarla.
 
 ## Eliminé una tarea y el issue sigue abierto en GitHub
 

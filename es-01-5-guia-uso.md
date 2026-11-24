@@ -82,12 +82,14 @@ cuánto pesa cada tipo de cambio está en [Especificaciones técnicas](es-01-3-e
 
 1. Configura el token (ver [Instalación y configuración](es-01-4-instalacion-configuracion)).
 2. Vincula el proyecto con un repositorio y, si quieres, un GitHub Project desde el botón de GitHub.
-3. Pulsa **Sincronizar**. Al terminar, un diálogo avisa de los errores y de las tareas que no se actualizaron
-   porque se habían editado en local después del último sync.
+3. Pulsa **Sincronizar**. Primero envía lo que tengas pendiente en local y después trae los datos de GitHub. Al terminar,
+   un diálogo avisa de los errores, de las tareas que no se pudieron enviar, de los campos que cambiaron a la vez en local y
+   en GitHub (se mantiene tu versión) y de las tareas archivadas porque su issue se borró en GitHub.
 
 Si el proyecto era local, el tablero de GitHub sustituye al tuyo, pero tus tareas no pierden su columna: pasan a la
 columna de GitHub de la misma opción o nombre y, si una columna tuya con tareas no existe allí, una ventana te pregunta a
 qué columna de GitHub se mueven. Para que GitHub te asigne las tareas, la persona necesita su «Usuario de GitHub».
 
 Los cambios que haces después en una tarea vinculada (incluidas etiquetas y comentarios) se envían en
-segundo plano al guardarlos.
+segundo plano al guardarlos (también al mover una barra en el Gantt de proyecto o en el global). Si uno falla, aparece un
+aviso flotante y la tarea queda pendiente: se reenvía al pulsar **Sincronizar**.

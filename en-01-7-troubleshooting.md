@@ -13,7 +13,19 @@ issues and projects (with a classic token, `repo` and `project`; with a fine-gra
 ## “was edited locally after the last sync: GitHub changes were not pulled”
 
 It is a conflict warning, not an error: the task (or a comment) has local changes not yet sent and the pull
-does not overwrite them. The local version is sent on the next save or sync.
+does not overwrite them. The local version is sent on the next save or sync. If the warning names fields (“title changed
+both locally and on GitHub; the local version is kept”), the other fields were merged and only those keep your value.
+
+## “Could not send task … to GitHub; it is still pending”
+
+The push failed (network, permissions, rate limit…) and the task stays pending: it is retried when you press **Sync**. If
+it repeats, read the error in the dialog. A single “GitHub token invalid or expired (HTTP 401)” notice means the token must be
+checked in Preferences.
+
+## A task shows up archived after syncing
+
+Its issue no longer exists on GitHub (it was deleted there): GnoMilestone archives it instead of leaving it orphaned. You can
+recover it from “Archived tasks…” if you want to keep it.
 
 ## I deleted a task and the issue is still open on GitHub
 

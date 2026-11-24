@@ -80,12 +80,14 @@ of change weighs is in [Technical specifications](en-01-3-technical-specificatio
 
 1. Set the token (see [Installation and setup](en-01-4-installation-and-setup)).
 2. Link the project with a repository and, if you wish, a GitHub Project from the GitHub button.
-3. Press **Sync**. When it finishes, a dialog reports errors and the tasks that were not updated because they
-   had been edited locally after the last sync.
+3. Press **Sync**. It first sends what you have pending locally and then pulls GitHub's data. When it finishes, a dialog
+   reports errors, the tasks that could not be sent, the fields that changed at once locally and on GitHub (your version is
+   kept) and the tasks archived because their issue was deleted on GitHub.
 
 If the project was local, GitHub's board replaces yours, but your tasks keep their column: they move to the GitHub column
 of the same option or name and, if one of your columns with tasks does not exist there, a window asks which GitHub column
 they go to. For GitHub to assign you the tasks, the person needs their “GitHub user”.
 
 Changes you make afterwards to a linked task (including labels and comments) are sent in the background when
-you save them.
+you save them (also when moving a bar in the project or the global Gantt). If one fails, a floating notice appears and the task
+stays pending: it is resent when you press **Sync**.

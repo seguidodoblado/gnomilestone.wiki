@@ -4,7 +4,7 @@
 
 - Python 3.11+ con GTK 4 (≥ 4.10) y PyGObject (≥ 3.46); Pygments es opcional (colorea los bloques de código y, sin él, se muestran sin colores)
 - Persistencia en SQLite (`~/.local/share/gnomilestone/gnomilestone.db`), con migraciones por
-  `PRAGMA user_version` (versión actual: 43)
+  `PRAGMA user_version` (versión actual: 45)
 - GitHub: API REST y GraphQL con `urllib` (sin librerías de terceros)
 - Licencia GPL-3.0 o posterior; el «Acerca de» usa la licencia predefinida de GTK
 
@@ -142,6 +142,10 @@ GitHub Project (v2). La sincronización es bidireccional:
 - **Traer (pull)**: importa los issues del repositorio y los campos del Project como
   tareas, actualizando las que ya estén vinculadas por número de issue y creando las
   que falten.
+- **Enviar antes de traer**: el botón **Sincronizar** primero envía las tareas editadas en local desde el último sync
+  (y las nuevas sin issue) y después trae los datos de GitHub. «Pendiente de envío» no tiene marca propia: es
+  `actualizado > github_synced_at`, así que un envío que falló o quedó a medias se reintenta en el siguiente sync, y lo
+  que no se pueda enviar se avisa en el diálogo y se trata como conflicto en el pull.
 - **Enviar (push)**: al cambiar una tarea vinculada, actualiza su issue en GitHub
   (incluido su estado abierto/cerrado según el % completado); si una tarea no tiene
   issue asociado pero el proyecto sí tiene repositorio, crea uno nuevo. El vínculo de una tarea con su issue
@@ -149,6 +153,16 @@ GitHub Project (v2). La sincronización es bidireccional:
   desde una copia antigua (el almacén conserva el valor guardado si recibe uno vacío) y, al crear el issue, solo
   se guardan su número y su URL sin reescribir el resto de la tarea: así una edición hecha mientras se envía
   no hace que el siguiente envío cree un issue duplicado.
+
+Si un envío suelto (al guardar, mover una barra del Gantt o asignar un hito) falla, la ventana principal muestra un aviso
+flotante con la tarea afectada (o cuántas, si son varias a la vez); el Gantt global envía sus movimientos, con subtareas y
+dependientes, igual que el de proyecto. Con un token no válido, los errores 401 de cada recurso se resumen en un solo aviso.
+
+Cuando una tarea se editó en local y también cambió en GitHub entre dos sincronizaciones, la fusión es **por campo**: en cada
+sync se guarda la base de título, descripción, columna, fechas, duración, prioridad, tipo y avance (`github_base`). Lo que solo
+cambió en GitHub se trae, lo que solo cambió en local se conserva (y se envía) y solo lo cambiado en los dos lados a valores
+distintos se avisa como conflicto, ganando lo local. Una tarea anterior a esa base conserva el criterio de tarea completa
+hasta su siguiente sincronización.
 
 También se sincronizan:
 
@@ -183,7 +197,16 @@ También se sincronizan:
   al local, pero las tareas no pierden su columna: se migran a la columna de la misma opción o
   del mismo nombre y, si una columna local con tareas no existe en GitHub, una ventana pregunta
   a qué columna remota pasan sus tareas (o si se quedan sin columna).
-- **Asignados**: se envían a GitHub por el usuario de GitHub de la persona (`github_login`);
+- **Jerarquía y dependencias**: al traer, el padre de cada subissue (`parent_issue_url`) se asigna a la tarea si no tiene
+  cambios locales sin enviar y no cierra un ciclo, y las dependencias «blocked by» crean la dependencia local de origen a destino
+  (solo entre issues del mismo repositorio, sin duplicar). Al enviar una tarea, sus dependencias locales se marcan como
+  «blocked by» en GitHub si faltan. Quitar un padre o una dependencia en un lado no se propaga al otro.
+- **Borrados en GitHub**: una tarea cuyo issue ya no existe (404/410, confirmado pidiéndolo) se archiva en local, con un aviso,
+  y nunca se borra. Solo se busca con el listado de issues completo (la API trae 100 por llamada; con más no se actúa) y se
+  respetan las tareas con cambios locales sin enviar. No cubre los borradores del Project sin issue.
+- **Asignados**: se fusionan a tres bandas con la base del último sync (`github_asignados`): una desasignación hecha en GitHub
+  se refleja en local y una hecha en local llega al issue, sin pisar lo asignado por el otro lado desde entonces. Se envían a
+  GitHub por el usuario de GitHub de la persona (`github_login`);
   una persona sin él no se envía como asignado, porque GitHub rechaza un nombre completo (un
   422 que haría fallar el envío entero de la tarea). Si GitHub responde «Content already
   exists in this project» al añadir un issue al Project v2, se reutiliza el item que ya tiene.

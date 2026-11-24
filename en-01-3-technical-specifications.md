@@ -4,7 +4,7 @@
 
 - Python 3.11+ with GTK 4 (≥ 4.10) and PyGObject (≥ 3.46); Pygments is optional (it highlights code blocks and, without it, they are shown without colors)
 - SQLite persistence (`~/.local/share/gnomilestone/gnomilestone.db`), with migrations by
-  `PRAGMA user_version` (current version: 43)
+  `PRAGMA user_version` (current version: 45)
 - GitHub: REST and GraphQL APIs through `urllib` (no third-party libraries)
 - GPL-3.0-or-later license; “About” uses GTK's predefined license
 
@@ -140,12 +140,25 @@ two-way:
 
 - **Pull**: imports the repository's issues and the Project's fields as tasks, updating those already linked
   by issue number and creating the missing ones.
+- **Push before pull**: the **Sync** button first sends the tasks edited locally since the last sync (and new ones
+  without an issue) and then pulls GitHub's data. “Pending push” has no mark of its own: it is
+  `actualizado > github_synced_at`, so a push that failed or was cut short is retried on the next sync, and whatever
+  cannot be sent is reported in the dialog and treated as a conflict in the pull.
 - **Push**: when a linked task changes, it updates its issue on GitHub (including its open/closed state
   according to the % complete); if a task has no issue but the project has a repository, it creates a new one. A task's link to its issue
   (`github_issue_number`, `github_issue_id`, `github_item_id` and `github_url`) is not erased when the task is
   saved from an old copy (the store keeps the saved value if it receives an empty one) and, when creating the
   issue, only its number and URL are stored without rewriting the rest of the task: so an edit made while it is
   being sent cannot make the next push create a duplicate issue.
+
+If a standalone push (on save, when moving a Gantt bar or assigning a milestone) fails, the main window shows a floating
+notice with the affected task (or how many, if several at once); the global Gantt sends its moves, with subtasks and
+dependents, like the project one. With an invalid token, the 401 errors of each resource are summarized in a single notice.
+
+When a task was edited locally and also changed on GitHub between two syncs, the merge is **per field**: each sync stores the
+base of title, description, column, dates, duration, priority, type and progress (`github_base`). What only changed on GitHub is
+pulled, what only changed locally is kept (and sent), and only what changed on both sides to different values is reported as a
+conflict, with the local value winning. A task older than that base keeps the whole-task criterion until its next sync.
 
 Also synchronized:
 
@@ -172,7 +185,16 @@ Also synchronized:
   project is first synchronized with a Project v2, GitHub's board still replaces the local one, but tasks keep their
   column: they are migrated to the column of the same option or name and, if a local column with tasks does not
   exist on GitHub, a window asks which remote column its tasks go to (or whether they are left without a column).
-- **Assignees**: they are sent to GitHub by the person's GitHub user (`github_login`); a person without one is not
+- **Hierarchy and dependencies**: on pull, each sub-issue's parent (`parent_issue_url`) is set on the task if it has no unsent
+  local changes and does not close a cycle, and “blocked by” dependencies create the local dependency from origin to
+  destination (only between issues of the same repository, without duplicates). When a task is pushed, its local dependencies
+  are marked as “blocked by” on GitHub if missing. Removing a parent or a dependency on one side is not propagated to the other.
+- **Deletions on GitHub**: a task whose issue no longer exists (404/410, confirmed by requesting it) is archived locally, with
+  a notice, and never deleted. It only looks for them with the complete issue list (the API returns 100 per call; with more it
+  does nothing) and tasks with unsent local changes are respected. Project drafts without an issue are not covered.
+- **Assignees**: they are merged three-way with the last sync's base (`github_asignados`): an unassignment made on GitHub is
+  reflected locally and one made locally reaches the issue, without overwriting what was assigned on the other side since. They
+  are sent to GitHub by the person's GitHub user (`github_login`); a person without one is not
   sent as an assignee, because GitHub rejects a full name (a 422 that would fail the task's whole push). If GitHub
   answers “Content already exists in this project” when adding an issue to the Project v2, the item it already has is reused.
 - **Column history**: every column change also stores the name of the previous and of the new column (in the event's

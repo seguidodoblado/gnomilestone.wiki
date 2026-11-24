@@ -5,8 +5,7 @@ This is a summary. The full detail is in the repository's
 
 ## No published version yet
 
-GnoMilestone has no tags or releases yet: the package version is 0.1.0-1 and all changes are listed under
-`[Unreleased]` in the CHANGELOG. Development, by date:
+The first release is v0.1.0 (2026-11-15); what came after is listed under `[Unreleased]` in the CHANGELOG. Development, by date:
 
 - **2026-11-06**: first working version with projects, Gantt, Board, Resources and internationalization.
 - **2026-11-07**: deadlines and due dates, completed filter, GitHub synchronization, Reports view and
@@ -42,3 +41,7 @@ GnoMilestone has no tags or releases yet: the package version is 0.1.0-1 and all
   has its own icon (and the license, a scale); Reports name people by their GitHub user and the history keeps column
   names. Fixes: the refresh after dropping tasks or deleting columns with tasks is deferred to avoid unexpected closes, and the
   existing item is reused when GitHub warns “Content already exists” when adding an issue to the Project.
+- **2026-11-24 (GitHub synchronization study, #60)**: the Sync button pushes before pulling and reports failed pushes (with a
+  floating notice for standalone ones); the global Gantt sends its moves; assignees are merged three-way; tasks whose issue was
+  deleted on GitHub are archived; a task's fields are merged per field; and sub-issues and “blocked by” dependencies are
+  pulled and pushed. Syncing the progress % was ruled out (Projects has no field of its own). Schema 45.
