@@ -49,3 +49,5 @@ La primera release es la v0.1.0 (2026-11-15); lo posterior figura en la sección
   tres bandas; las tareas cuyo issue se borró en GitHub se archivan; los campos de una tarea se fusionan por campo; y se traen y
   envían los subissues y las dependencias «blocked by». Se descartó sincronizar el % de avance (Projects no tiene un campo
   propio). Esquema 45.
+  Arreglos: los Gantt y el Uso se centran en hoy al abrirse aunque el lienzo aún no tenga su ancho final, y el CI deja
+  de romperse con las versiones nuevas de `ruff` (fijado a la serie 0.17).

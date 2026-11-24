@@ -45,3 +45,5 @@ The first release is v0.1.0 (2026-11-15); what came after is listed under `[Unre
   floating notice for standalone ones); the global Gantt sends its moves; assignees are merged three-way; tasks whose issue was
   deleted on GitHub are archived; a task's fields are merged per field; and sub-issues and “blocked by” dependencies are
   pulled and pushed. Syncing the progress % was ruled out (Projects has no field of its own). Schema 45.
+  Fixes: the Gantt and Usage views center on today when opened even if the canvas has no final width yet, and the CI
+  no longer breaks with new `ruff` versions (pinned to the 0.17 series).

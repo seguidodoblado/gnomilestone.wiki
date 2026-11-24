@@ -215,7 +215,7 @@ them automatically. The language selector in Preferences covers System/Español/
 ## Tests and quality
 
 - `pytest` (`tests/`), with `pythonpath = ["src"]` set in `pyproject.toml`.
-- `ruff` (configuration in `pyproject.toml`; `line-length = 100`, `target-version = "py311"`). Some Gantt
+- `ruff` (configuration in `pyproject.toml`; `line-length = 100`, `target-version = "py311"`). Some Gantt and Usage
   modules have a documented exception to `DTZ011` in `pyproject.toml`: they work with local calendar dates,
   not UTC instants.
 - `lintian`, on the `.deb` built by `build-deb.sh`.
@@ -224,7 +224,7 @@ them automatically. The language selector in Preferences covers System/Español/
 
 - **CI** (`.github/workflows/ci.yml`): on every push to `main`, on every pull request, by hand and as a
   workflow reusable from CD. It installs the system dependencies (PyGObject, GTK 4, Pygments, `gettext`, `xvfb`), runs
-  `ruff`, compiles the translations and runs `pytest`.
+  `ruff` (pinned to `~=0.17.6`: unpinned, a new version can change the default rules and break the CI without the code changing), compiles the translations and runs `pytest`.
 - **CD** (`.github/workflows/cd.yml`): when a `vX.Y.Z` tag is pushed, it runs the CI on that commit and, only
   if it passes, leaves a draft release on GitHub with the same `.deb` the CI built.
 

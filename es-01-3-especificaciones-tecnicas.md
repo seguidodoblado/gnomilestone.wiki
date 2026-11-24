@@ -230,7 +230,7 @@ Preferencias cubre Sistema/Español/English.
 
 - `pytest` (`tests/`), con `pythonpath = ["src"]` fijado en `pyproject.toml`.
 - `ruff` (configuración en `pyproject.toml`; `line-length = 100`, `target-version =
-  "py311"`). Algunos módulos del Gantt tienen una excepción a `DTZ011` documentada en
+  "py311"`). Algunos módulos del Gantt y del Uso tienen una excepción a `DTZ011` documentada en
   el propio `pyproject.toml`: trabajan con fechas de calendario locales, no con
   instantes UTC.
 - `lintian`, sobre el `.deb` generado por `build-deb.sh`.
@@ -239,7 +239,7 @@ Preferencias cubre Sistema/Español/English.
 
 - **CI** (`.github/workflows/ci.yml`): en cada push a `main`, en cada pull request, a
   mano y como workflow reutilizable desde CD. Instala las dependencias del sistema
-  (PyGObject, GTK4, Pygments, `gettext`, `xvfb`), ejecuta `ruff`, compila las traducciones y
+  (PyGObject, GTK4, Pygments, `gettext`, `xvfb`), ejecuta `ruff` (fijado a `~=0.17.6`: sin fijar, una versión nueva puede cambiar las reglas por defecto y romper el CI sin que cambie el código), compila las traducciones y
   corre `pytest`.
 - **CD** (`.github/workflows/cd.yml`): al subir una etiqueta `vX.Y.Z`, ejecuta el CI
   sobre ese commit y, solo si pasa, deja en GitHub una release en borrador con el
