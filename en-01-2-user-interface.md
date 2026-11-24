@@ -50,8 +50,18 @@ A vertical icon rail (Planner style) gives access to the views of a project.
     planning exceeded or with margin).
   - The Priority and Labels columns of the tree are hidden by default and are enabled from the visible
     columns menu, next to the rest.
-  - Date ruler by scale: Daily marks days; Weekly and Monthly, weeks; Quarterly and Annual, months (with the
-    year in January). It is the same ruler that Usage uses.
+  - Two-level date ruler by scale: Daily, the month on top and each day below (“Tue 24”); Weekly and Monthly,
+    the month on top and each Monday below; Quarterly and Annual, the year on top and each month below. The
+    month or year label follows the visible left edge, alternate months get a soft tint (also on the canvas),
+    the grid lines follow the ruler's rhythm and the current day is marked with a red “Today” pill. It is the
+    same ruler that Usage uses.
+  - The canvas covers at least six months on each side of today, so you can walk the calendar back and forth
+    even if the tasks are recent. When opening a project, and with the “Today” button, the axis is centered
+    on the current day. Besides the wheel and the horizontal scroll bar, you can **drag the background or the
+    ruler with the mouse** to move between dates; if you start dragging on a bar, it is the task that moves.
+  - On wide scales (Weekly and up) small bars, 8 px at minimum, carry their title on the right, after the
+    deadline flag if there is one. Hovering a bar shows a tooltip with the title, the dates and duration, the
+    completed percentage and the assignees.
   - Double click or context menu (right button) to edit/archive/delete a task, also available in List and
     Board.
 - **Resources**: four categories (People, Equipment, Media and Places), each with its own filter; the view opens on People.
@@ -74,7 +84,20 @@ A vertical icon rail (Planner style) gives access to the views of a project.
 - **Resource usage**: occupancy over time per person (equipment, media and places do not count); days above 100 % dedication are marked in red. If a
   person is already assigned on an ancestor, the child task does not add its load again. Bars also carry the
   slack line and the deadline flag, with the same colors and tooltip as in the Gantt, and the date ruler is
-  the same as the Gantt's.
+  the same as the Gantt's, and so are the centering on today (“Today”), the background drag, the labels outside
+  small bars and the bar tooltip.
+  - Each person has a **header** with their name, their peak load and their load for each day, and an arrow
+    to fold or unfold their tasks (they start unfolded in a project's view and folded in the global Usage).
+    People without dated tasks have no arrow.
+  - Load uses a single three-color scale —green low (below 70 %), blue normal, red overload (above
+    100 %)—, the same in the top team strip and in each person's background; the legend is made of colored
+    squares with their label.
+  - A summary line says how many people are overloaded and how many days of team overload there are, in total
+    and in the current month.
+  - The search box filters people by name (the team strip keeps counting everyone).
+  - A click on a bar opens the task directly, as in the Gantt; dedication is edited in its dialog.
+  - The people panel is resized by dragging its divider and remembers its width; until adjusted, it starts
+    wide enough to read the longest name.
 - **Reports**: a summary at the top (tasks, completed and average progress), the “Include archived” box and five tabs:
   - **Summary**: General status (overall progress, not started, in progress, completed, overdue and average progress) and Time risk
     (red alerts, planning exceeded, due in 7 days, active resources and unassigned tasks).
@@ -115,10 +138,15 @@ changes become “No author”), “Attribute changes without author” (signs w
 none), and shows the changes per user and the **Change log** (date, user, task, change and detail), filterable by user or by “No author”. Column changes show the column names, even if the column was deleted
 later (“(deleted column)” on older events).
 
-## Global Gantt
+## Global view
 
-A separate view overlays the projects you tick with checkboxes in a single chart, to spot overlaps between
-them without entering each one.
+A separate view, with a **Gantt | Usage** switcher, works with several projects at once, chosen with checkboxes.
+
+- **Global Gantt**: overlays the ticked projects in a single chart, to spot overlaps between them without
+  entering each one.
+- **Global Usage**: adds up each person's occupancy across all the ticked projects, to see their real load even
+  if they are registered per project. People are grouped by name (case-insensitive) and, if they coincide on a
+  task, it counts once. Each task shows its project in the side panel, and people start folded.
 
 ## Project documentation
 

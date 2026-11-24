@@ -37,7 +37,7 @@ tablero.
       [Interfaz de usuario](es-01-2-interfaz-usuario)).
     - Comentarios por tarea y archivo de las tareas que ya no interesan.
 - **Vistas de un proyecto**: Lista, Tablero Kanban, Gantt, Recursos, Uso de recursos, Informes y Documentación,
-  más un Gantt global que superpone varios proyectos.
+  más una vista global con Gantt y Uso que trabaja con varios proyectos a la vez.
 - **Hitos**: puntos de control con fecha objetivo, ligados a los Milestones de GitHub; cada tarea puede contribuir a uno y su
   avance sale de sus tareas. Se ven en el Gantt, en Blueprint y en el Roadmap.
 - **Usuarios y auditoría**: cada cambio queda firmado con el usuario de gestión activo y se consulta en la pestaña Auditoría

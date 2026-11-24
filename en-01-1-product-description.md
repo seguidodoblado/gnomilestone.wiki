@@ -36,7 +36,7 @@ labels, comments, priority and board columns in sync.
       [User interface](en-01-2-user-interface)).
     - Comments per task and archiving of the tasks that no longer matter.
 - **Views of a project**: List, Kanban board, Gantt, Resources, Resource usage, Reports and Documentation, plus a
-  global Gantt that overlays several projects.
+  global view with Gantt and Usage that works with several projects at once.
 - **Milestones**: checkpoints with a target date, tied to GitHub Milestones; each task can contribute to one and its progress comes from
   its tasks. They show in the Gantt, in Blueprint and in the Roadmap.
 - **Users and audit**: every change is signed with the active management user and is reviewed in the Audit tab of Reports.

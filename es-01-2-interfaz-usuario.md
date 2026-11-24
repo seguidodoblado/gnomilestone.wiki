@@ -57,8 +57,19 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
     color indica la urgencia (vencida, planificación superada o con margen).
   - Las columnas Prioridad y Etiquetas del árbol están ocultas por defecto y se
     activan desde el menú de columnas visibles, junto a las demás.
-  - Regla de fechas según la escala: Diario marca días; Semanal y Mensual, semanas;
-    Trimestral y Anual, meses (con el año en enero). Es la misma regla que usa Uso.
+  - Regla de fechas de dos niveles según la escala: Diario, el mes arriba y cada día abajo («mar 24»);
+    Semanal y Mensual, el mes arriba y cada lunes abajo; Trimestral y Anual, el año arriba y cada mes
+    abajo. La etiqueta del mes o año sigue al borde izquierdo visible, los meses alternos llevan un tinte
+    suave (también en el lienzo), las líneas de cuadrícula siguen el ritmo de la regla y el día actual se
+    señala con una pastilla roja «Hoy». Es la misma regla que usa Uso.
+  - El lienzo cubre al menos seis meses a cada lado de hoy, así que se puede recorrer el calendario hacia
+    atrás y hacia delante aunque las tareas sean recientes. Al abrir un proyecto, y con el botón «Hoy», el
+    eje se centra en el día actual. Además de la rueda y la barra horizontal, se puede **arrastrar el fondo
+    o la regla con el ratón** para moverse entre fechas; si se empieza a arrastrar sobre una barra, lo que
+    se mueve es la tarea.
+  - En las escalas anchas (Semanal y más) las barras pequeñas, de 8 px como mínimo, llevan su título a la
+    derecha, tras la bandera de la fecha límite si la hay. Al dejar el cursor sobre una barra, un tooltip
+    da el título, las fechas con su duración, el porcentaje completado y los asignados.
   - Doble clic o menú contextual (botón derecho) para editar, archivar o eliminar una tarea,
     también disponible en Lista y Tablero.
 - **Recursos**: cuatro categorías (Personas, Equipos, Medios y Lugares), cada una con su filtro; la vista abre en Personas.
@@ -83,7 +94,20 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
   de dedicación se marcan en rojo. Si una persona ya está asignada en un ancestro, la
   tarea hija no vuelve a sumar su carga. Las barras llevan también la línea de holgura y
   la bandera de la fecha límite, con los mismos colores y el mismo tooltip que en el
-  Gantt, y la regla de fechas es la misma que la del Gantt.
+  Gantt, y la regla de fechas, el centrado en hoy («Hoy»), el arrastre del fondo, las
+  etiquetas fuera de las barras pequeñas y el tooltip de la barra son los mismos que en el Gantt.
+  - Cada persona tiene una **cabecera** con su nombre, su carga máxima y su carga de cada día, y una flecha
+    para plegar o desplegar sus tareas (en la vista de un proyecto empiezan desplegadas; en el Uso global,
+    plegadas). Las personas sin tareas con fecha no llevan flecha.
+  - La carga usa una única escala de tres colores —verde poca (por debajo del 70 %), azul normal, rojo
+    sobrecarga (más del 100 %)—, la misma en la franja superior del equipo y en el fondo de cada persona;
+    la leyenda son cuadraditos de color con su etiqueta.
+  - Una línea de resumen indica cuántas personas están sobrecargadas y cuántos días de sobrecarga tiene el
+    equipo, en total y en el mes actual.
+  - El buscador filtra las personas por nombre (la franja del equipo sigue contando a todos).
+  - Un clic en una barra abre directamente la tarea, como en el Gantt; la dedicación se edita en su diálogo.
+  - El panel de personas se redimensiona arrastrando su divisor y recuerda su ancho; mientras no se haya
+    ajustado, arranca lo bastante ancho para leer el nombre más largo.
 - **Informes**: un resumen arriba (tareas, completadas y progreso medio), la casilla «Incluir archivadas» y cinco pestañas:
   - **Resumen**: Estado general (progreso global, sin empezar, en curso, completadas, vencidas y progreso medio) y Riesgo
     temporal (alertas rojas, planificación pasada, próximas 7 días, recursos activos y tareas sin asignar).
@@ -127,10 +151,16 @@ usuario activo los cambios anteriores del proyecto sin autor), y muestra los cam
 (fecha, usuario, tarea, cambio y detalle), filtrable por usuario o por «Sin autor». Los cambios de columna muestran su nombre, también si la columna se eliminó
 después («(columna eliminada)» en los eventos antiguos).
 
-## Gantt global
+## Vista global
 
-Una vista aparte superpone los proyectos que se marquen con checks en un único
-diagrama, para detectar solapes entre ellos sin entrar en cada uno por separado.
+Una vista aparte, con un conmutador **Gantt | Uso**, trabaja con varios proyectos a la vez, elegidos con checks.
+
+- **Gantt global**: superpone los proyectos marcados en un único diagrama, para detectar solapes entre ellos
+  sin entrar en cada uno por separado.
+- **Uso global**: suma la ocupación de cada persona en todos los proyectos marcados, para ver su carga real
+  aunque esté dada de alta por proyecto. Las personas se agrupan por nombre (sin distinguir mayúsculas) y, si
+  coinciden en una misma tarea, cuenta una sola vez. Cada tarea indica su proyecto en el lateral, y las
+  personas arrancan plegadas.
 
 ## Documentación del proyecto
 
