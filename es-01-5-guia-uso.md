@@ -24,7 +24,7 @@ enlace al issue de GitHub de cada tarea, y arrastra el borde de una cabecera par
 
 Arrastra las tarjetas entre columnas, o dentro de una columna para ordenarlas: una línea de color marca dónde
 caerá la tarjeta. En el engranaje del Tablero puedes crear, renombrar, ordenar y borrar
-columnas, y marcar con ✓ la que sea «de completadas»: las tareas que entren en ella pasarán al 100 %.
+columnas, y marcar con ✓ la que sea «de completadas»: las tareas que entren en ella pasarán al 100 %. Si el tablero tiene más columnas de las que caben, arrastra el fondo (sin ninguna tarea cogida) para moverte en horizontal.
 
 Si completas una tarea que depende de otras sin terminar (al 100 %, desde el diálogo o arrastrándola a la columna de
 completadas), un aviso te las muestra y te deja cancelar o completar de todos modos.

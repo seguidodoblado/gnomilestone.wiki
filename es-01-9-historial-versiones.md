@@ -51,3 +51,10 @@ La primera release es la v0.1.0 (2026-11-15); lo posterior figura en la sección
   propio). Esquema 45.
   Arreglos: los Gantt y el Uso se centran en hoy al abrirse aunque el lienzo aún no tenga su ancho final, y el CI deja
   de romperse con las versiones nuevas de `ruff` (fijado a la serie 0.17).
+- **2026-11-25 (estados de issue de GitHub, progreso agregado y mejoras del Tablero)**: cada columna puede enlazarse a un estado de issue
+  de GitHub (Backlog, Todo, In progress, In review, Done, Not planned y Duplicate) y el envío lo manda con `setIssueStatus`; las
+  tareas en «Not planned» o «Duplicate» quedan descartadas del progreso y «Duplicate» pide el issue original; el avance de una tarea con
+  subtareas es el agregado de sus hojas en todas las vistas, y la padre se completa y se reabre sola. El campo «Columna» pasa a
+  «Estado», y tipos y prioridades usan los nombres de GitHub. Tablero: autodesplazamiento al arrastrar, columnas del mismo ancho,
+  desplazamiento horizontal arrastrando el fondo y avatar, archivar y eliminar en una columna a la derecha de la tarjeta. Esquema 47.
+  Arreglos: reintentos ante 502, 503 y 504 de GitHub, items «redacted» ignorados y columna «No Status» sin enviar.

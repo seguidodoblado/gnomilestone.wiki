@@ -17,7 +17,7 @@ proyecto; ese mismo panel centraliza la creación/edición/borrado de tareas y l
 propagación de jerarquía y dependencias al arrastrar en el Gantt.
 
 - **Lista**: listado plano con indentación de jerarquía (líneas conectoras estilo
-  `tree`), búsqueda por texto y filtro por columna del tablero. Columnas: título,
+  `tree`), búsqueda por texto y filtro por estado (la columna del tablero). Columnas: título,
   asignado, columna (con un punto del color de esa columna del tablero), prioridad, tipo, etiquetas, issue, inicio,
   planificado, límite, real, duración y % completado (con el símbolo %). Las tareas padre se pliegan con ▾/▸ junto al título
   (con el número de subtareas al plegar, teclas ←/→ y el estado recordado entre sesiones; la búsqueda y el filtro de columna lo
@@ -40,6 +40,10 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
   la mitad superior o inferior en que esté el puntero), o al final de la columna si se suelta en un hueco o en
   una columna vacía. La posición se conserva y es el mismo orden que usan la Lista y el Gantt (reordenar en el
   Tablero reordena también allí a las tareas hermanas).
+  Todas las columnas miden lo mismo que la más ancha, también las vacías, y se muestra su descripción. Cerca del borde de una
+  columna o del tablero, al arrastrar una tarjeta, estos se desplazan solos; sin ninguna tarjeta cogida, pulsar y arrastrar el
+  fondo desplaza el tablero en horizontal. A la derecha de cada tarjeta, el avatar, archivar y eliminar van en una columna
+  vertical, para dar todo el ancho al título. Una tarea en una columna de «Duplicate» pide el issue original al soltarla.
   Una de las columnas se puede marcar como «de completadas» (ver
   [Columna de completadas](#columna-de-completadas)).
 - **Gantt**: árbol de tareas sincronizado en scroll con las barras (reparto en un

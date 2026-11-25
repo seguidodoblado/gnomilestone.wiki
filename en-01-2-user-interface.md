@@ -33,7 +33,10 @@ A vertical icon rail (Planner style) gives access to the views of a project.
   follows the pointer, and a colored line marks where it will land: before or after the card it is dropped on
   (depending on whether the pointer is in its upper or lower half), or at the end of the column when dropped on
   a gap or on an empty column. The position is kept and it is the same order the List and the Gantt use
-  (reordering on the Board also reorders sibling tasks there). One column can be marked as the “completed” one (see *Completed column*
+  (reordering on the Board also reorders sibling tasks there). All columns are as wide as the widest one, empty ones included, and show their description. While dragging a card, the board and the
+columns scroll by themselves near their edges; with no card held, pressing and dragging the background scrolls the board horizontally.
+On the right of each card, the avatar, archive and delete sit in a vertical column, leaving the whole width to the title. A task in a
+“Duplicate” column asks for the original issue when dropped. One column can be marked as the “completed” one (see *Completed column*
   below).
 - **Gantt**: a task tree synchronized in scroll with the bars (split in a draggable `Gtk.Paned`, tree columns
   resizable separately). It includes:

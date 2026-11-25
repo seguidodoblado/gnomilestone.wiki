@@ -4,7 +4,7 @@
 
 - Python 3.11+ con GTK 4 (≥ 4.10) y PyGObject (≥ 3.46); Pygments es opcional (colorea los bloques de código y, sin él, se muestran sin colores)
 - Persistencia en SQLite (`~/.local/share/gnomilestone/gnomilestone.db`), con migraciones por
-  `PRAGMA user_version` (versión actual: 45)
+  `PRAGMA user_version` (versión actual: 47)
 - GitHub: API REST y GraphQL con `urllib` (sin librerías de terceros)
 - Licencia GPL-3.0 o posterior; el «Acerca de» usa la licencia predefinida de GTK
 
@@ -36,6 +36,29 @@ Una tarea tiene un `tipo`: `trabajo`, `error`, `funcionalidad` o vacío. Corresp
 defecto (Task, Bug y Feature; «Tarea» ya es el nombre de nuestras issues, de ahí «Trabajo»): se envían con el nombre que
 GitHub espera, si el repositorio lo tiene, y se traen al sincronizar. Cada tipo tiene un icono propio con forma y color, visible
 en el selector del diálogo, en la columna «Tipo» de la Lista y del Gantt y en las tarjetas del Tablero.
+
+Los tipos y las prioridades se muestran con los nombres originales de GitHub en cualquier idioma, para que coincidan con lo que se
+ve allí: Task, Bug y Feature, y Low, Medium, High y Urgent. Los valores guardados (`trabajo`, `error`, `funcionalidad`, 0 a 3) no cambian.
+
+## Estados de issue y progreso
+
+Cada columna del tablero puede enlazarse a un **estado de issue** de GitHub (`estado_tablero.estado_issue`, migración 46):
+Backlog, Todo, In progress, In review, Done, Not planned o Duplicate. `Store.aplicar_flujo_github` reutiliza las columnas que
+ya hacen de alguna (Pendiente, En progreso, Hecho…), crea las que faltan con su descripción y las enlaza; las tareas no
+cambian de columna. De momento esa acción no tiene botón en la interfaz.
+
+- **Envío:** al enviar una tarea con issue, GitHub recibe el estado que le corresponde (`setIssueStatus`), que además abre o
+  cierra el issue. Una columna enlazada manda sobre las reglas por nombre y por progreso; si ya tiene ese estado no se pide de nuevo
+  y, si el repositorio no ofrece estados, el resto del envío sigue igual.
+- **Descartadas:** las tareas en una columna de «Not planned» o «Duplicate» no se ponen al 100 % y no cuentan en el avance del
+  proyecto, los Informes ni el progreso agregado de su padre. «Duplicate» exige el issue original: se elige al mover la tarea a esa
+  columna (ventana «Duplicado de…») o en el campo «Duplicado de» del diálogo (`tarea.duplicado_de_id`, migración 47).
+- **Progreso agregado:** una tarea con subtareas muestra el avance de sus hojas ponderado por duración, en todas las vistas; se
+  completa sola al llegar la última subtarea al 100 % y se reabre si una baja de ahí.
+- **Etiquetas por defecto de GitHub:** `Store.aplicar_etiquetas_por_defecto` añade las que falten (accessibility, bug, documentation,
+  duplicate, enhancement, good first issue, help wanted, invalid, question y wontfix) y `publicar_etiquetas` las crea en el repositorio.
+- **Reintentos:** los fallos de red y los 502, 503 y 504 se reintentan hasta tres veces, solo en las llamadas que dan el mismo resultado si
+  se repiten. El pull ignora los items «redacted» de un Project y la columna local «No Status» no se envía.
 
 ## Usuarios y auditoría
 

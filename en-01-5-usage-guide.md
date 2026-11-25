@@ -23,7 +23,7 @@ link to each task's GitHub issue, and drag the edge of a header to change a colu
 ## Board and completed column
 
 Drag the cards between columns, or within a column to order them: a colored line marks where the card will land. In the Board's gear you can create, rename, reorder and delete columns, and
-mark with ✓ the one that is “completed”: tasks that enter it go to 100 %.
+mark with ✓ the one that is “completed”: tasks that enter it go to 100 %. If the board has more columns than fit, drag the background (with no task held) to move horizontally.
 
 If you complete a task that depends on unfinished ones (at 100 %, from the dialog or by dragging it to the completed
 column), a warning shows them and lets you cancel or complete anyway.

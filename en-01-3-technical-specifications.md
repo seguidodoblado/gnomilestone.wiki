@@ -4,7 +4,7 @@
 
 - Python 3.11+ with GTK 4 (≥ 4.10) and PyGObject (≥ 3.46); Pygments is optional (it highlights code blocks and, without it, they are shown without colors)
 - SQLite persistence (`~/.local/share/gnomilestone/gnomilestone.db`), with migrations by
-  `PRAGMA user_version` (current version: 45)
+  `PRAGMA user_version` (current version: 47)
 - GitHub: REST and GraphQL APIs through `urllib` (no third-party libraries)
 - GPL-3.0-or-later license; “About” uses GTK's predefined license
 
@@ -36,6 +36,29 @@ A task has a `tipo`: `trabajo` (work), `error` (bug), `funcionalidad` (feature) 
 default (Task, Bug and Feature; “Tarea” is already the name of our issues, hence “Trabajo”): they are sent with the name GitHub expects,
 if the repository has it, and pulled when syncing. Each type has its own icon with its own shape and color, visible in the dialog's
 selector, in the “Type” column of the List and the Gantt and on the Board's cards.
+
+Types and priorities are shown with GitHub's original names in any language, so they match what is seen there: Task, Bug and Feature, and
+Low, Medium, High and Urgent. The stored values (`trabajo`, `error`, `funcionalidad`, 0 to 3) do not change.
+
+## Issue statuses and progress
+
+Each board column can be linked to a GitHub **issue status** (`estado_tablero.estado_issue`, migration 46): Backlog, Todo, In progress,
+In review, Done, Not planned or Duplicate. `Store.aplicar_flujo_github` reuses the columns that already play one of those roles (Pending,
+In progress, Done…), creates the missing ones with their description and links them; tasks do not change column. For now that action has no
+button in the interface.
+
+- **Push:** when a task with an issue is sent, GitHub receives the status that matches it (`setIssueStatus`), which also opens or closes
+  the issue. A linked column takes precedence over the rules by name and by progress; if the issue already has that status it is not asked
+  again and, if the repository offers no statuses, the rest of the push goes ahead as before.
+- **Discarded:** tasks in a “Not planned” or “Duplicate” column are not set to 100 % and do not count in the project's progress, the
+  Reports or their parent's aggregate progress. “Duplicate” requires the original issue: it is chosen when moving the task to that column
+  (“Duplicate of…” window) or in the dialog's “Duplicate of” field (`tarea.duplicado_de_id`, migration 47).
+- **Aggregate progress:** a task with subtasks shows the duration-weighted progress of its leaves, in every view; it completes itself when
+  the last subtask reaches 100 % and reopens if one drops below it.
+- **GitHub default labels:** `Store.aplicar_etiquetas_por_defecto` adds the missing ones (accessibility, bug, documentation, duplicate,
+  enhancement, good first issue, help wanted, invalid, question and wontfix) and `publicar_etiquetas` creates them in the repository.
+- **Retries:** network failures and 502, 503 and 504 are retried up to three times, only for calls that give the same result if repeated.
+  The pull ignores a Project's “redacted” items and the local “No Status” column is not sent.
 
 ## Users and audit
 

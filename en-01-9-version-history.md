@@ -47,3 +47,10 @@ The first release is v0.1.0 (2026-11-15); what came after is listed under `[Unre
   pulled and pushed. Syncing the progress % was ruled out (Projects has no field of its own). Schema 45.
   Fixes: the Gantt and Usage views center on today when opened even if the canvas has no final width yet, and the CI
   no longer breaks with new `ruff` versions (pinned to the 0.17 series).
+- **2026-11-25 (GitHub issue statuses, aggregate progress and Board improvements)**: each column can be linked to a GitHub issue status
+  (Backlog, Todo, In progress, In review, Done, Not planned and Duplicate) and the push sends it with `setIssueStatus`; tasks in “Not planned”
+  or “Duplicate” are left out of the progress and “Duplicate” asks for the original issue; a task with subtasks shows the aggregate progress of
+  its leaves in every view, and the parent completes and reopens itself. The “Column” field becomes “Status”, and types and priorities use
+  GitHub's names. Board: autoscroll while dragging, equal column widths, horizontal scrolling by dragging the background, and avatar, archive
+  and delete in a column on the right of the card. Schema 47. Fixes: retries on GitHub 502, 503 and 504, “redacted” items ignored and the
+  “No Status” column no longer sent.
