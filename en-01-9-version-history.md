@@ -3,7 +3,12 @@
 This is a summary. The full detail is in the repository's
 [`CHANGELOG.md`](https://github.com/seguidodoblado/gnomilestone/blob/main/CHANGELOG.md).
 
-## No published version yet
+## 0.3.0 (2026-11-26)
+
+GitHub sync window with its templates, multi-provider groundwork (one connection per project, schema 48), navigation
+from the left panel in Gantt and Usage, subtasks limited to their parent's dates and scroll fixes.
+
+## Development by date
 
 The first release is v0.1.0 (2026-11-15); what came after is listed under `[Unreleased]` in the CHANGELOG. Development, by date:
 

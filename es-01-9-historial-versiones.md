@@ -3,7 +3,12 @@
 Este es un resumen. El detalle completo está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/gnomilestone/blob/main/CHANGELOG.md) del repositorio.
 
-## Sin versión publicada todavía
+## 0.3.0 (2026-11-26)
+
+Ventana de sincronización de GitHub con sus plantillas, preparación multiproveedor (una conexión por proyecto, esquema 48),
+navegación desde el panel izquierdo en Gantt y Uso, subtareas limitadas a las fechas de su padre y arreglos de scroll.
+
+## Desarrollo por fechas
 
 La primera release es la v0.1.0 (2026-11-15); lo posterior figura en la sección `[Unreleased]` del CHANGELOG. El desarrollo, por fechas:
 
