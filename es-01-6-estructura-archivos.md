@@ -8,7 +8,7 @@ Paquete `gnomilestone` en `src/gnomilestone/`, con la interfaz en `ui/`.
 | --- | --- |
 | `app.py` | Punto de entrada (`gnomilestone.app:main`) y arranque de `Gtk.Application`; añade `assets/icons` a la ruta de búsqueda de iconos y registra `kill -USR1 <pid>` para volcar la pila de Python de todos los hilos (diagnóstico de cuelgues); con `GNOMILESTONE_DEBUG=1` imprime cada aviso de GTK con la pila de Python. |
 | `models.py` | Modelos de datos: proyectos, tareas, subtareas (con prioridad, archivo y porcentaje previo), dependencias, columnas de tablero (`EstadoTablero`, con la marca de columna de completadas), recursos (`Recurso`, con categoría, dueño `persona_id`, cargo, teléfono, usuario de GitHub y `detalles` de su categoría) y asignaciones (`Asignacion`), hitos (`Hito`), usuarios de gestión (`Usuario`), historial (`HistorialTarea`), comentarios (`Comentario`), etiquetas (`Etiqueta`) y la documentación (`SubseccionDocumentacion`, `NotaDocumentacion`, `DiagramaDocumentacion` y `VersionDocumentacion`). |
-| `store.py` | Persistencia en SQLite, con migraciones por `PRAGMA user_version` (versión 47): proyectos, tareas, dependencias (con `CicloDependenciaError` si se crearía un ciclo), columnas, recursos (`listar_recursos_de_persona`, `fijar_recursos_de_persona`), comentarios, etiquetas (con `EtiquetaDuplicadaError`), archivo de tareas (`archivar_tarea`, `desarchivar_tarea`, `archivar_completadas`), el orden de las tareas (`reordenar_tareas`), el vínculo con el issue de GitHub sin tocar el resto de la fila (`vincular_issue_github`), el historial de cambios de cada tarea (`historial_tarea`) el registro de issues eliminados a propósito (`github_descartado`) y la documentación (subsecciones, notas con jerarquía y estado, diagramas y sus versiones anteriores, hasta 50 por elemento). |
+| `store.py` | Persistencia en SQLite, con migraciones por `PRAGMA user_version` (versión 48): proyectos, tareas, dependencias (con `CicloDependenciaError` si se crearía un ciclo), columnas, recursos (`listar_recursos_de_persona`, `fijar_recursos_de_persona`), comentarios, etiquetas (con `EtiquetaDuplicadaError`), archivo de tareas (`archivar_tarea`, `desarchivar_tarea`, `archivar_completadas`), el orden de las tareas (`reordenar_tareas`), el vínculo con el issue de GitHub sin tocar el resto de la fila (`vincular_issue_github`), el historial de cambios de cada tarea (`historial_tarea`) el registro de issues eliminados a propósito (`github_descartado`) y la documentación (subsecciones, notas con jerarquía y estado, diagramas y sus versiones anteriores, hasta 50 por elemento). |
 | `ganttcalc.py` | Cálculo de fechas del Gantt: duración, fin planificado, estado de vencimiento y marcas de la regla de fechas (`marcas_regla` y los dos niveles de `niveles_regla`, compartidos con Uso) y la cobertura de seis meses alrededor de hoy. |
 | `filtros.py` | Filtros de tareas reutilizados entre vistas (p. ej. "Mostrar completadas"). |
 | `settings.py` | Lectura/escritura de `~/.config/gnomilestone/settings.json` (idioma, tema, días de alerta de vencimiento). |
@@ -17,6 +17,7 @@ Paquete `gnomilestone` en `src/gnomilestone/`, con la interfaz en `ui/`.
 | `github.py` | Cliente de la API REST y GraphQL de GitHub (`GitHubClient`): issues, comentarios, etiquetas y Project v2 (incluido el reemplazo de las opciones del Status); errores propios (`GitHubError`, `GitHubAuthError`, `GitHubNotFoundError`), y el perfil público de un usuario. Reintenta una vez las lecturas ante un fallo de red. |
 | `sync.py` | `GitHubSyncManager`: sincronización bidireccional de un proyecto con su repositorio/Project vinculado (`pull_proyecto`, `push_tarea`), de sus comentarios y etiquetas, el borrado remoto de tareas y comentarios, y el envío de las columnas al Status (`push_columnas`). Un cerrojo evita que se solapen sincronizaciones y envíos. |
 | `prioridad.py` | Niveles de prioridad (0 ninguna a 3 alta), su correspondencia con las opciones del campo «Priority» de un Project v2 (`nivel_desde_opcion`, `opcion_para_nivel`) y los nombres de GitHub que se muestran (Low, Medium, High, Urgent). |
+| `proveedores.py` | Proveedores de sincronización como datos (hoy GitHub): nombre, icono, flujo de estados y etiquetas por defecto; una sola conexión por proyecto. |
 | `etiquetas.py` | Utilidades de color de las etiquetas: color automático estable por nombre, color de texto legible y marcado Pango de un «chip». |
 | `completado.py` | Regla de la columna de completadas: entrar en ella lleva la tarea al 100 % (recordando el anterior) y salir lo deshace; también pone o borra la fecha de fin real según el porcentaje (`fecha_fin_real_para`) y busca las dependencias sin terminar de una tarea (`dependencias_sin_terminar`). |
 | `ordenacion.py` | Reordenación de tareas por arrastre sin interfaz: `mover_tarea` coloca una tarea antes o después de otra en la secuencia de ids. |
@@ -101,7 +102,7 @@ Paquete `gnomilestone` en `src/gnomilestone/`, con la interfaz en `ui/`.
 | `hoja.py` | Aspecto de «suite ofimática» de las notas: página tipo A4 centrada, con sombra, sobre un escritorio gris. |
 | `selector_icono.py` | Selector de icono simbólico: un botón con una cuadrícula de iconos del tema. |
 | `tipo_icono.py` | Icono del tipo de una tarea, con forma y color propios. |
-| `github_link_dialog.py` | Diálogo para vincular un proyecto local con un repositorio y/o Project v2 de GitHub. |
+| `sync_window.py` | Ventana «Sincronización»: una página por proveedor con el vínculo del proyecto (repositorio y/o Project v2 de GitHub) y sus plantillas (flujo de estados y etiquetas por defecto). |
 | `preferences.py` | Diálogo de Preferencias: selector de idioma y de tema. |
 | `about.py` | Diálogo "Acerca de" (`Gtk.AboutDialog`), con licencia predefinida GPL-3.0 y crédito a la API de GitHub. |
 
@@ -111,7 +112,7 @@ La base de datos SQLite está en `~/.local/share/gnomilestone/gnomilestone.db`. 
 `proyecto`, `estado_tablero`, `tarea`, `dependencia`, `recurso`, `asignacion`,
 `comentario`, `etiqueta`, `tarea_etiqueta`, `historial_tarea`, `hito`, `usuario`, `github_descartado` y, para la documentación,
 `subseccion_documentacion`, `nota_documentacion`, `diagrama_documentacion` y `version_documentacion`. El
-esquema se migra al abrir la base de datos según `PRAGMA user_version` (versión actual: 47).
+esquema se migra al abrir la base de datos según `PRAGMA user_version` (versión actual: 48).
 
 ## Empaquetado y herramientas
 

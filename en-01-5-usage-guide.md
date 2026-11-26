@@ -79,7 +79,8 @@ of change weighs is in [Technical specifications](en-01-3-technical-specificatio
 ## Syncing with GitHub
 
 1. Set the token (see [Installation and setup](en-01-4-installation-and-setup)).
-2. Link the project with a repository and, if you wish, a GitHub Project from the GitHub button.
+2. Link the project with a repository and, if you wish, a GitHub Project from the GitHub button (“Sync” window). There you can also apply GitHub's status workflow and default
+   labels.
 3. Press **Sync**. It first sends what you have pending locally and then pulls GitHub's data. When it finishes, a dialog
    reports errors, the tasks that could not be sent, the fields that changed at once locally and on GitHub (your version is
    kept) and the tasks archived because their issue was deleted on GitHub.

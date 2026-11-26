@@ -81,7 +81,8 @@ cuánto pesa cada tipo de cambio está en [Especificaciones técnicas](es-01-3-e
 ## Sincronizar con GitHub
 
 1. Configura el token (ver [Instalación y configuración](es-01-4-instalacion-configuracion)).
-2. Vincula el proyecto con un repositorio y, si quieres, un GitHub Project desde el botón de GitHub.
+2. Vincula el proyecto con un repositorio y, si quieres, un GitHub Project desde el botón de GitHub (ventana «Sincronización»). Allí puedes además usar el flujo de estados y las
+   etiquetas por defecto de GitHub.
 3. Pulsa **Sincronizar**. Primero envía lo que tengas pendiente en local y después trae los datos de GitHub. Al terminar,
    un diálogo avisa de los errores, de las tareas que no se pudieron enviar, de los campos que cambiaron a la vez en local y
    en GitHub (se mantiene tu versión) y de las tareas archivadas porque su issue se borró en GitHub.

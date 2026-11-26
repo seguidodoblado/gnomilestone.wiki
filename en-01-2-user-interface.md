@@ -6,8 +6,16 @@ A collapsible side panel lists the projects (create, delete, and an edit and a d
 choosing one shows its detail (each project shows its average progress and a progress bar). The “Nombre” field above it filters the list as you type (anywhere in the name,
 case-insensitive). Enter opens the project whose name is exactly the typed one and, if there is none, creates a
 new project with that name; the “+” button always creates, even if the name is repeated. The header gives access to **Preferences** and **About**. The project bar has
-the “New task” button, the “Show completed” filter, the archive menu, the project labels button and the
-buttons to link and sync with GitHub.
+the “New task” button, the “Show completed” filter, the archive menu, the project labels button, the GitHub button (which opens the
+[Sync window](#sync-window)) and the sync button. With the project panel hidden, the window title becomes
+“GnoMilestone — project name”.
+
+## Sync window
+
+It has one page per provider (only GitHub today; with more than one a sidebar appears). Each project has a single
+connection. The GitHub page stores the link (owner, repository and Project v2) and offers its templates:
+**Use GitHub's status workflow** (reuses or creates the columns and sends them to the Project's Status) and **Add
+GitHub's default labels**.
 
 ## Views of a project
 
@@ -46,7 +54,10 @@ On the right of each card, the avatar, archive and delete sit in a vertical colu
   - Dragging a bar moves its start; dragging its right edge changes the duration, always snapped to the day,
     with a live preview.
   - When a task with subtasks is moved or resized, they follow it or are trimmed in cascade at any depth; a
-    subtask never leaves its parent's range.
+    subtask never leaves its parent's range. The same rule applies when saving the task dialog and when syncing
+    with GitHub.
+  - Choosing a task in the tree scrolls the calendar to its bar if it is not fully visible. Reloading the rows keeps
+    the vertical position.
   - Dependent tasks shift in cascade so they do not overlap.
   - A vertical line for today, zoom with the buttons or Ctrl+mouse wheel.
   - The deadline is marked with a dashed slack line and a flag whose color indicates urgency (overdue,
@@ -98,6 +109,8 @@ On the right of each card, the avatar, archive and delete sit in a vertical colu
   - A summary line says how many people are overloaded and how many days of team overload there are, in total
     and in the current month.
   - The search box filters people by name (the team strip keeps counting everyone).
+  - Clicking a row in the left panel keeps it highlighted and scrolls the calendar to its bar (for a person, the
+    first one). The “Today”, zoom and scale buttons clear the highlight. It also works in global Usage.
   - A click on a bar opens the task directly, as in the Gantt; dedication is edited in its dialog.
   - The people panel is resized by dragging its divider and remembers its width; until adjusted, it starts
     wide enough to read the longest name.
@@ -147,6 +160,7 @@ A separate view, with a **Gantt | Usage** switcher, works with several projects 
 
 - **Global Gantt**: overlays the ticked projects in a single chart, to spot overlaps between them without
   entering each one.
+- The “projects to add up” list of global Usage has its own scrollbar.
 - **Global Usage**: adds up each person's occupancy across all the ticked projects, to see their real load even
   if they are registered per project. People are grouped by name (case-insensitive) and, if they coincide on a
   task, it counts once. Each task shows its project in the side panel, and people start folded.

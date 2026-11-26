@@ -8,7 +8,16 @@ cualquier parte del nombre, sin distinguir mayúsculas). Intro abre el proyecto 
 escrito y, si no hay ninguno, crea uno nuevo con ese nombre; el botón «+» crea siempre, aunque el nombre se
 repita. La cabecera da acceso a **Preferencias** y a **Acerca de**. La
 barra del proyecto tiene el botón «Nueva tarea», el filtro «Mostrar completadas», el menú de archivo, el
-botón de etiquetas del proyecto y los botones para vincular y sincronizar con GitHub.
+botón de etiquetas del proyecto, el botón de GitHub (que abre la ventana de
+[Sincronización](#ventana-de-sincronización)) y el de sincronizar. Con el panel de proyectos plegado, el título de la
+ventana pasa a «GnoMilestone — nombre del proyecto».
+
+## Ventana de sincronización
+
+Tiene una página por proveedor (hoy solo GitHub; con más de uno aparece una barra lateral). Cada proyecto tiene una sola
+conexión. La página de GitHub guarda el vínculo (propietario, repositorio y Project v2) y ofrece sus plantillas:
+**Usar el flujo de estados de GitHub** (reutiliza o crea las columnas y las envía al Status del Project) y **Añadir las
+etiquetas por defecto de GitHub**.
 
 ## Vistas de un proyecto
 
@@ -54,7 +63,10 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
   - Arrastrar una barra mueve su inicio; arrastrar su borde derecho cambia la
     duración, siempre encajado al día, con vista previa en vivo.
   - Al mover o redimensionar una tarea con subtareas, estas la siguen o se recortan en
-    cascada a cualquier profundidad; una subtarea nunca se sale del rango de su padre.
+    cascada a cualquier profundidad; una subtarea nunca se sale del rango de su padre. La misma regla se aplica al guardar el diálogo de tarea y al
+    sincronizar con GitHub.
+  - Al elegir una tarea en el árbol, si su barra no se ve entera, el calendario se desplaza hasta ella. Al recargar
+    las filas se conserva la posición vertical.
   - Las tareas dependientes se desplazan en cascada para no solaparse.
   - Línea vertical del día actual, zoom con los botones o Ctrl+rueda del ratón.
   - Fecha límite señalada con una línea discontinua de holgura y una bandera cuyo
@@ -109,6 +121,8 @@ propagación de jerarquía y dependencias al arrastrar en el Gantt.
   - Una línea de resumen indica cuántas personas están sobrecargadas y cuántos días de sobrecarga tiene el
     equipo, en total y en el mes actual.
   - El buscador filtra las personas por nombre (la franja del equipo sigue contando a todos).
+  - Pulsar una fila del panel izquierdo la deja resaltada y lleva el calendario a su barra (en una persona, a la
+    primera). Los botones «Hoy», zoom y escalas quitan el resaltado. Funciona también en el Uso global.
   - Un clic en una barra abre directamente la tarea, como en el Gantt; la dedicación se edita en su diálogo.
   - El panel de personas se redimensiona arrastrando su divisor y recuerda su ancho; mientras no se haya
     ajustado, arranca lo bastante ancho para leer el nombre más largo.
@@ -161,6 +175,7 @@ Una vista aparte, con un conmutador **Gantt | Uso**, trabaja con varios proyecto
 
 - **Gantt global**: superpone los proyectos marcados en un único diagrama, para detectar solapes entre ellos
   sin entrar en cada uno por separado.
+- La lista «Proyectos a sumar» del Uso global tiene su propio scroll.
 - **Uso global**: suma la ocupación de cada persona en todos los proyectos marcados, para ver su carga real
   aunque esté dada de alta por proyecto. Las personas se agrupan por nombre (sin distinguir mayúsculas) y, si
   coinciden en una misma tarea, cuenta una sola vez. Cada tarea indica su proyecto en el lateral, y las

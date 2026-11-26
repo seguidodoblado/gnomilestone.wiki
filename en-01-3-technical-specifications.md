@@ -4,7 +4,7 @@
 
 - Python 3.11+ with GTK 4 (≥ 4.10) and PyGObject (≥ 3.46); Pygments is optional (it highlights code blocks and, without it, they are shown without colors)
 - SQLite persistence (`~/.local/share/gnomilestone/gnomilestone.db`), with migrations by
-  `PRAGMA user_version` (current version: 47)
+  `PRAGMA user_version` (current version: 48)
 - GitHub: REST and GraphQL APIs through `urllib` (no third-party libraries)
 - GPL-3.0-or-later license; “About” uses GTK's predefined license
 
@@ -44,8 +44,12 @@ Low, Medium, High and Urgent. The stored values (`trabajo`, `error`, `funcionali
 
 Each board column can be linked to a GitHub **issue status** (`estado_tablero.estado_issue`, migration 46): Backlog, Todo, In progress,
 In review, Done, Not planned or Duplicate. `Store.aplicar_flujo_github` reuses the columns that already play one of those roles (Pending,
-In progress, Done…), creates the missing ones with their description and links them; tasks do not change column. For now that action has no
-button in the interface.
+In progress, Done…), creates the missing ones with their description and links them; tasks do not change column. It is run from the sync window, which then sends the columns to the Project's Status (`push_columnas`).
+
+- **One connection per project:** `proyecto.proveedor` (migration 48, `github` by default); providers and their
+  templates are data in `proveedores.py`, and the `github_*` fields store the link.
+- **The parent rules:** `Store.limitar_a_padre`, `limitar_descendientes` and `limitar_proyecto_a_jerarquia` clip
+  subtasks to their parent's range in the task dialog and when syncing.
 
 - **Push:** when a task with an issue is sent, GitHub receives the status that matches it (`setIssueStatus`), which also opens or closes
   the issue. A linked column takes precedence over the rules by name and by progress; if the issue already has that status it is not asked

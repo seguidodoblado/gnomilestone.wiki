@@ -4,7 +4,7 @@
 
 - Python 3.11+ con GTK 4 (≥ 4.10) y PyGObject (≥ 3.46); Pygments es opcional (colorea los bloques de código y, sin él, se muestran sin colores)
 - Persistencia en SQLite (`~/.local/share/gnomilestone/gnomilestone.db`), con migraciones por
-  `PRAGMA user_version` (versión actual: 47)
+  `PRAGMA user_version` (versión actual: 48)
 - GitHub: API REST y GraphQL con `urllib` (sin librerías de terceros)
 - Licencia GPL-3.0 o posterior; el «Acerca de» usa la licencia predefinida de GTK
 
@@ -45,7 +45,12 @@ ve allí: Task, Bug y Feature, y Low, Medium, High y Urgent. Los valores guardad
 Cada columna del tablero puede enlazarse a un **estado de issue** de GitHub (`estado_tablero.estado_issue`, migración 46):
 Backlog, Todo, In progress, In review, Done, Not planned o Duplicate. `Store.aplicar_flujo_github` reutiliza las columnas que
 ya hacen de alguna (Pendiente, En progreso, Hecho…), crea las que faltan con su descripción y las enlaza; las tareas no
-cambian de columna. De momento esa acción no tiene botón en la interfaz.
+cambian de columna. Se lanza desde la ventana de sincronización, que después envía las columnas al Status del Project (`push_columnas`).
+
+- **Una conexión por proyecto:** `proyecto.proveedor` (migración 48, `github` por defecto); los proveedores y sus
+  plantillas son datos de `proveedores.py`, y los campos `github_*` guardan el vínculo.
+- **El padre manda:** `Store.limitar_a_padre`, `limitar_descendientes` y `limitar_proyecto_a_jerarquia` recortan las
+  subtareas al rango de su padre en el diálogo de tarea y al sincronizar.
 
 - **Envío:** al enviar una tarea con issue, GitHub recibe el estado que le corresponde (`setIssueStatus`), que además abre o
   cierra el issue. Una columna enlazada manda sobre las reglas por nombre y por progreso; si ya tiene ese estado no se pide de nuevo
