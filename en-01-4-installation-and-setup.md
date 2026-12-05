@@ -30,6 +30,9 @@ sh i18n-compile.sh   # builds the .mo catalogs before running the app or the i18
 PYTHONPATH=src python3 -m gnomilestone.app
 ```
 
+`pytest` includes the interface tests (`tests/test_gui.py`), which drive the real window in a process without network and isolated from
+your session; they need `xvfb`, `xauth` and `dbus` and are skipped if anything is missing.
+
 ## Data and settings
 
 - Database: `~/.local/share/gnomilestone/gnomilestone.db` (created on first start and migrated when opened,

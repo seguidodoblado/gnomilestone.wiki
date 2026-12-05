@@ -256,7 +256,11 @@ Preferencias cubre Sistema/Español/English.
 
 ## Pruebas y calidad
 
-- `pytest` (`tests/`), con `pythonpath = ["src"]` fijado en `pyproject.toml`.
+- `pytest` (`tests/`), con `pythonpath = ["src"]` fijado en `pyproject.toml`. `tests/conftest.py` aísla todas las pruebas: redirige las
+  carpetas XDG a temporales, corta la red y oculta `gh`.
+- Pruebas de interfaz (`tests/test_gui.py` y `tests/gui/`): flujos principales sobre la ventana real, en un proceso con espacio de
+  nombres de red propio, servidor X y bus D-Bus propios y entorno construido desde cero; GitHub se sustituye por un doble. Se omiten si
+  falta alguna herramienta, salvo con `GNOMILESTONE_REQUIRE_GUI=1`.
 - `ruff` (configuración en `pyproject.toml`; `line-length = 100`, `target-version =
   "py311"`). Algunos módulos del Gantt y del Uso tienen una excepción a `DTZ011` documentada en
   el propio `pyproject.toml`: trabajan con fechas de calendario locales, no con
@@ -267,8 +271,9 @@ Preferencias cubre Sistema/Español/English.
 
 - **CI** (`.github/workflows/ci.yml`): en cada push a `main`, en cada pull request, a
   mano y como workflow reutilizable desde CD. Instala las dependencias del sistema
-  (PyGObject, GTK4, Pygments, `gettext`, `xvfb`), ejecuta `ruff` (fijado a `~=0.17.6`: sin fijar, una versión nueva puede cambiar las reglas por defecto y romper el CI sin que cambie el código), compila las traducciones y
-  corre `pytest`.
+  (PyGObject, GTK4, Pygments, `gettext`, `xvfb`), ejecuta `ruff`, compila las traducciones y
+  corre `pytest`. Las pruebas de interfaz van en un job propio (`gui`), donde omitirlas es un fallo, y otro job construye el `.deb` y
+  le pasa `lintian`.
 - **CD** (`.github/workflows/cd.yml`): al subir una etiqueta `vX.Y.Z`, ejecuta el CI
   sobre ese commit y, solo si pasa, deja en GitHub una release en borrador con el
   mismo `.deb` que construyó el CI.

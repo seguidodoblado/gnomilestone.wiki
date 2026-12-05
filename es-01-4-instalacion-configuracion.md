@@ -30,6 +30,9 @@ sh i18n-compile.sh   # genera los catálogos .mo antes de ejecutar la app o los 
 PYTHONPATH=src python3 -m gnomilestone.app
 ```
 
+`pytest` incluye las pruebas de la interfaz (`tests/test_gui.py`), que recorren la ventana real en un proceso sin red y aislado de la
+sesión; necesitan `xvfb`, `xauth` y `dbus` y, si falta algo, se omiten.
+
 ## Datos y ajustes
 
 - Base de datos: `~/.local/share/gnomilestone/gnomilestone.db` (se crea sola al primer arranque y se migra al
